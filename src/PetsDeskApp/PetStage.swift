@@ -10,20 +10,17 @@ protocol PetInteractionDelegate: AnyObject {
 }
 
 final class PetStagePanel: NSPanel {
-  override var canBecomeKey: Bool { false }
+  override var canBecomeKey: Bool { true }
   override var canBecomeMain: Bool { false }
 }
 
 @MainActor
 final class PetStageView: NSView {
-  weak var interactionDelegate: PetInteractionDelegate?
-  private var petViews: [String: PlaceholderPetView] = [:]
   private var propView: PropMarkerView?
 
   override var isFlipped: Bool { false }
 
-  init(interactionDelegate: PetInteractionDelegate) {
-    self.interactionDelegate = interactionDelegate
+  init() {
     super.init(frame: .zero)
     wantsLayer = true
     layer?.backgroundColor = NSColor.clear.cgColor
@@ -34,41 +31,7 @@ final class PetStageView: NSView {
     fatalError("init(coder:) is not supported")
   }
 
-  func render(_ pets: [SimulatedPet], prop: WorldProp?) {
-    let incomingIDs = Set(pets.map(\.id))
-    let removedIDs = petViews.keys.filter { !incomingIDs.contains($0) }
-    for id in removedIDs {
-      petViews.removeValue(forKey: id)?.removeFromSuperview()
-    }
-
-    for (index, pet) in pets.enumerated() {
-      let view: PlaceholderPetView
-      if let existing = petViews[pet.id] {
-        view = existing
-      } else {
-        view = PlaceholderPetView(
-          petID: pet.id,
-          species: pet.manifest.species,
-          paletteIndex: index,
-          interactionDelegate: interactionDelegate
-        )
-        petViews[pet.id] = view
-        addSubview(view)
-      }
-
-      view.frame = NSRect(
-        x: pet.position.x - pet.size.width / 2,
-        y: pet.position.y - pet.size.height / 2,
-        width: pet.size.width,
-        height: pet.size.height
-      )
-      view.update(
-        species: pet.manifest.species,
-        action: pet.action,
-        presentation: pet.presentation
-      )
-    }
-
+  func render(prop: WorldProp?) {
     if let prop {
       let view: PropMarkerView
       if let existing = propView {
@@ -76,7 +39,7 @@ final class PetStageView: NSView {
       } else {
         view = PropMarkerView()
         propView = view
-        addSubview(view, positioned: .below, relativeTo: petViews.values.first)
+        addSubview(view)
       }
       view.kind = prop.kind
       view.frame = NSRect(
@@ -90,16 +53,6 @@ final class PetStageView: NSView {
     } else {
       propView?.isHidden = true
     }
-  }
-
-  func visiblePet(at point: NSPoint) -> String? {
-    for view in subviews.reversed().compactMap({ $0 as? PlaceholderPetView }) {
-      let localPoint = convert(point, to: view)
-      if view.containsVisiblePixel(localPoint) {
-        return view.petID
-      }
-    }
-    return nil
   }
 }
 
@@ -156,11 +109,13 @@ final class PlaceholderPetView: NSView {
   private var presentation: PetPresentation = .active
   private let paletteIndex: Int
   private var centerOffsetInScreen: NSPoint = .zero
-  private var mouseDownLocation: NSPoint = .zero
-  private var draggedDistance: CGFloat = 0
+  private var pointerGesture: PointerGestureClassifier?
   private var pettingFlashUntil: TimeInterval = 0
+  private let debugInput =
+    ProcessInfo.processInfo.environment["PETSDESK_DEBUG_INPUT"] == "1"
 
   override var isFlipped: Bool { false }
+  override var needsPanelToBecomeKey: Bool { false }
 
   init(
     petID: String,
@@ -212,6 +167,9 @@ final class PlaceholderPetView: NSView {
   }
 
   override func mouseDown(with event: NSEvent) {
+    if debugInput {
+      print("pet-input down \(petID)")
+    }
     guard let window else {
       return
     }
@@ -226,33 +184,53 @@ final class PlaceholderPetView: NSView {
       x: mouseInScreen.x - centerInScreen.x,
       y: mouseInScreen.y - centerInScreen.y
     )
-    mouseDownLocation = mouseInScreen
-    draggedDistance = 0
-    interactionDelegate?.didBeginDragging(petID: petID)
+    pointerGesture = PointerGestureClassifier(
+      start: WorldPoint(x: mouseInScreen.x, y: mouseInScreen.y)
+    )
   }
 
   override func mouseDragged(with event: NSEvent) {
+    if debugInput {
+      print("pet-input dragged \(petID)")
+    }
     guard let window else {
       return
     }
     let mouse = window.convertPoint(toScreen: event.locationInWindow)
-    draggedDistance = max(
-      draggedDistance,
-      hypot(
-        mouse.x - mouseDownLocation.x,
-        mouse.y - mouseDownLocation.y
-      )
+    guard var gesture = pointerGesture else {
+      return
+    }
+    let update = gesture.move(
+      to: WorldPoint(x: mouse.x, y: mouse.y)
     )
-    interactionDelegate?.didDrag(
-      petID: petID,
-      centerInScreen: NSPoint(
-        x: mouse.x - centerOffsetInScreen.x,
-        y: mouse.y - centerOffsetInScreen.y
+    pointerGesture = gesture
+    if update.beganDragging {
+      interactionDelegate?.didBeginDragging(petID: petID)
+    }
+    if update.shouldEmitPetting {
+      emitPettingFeedback()
+    }
+
+    switch update.intent {
+    case .undecided:
+      break
+    case .petting:
+      break
+    case .dragging:
+      interactionDelegate?.didDrag(
+        petID: petID,
+        centerInScreen: NSPoint(
+          x: mouse.x - centerOffsetInScreen.x,
+          y: mouse.y - centerOffsetInScreen.y
+        )
       )
-    )
+    }
   }
 
   override func mouseUp(with event: NSEvent) {
+    if debugInput {
+      print("pet-input up \(petID)")
+    }
     guard let window else {
       return
     }
@@ -261,16 +239,30 @@ final class PlaceholderPetView: NSView {
       x: mouse.x - centerOffsetInScreen.x,
       y: mouse.y - centerOffsetInScreen.y
     )
-    interactionDelegate?.didFinishDragging(
-      petID: petID,
-      centerInScreen: center
-    )
-
-    if draggedDistance < 4 {
-      pettingFlashUntil = ProcessInfo.processInfo.systemUptime + 0.45
-      interactionDelegate?.didPet(petID: petID)
-      needsDisplay = true
+    guard var gesture = pointerGesture else {
+      return
     }
+    let update = gesture.end()
+    pointerGesture = nil
+    switch update.intent {
+    case .dragging:
+      interactionDelegate?.didFinishDragging(
+        petID: petID,
+        centerInScreen: center
+      )
+    case .petting:
+      if update.shouldEmitPetting {
+        emitPettingFeedback()
+      }
+    case .undecided:
+      break
+    }
+  }
+
+  private func emitPettingFeedback() {
+    pettingFlashUntil = ProcessInfo.processInfo.systemUptime + 0.45
+    interactionDelegate?.didPet(petID: petID)
+    needsDisplay = true
   }
 
   override func draw(_ dirtyRect: NSRect) {
@@ -377,7 +369,7 @@ final class PlaceholderPetView: NSView {
       case .run, .flee: "»"
       case .groom: "·"
       case .playBow, .pounce, .chaseLight, .chaseWand, .fetch: "!"
-      case .eatTreat: "♡"
+      case .eatTreat, .pettingResponse: "♡"
       default: ""
       }
     guard !symbol.isEmpty else {

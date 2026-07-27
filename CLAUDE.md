@@ -5,15 +5,20 @@
 > 实现交给 **Codex**（其 GPT Image 系列是素材管线唯一图源），Codex 的入口是 `AGENTS.md`，指向同一套 AIREADME。
 
 ## 状态
-立项 2026-07-27（周一）。**pre-code，零代码零素材。**
-当前唯一在跑的事 = **v0 画风试片**：1 只 × 3 风格（像素 / 粗描边 Q 版 / 拟真毛绒），按 **120pt 真实尺寸**摆在壁纸上评审。画风未定之前不铺量产素材。
-渲染器骨架可与试片并行（用占位素材验证穿透 / 不抢焦点 / idle 功耗）。
-**阻塞项：Maxwell 尚未交付 9 只的参考照片，也未指定试片对象。**
+立项 2026-07-27。当前处于 **Swift/AppKit 技术原型阶段**，正式宠物素材尚未开始制作。
 
-立项当天跑过一轮多 agent 对抗验证，修掉三个事实错误，详见 `AIREADME/DECISIONS.md` ADR-011 / 012 与 ARCHITECTURE「几个反直觉的点」：
-① 跨进程穿透是 WindowServer 按窗口 alpha 判的，不是 `hitTest` 返回 `nil`；
+已完成九宠占位共享世界、每显示器被动舞台、每宠物交互窗口、自由与专注状态机、拖拽、抚摸、逐只收纳与放出、四类道具、家庭包解析校验和 39 项测试。
+
+当前两个待用户参与的闸口：
+
+1. Mac 解锁并完成一次 ChatGPT Computer Use 系统授权后，补真实鼠标和跨 app 输入验收。
+2. Maxwell 提供九只的参考照片并指定试片对象后，再进入画风评审。画风未定之前不批量生成素材。
+
+重要事实见 `AIREADME/DECISIONS.md` ADR-011 / 012 / 021 / 022：
+① 共享世界与一宠一交互窗口不冲突，整屏鼠标门控已被目标机证伪；
 ② `gpt-image-2` 不支持透明背景，试片走 `gpt-image-1.5`；
-③ `CVDisplayLink` 已弃用。
+③ `CVDisplayLink` 已弃用；
+④ 全屏视频保护暂不进入当前 MVP。
 
 ## 加载路由（任务 → 读）
 | 任务 | 读 |
@@ -48,11 +53,13 @@ assets/prompts/<style>.md    风格 prompt 规格，比任何一张图都值钱
 pets/<pet-id>/canonical/     三视图，一致性链的真相源
 pets/<pet-id>/               宠物包（帧图 + layers + pet.json）
 pets/relations.json          9×9 关系矩阵
-src/                         Swift 源码（尚未开始）
+src/                         Swift 源码
+Tests/                       39 项核心测试
+tools/                       目标机输入与窗口诊断工具
 ```
 
 ## 元信息
-- git: main。计划开源到 GitHub 公开仓（`iyuenan3/petsdesk`），宠物名字 / 照片 / 立绘都公开。**尚未创建远程，待 Maxwell 确认后再 push。**
+- git: `codex/overnight-foundation`。GitHub 公开仓为 `iyuenan3/petsdesk`，宠物名字 / 照片 / 立绘都可以公开。
 - slug `petsdesk` / 中文名「桌面宠物」。
-- 中文产出不使用破折号（`——` / `—`）。
+- 中文产出不使用 U+2014 破折号。
 - AIREADME 体系：`/aireadme` 触发维护；标准在 `~/.claude/skills/aireadme/`。

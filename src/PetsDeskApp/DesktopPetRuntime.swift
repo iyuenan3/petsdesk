@@ -21,6 +21,14 @@ final class DesktopPetRuntime: NSObject {
   private var propPlacementMonitor: Any?
   private var isSuspended = false
   private var frameCadence: FrameCadence?
+  private let freezeWorldForInputTest =
+    ProcessInfo.processInfo.environment["PETSDESK_TEST_FREEZE_WORLD"] == "1"
+  private let runInputSelfTest =
+    ProcessInfo.processInfo.environment["PETSDESK_SELF_TEST_INPUT"] == "1"
+  private let runHideSelfTest =
+    ProcessInfo.processInfo.environment["PETSDESK_SELF_TEST_HIDE"] == "1"
+  private let debugInput =
+    ProcessInfo.processInfo.environment["PETSDESK_DEBUG_INPUT"] == "1"
 
   override init() {
     let stored = UserDefaults.standard.double(
@@ -77,6 +85,14 @@ final class DesktopPetRuntime: NSObject {
     )
     modeCoordinator = PetModeCoordinator(petIDs: pets.map(\.id))
     displayCoordinator.render(pets, prop: nil)
+    if runInputSelfTest {
+      displayCoordinator.runInputSelfTest()
+    }
+    if runHideSelfTest {
+      DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+        self.hideAll()
+      }
+    }
     installDisplayLink()
     screenChangeObserver = NotificationCenter.default.addObserver(
       forName: NSApplication.didChangeScreenParametersNotification,
@@ -129,7 +145,7 @@ final class DesktopPetRuntime: NSObject {
   func hideAll() {
     let now = ProcessInfo.processInfo.systemUptime
     modeCoordinator?.hideAll(at: now)
-    world?.hideAll()
+    world?.beginHideAll(at: now)
     reminderReturnTimes.removeAll()
     renderNow()
   }
@@ -137,7 +153,7 @@ final class DesktopPetRuntime: NSObject {
   func showAll() {
     let now = ProcessInfo.processInfo.systemUptime
     modeCoordinator?.showAll()
-    world?.showAll(now: now)
+    world?.beginShowAll(at: now)
     reminderReturnTimes.removeAll()
     renderNow()
   }
@@ -206,14 +222,15 @@ final class DesktopPetRuntime: NSObject {
       updatePointerFollowingProp()
     }
     let userActivity = activityMonitor.currentLevel()
-    world?.tick(
-      now: now,
-      deltaTime: delta,
-      userActivity: userActivity
-    )
+    if !freezeWorldForInputTest {
+      world?.tick(
+        now: now,
+        deltaTime: delta,
+        userActivity: userActivity
+      )
+    }
     updateFrameCadence(userActivity: userActivity)
     renderNow()
-    displayCoordinator.updateMouseRouting(at: NSEvent.mouseLocation)
   }
 
   private func installDisplayLink() {
@@ -489,12 +506,20 @@ private enum FrameCadence {
 
 extension DesktopPetRuntime: PetInteractionDelegate {
   func didBeginDragging(petID: String) {
+    if debugInput {
+      print("pet-action begin-drag \(petID)")
+    }
     modeCoordinator?.reveal(petID)
     reminderReturnTimes.removeValue(forKey: petID)
     world?.beginDragging(petID: petID)
   }
 
   func didDrag(petID: String, centerInScreen: NSPoint) {
+    if debugInput {
+      print(
+        "pet-action drag \(petID) \(Int(centerInScreen.x)),\(Int(centerInScreen.y))"
+      )
+    }
     guard
       let location = displayCoordinator.location(
         for: centerInScreen
@@ -511,6 +536,11 @@ extension DesktopPetRuntime: PetInteractionDelegate {
   }
 
   func didFinishDragging(petID: String, centerInScreen: NSPoint) {
+    if debugInput {
+      print(
+        "pet-action finish-drag \(petID) \(Int(centerInScreen.x)),\(Int(centerInScreen.y))"
+      )
+    }
     guard
       let location = displayCoordinator.location(
         for: centerInScreen
@@ -537,6 +567,14 @@ extension DesktopPetRuntime: PetInteractionDelegate {
   }
 
   func didPet(petID: String) {
+    if debugInput {
+      print("pet-action pet \(petID)")
+    }
     reminderReturnTimes.removeValue(forKey: petID)
+    world?.respondToPetting(
+      petID: petID,
+      now: ProcessInfo.processInfo.systemUptime
+    )
+    renderNow()
   }
 }

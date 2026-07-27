@@ -12,7 +12,7 @@
 2. `AIREADME/PRD.md`
 3. `AIREADME/SPEC.md`
 4. `AIREADME/ARCHITECTURE.md`
-5. `AIREADME/DECISIONS.md` 的 ADR-014..020
+5. `AIREADME/DECISIONS.md` 的 ADR-014..021
 6. `AIREADME/ROADMAP.md`
 
 ## 当前代码
@@ -22,7 +22,7 @@
 模块：
 
 - `PetsDeskCore`：家庭包、校验、本地覆盖、行为、关系、专注会话和共享模拟世界。
-- `PetsDeskApp`：菜单栏 app、每显示器舞台、占位宠物、拖拽、收纳、道具和系统生命周期。
+- `PetsDeskApp`：菜单栏 app、每显示器被动舞台、每宠物小型交互窗口、占位宠物、拖拽、抚摸、收纳、道具和系统生命周期。
 - `PetsDeskValidate`：家庭包命令行校验器。
 - `PetsDeskCoreTests`：不依赖真实等待和随机碰运气的核心测试。
 
@@ -38,10 +38,11 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 ## 已经做到
 
 - 未提供家庭包时启动 7 只矢量占位猫和 2 只矢量占位狗。
-- 每块显示器一个透明 nonactivating panel，所有屏幕共享同一个世界。
+- 每块显示器一个永久穿透的被动舞台，每只宠物一个紧凑 nonactivating 交互窗口，所有窗口共享同一个世界。
 - 启动默认全部放出。
 - 用户活跃时降低活动倾向，闲置达到可配置阈值后提高活动倾向，默认 5 分钟。
-- 单只直接点击、拖拽、左右与底部 Dock 两侧收纳。
+- 单击轻回应、直线拖拽、按住往返抚摸、左右与底部 Dock 两侧收纳。
+- “隐藏全部”和“全部放出”均逐只跑动；九只放出位置不同，收纳槽按完整体型避免重叠。
 - “隐藏全部”开始专注，“全部放出”结束。
 - 首次约 40 分钟提醒，之后约 20 分钟，参与数量从 1 递增到 9。
 - 猫狗模板、个体性格、能力过滤、偏好、短期动作和定向关系。
@@ -49,12 +50,14 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 - 家庭包加载、坏宠物隔离、路径、schema、PNG alpha、尺寸、能力和关系校验。
 - `Application Support/petsdesk/overrides.json` 本地覆盖。
 - 锁屏与系统睡眠暂停舞台和专注计时。
+- 39 项自动化测试、进程内 AppKit 输入自检和目标机窗口边界检查。
 
 ## 不能宣称已经完成
 
-- 跨 app 透明区域点击和滚轮穿透尚未人工验证。
+- Computer Use 的真实鼠标验收尚未完成。当前 Mac 已锁定，且首次辅助功能与屏幕录制权限需要 Maxwell 本人确认。
+- 宠物窗口之外的跨 app 点击、滚轮穿透与宠物窗口不抢焦点尚未最终人工验证。
 - panel 不抢焦点、Space 与显示器热插拔尚未人工验证。
-- 单屏全屏视频保护和多屏空闲屏迁移尚未实现。
+- 单屏全屏视频保护和多屏空闲屏迁移已移到 Next，不是当前 MVP。
 - 正式 PNG 动画、分层渲染和逐帧 alpha 命中尚未实现。
 - 九只占位角色尚未跑 `powermetrics`，没有功耗结论。
 - 没有任何正式宠物图片、名字、性格或关系数据。
@@ -63,34 +66,25 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 
 ### 1. 目标机窗口验收
 
-用当前占位宠物完成：
+Maxwell 解锁 Mac 并完成一次 ChatGPT Computer Use 的辅助功能与屏幕录制授权后，用当前占位宠物完成：
 
-- Finder、浏览器和编辑器下的透明空白点击与滚轮穿透。
+- Finder、浏览器和编辑器下，宠物小窗口之外的点击与滚轮穿透。
+- 单击出现轻回应，直线拖动能移动，按住往返移动能连续抚摸。
 - 点宠物不切走当前工作 app。
-- 快速移动鼠标后立即点击的命中竞态。
 - 两只占位宠物重叠时上层优先。
 - 拖到三类边缘后仍能从露出的部分拎回来。
+- 隐藏全部与全部放出的逐只过渡没有视觉重叠。
 - 内屏加外接屏、分辨率变化和热插拔。
 
 结果写入 `AIREADME/CHANGELOG.md`。遇到系统版本回归先按 `AIREADME/MEMORY.md` 做最小 panel 复现。
 
-### 2. 全屏媒体保护
-
-先实现可靠的“显示器被全屏内容占用”保护，再研究是否能在不申请屏幕录制权限的情况下缩小到视频语义。
-
-- 单屏全屏内容时该屏不显示宠物。
-- 多屏时宠物只迁移到可用屏幕。
-- 不把窗口化视频内容理解放进 MVP。
-
-如果可靠视频识别做不到，必须把限制写清楚，不要假装任意全屏 app 都等于视频。
-
-### 3. 功耗与可见性
+### 2. 功耗与可见性
 
 - 边缘休息、用户活跃和无人放风三档 display link 帧率。
 - panel 不可见或无可用显示器时暂停。
 - 使用 `powermetrics` 在目标 MacBook 记录九只活动和全员隐藏结果。
 
-### 4. 正式素材评审
+### 3. 正式素材评审
 
 这一阶段需要 Maxwell 在场，不要夜间自行定稿宠物形象。
 
@@ -103,7 +97,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 
 画风定稿前不要批量生成九只。不得编造宠物名字、花色、性格或关系。
 
-### 5. PNG 动画渲染
+### 4. PNG 动画渲染
 
 画风定稿后，把 `PetStage` 的矢量占位 view 替换为家庭包图像渲染：
 

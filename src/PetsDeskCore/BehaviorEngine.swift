@@ -139,6 +139,7 @@ public enum BehaviorAction: String, Codable, CaseIterable, Sendable {
   case chaseLight = "chase-light"
   case chaseWand = "chase-wand"
   case eatTreat = "eat-treat"
+  case pettingResponse = "petting-response"
   case approach
   case socialRest = "social-rest"
   case avoid
@@ -173,6 +174,8 @@ public enum BehaviorAction: String, Codable, CaseIterable, Sendable {
       .chaseWand
     case .eatTreat:
       .eatTreat
+    case .pettingResponse:
+      .pettingResponse
     }
   }
 }
@@ -507,7 +510,8 @@ public struct BehaviorPlanner: Sendable {
       case .walk, .approach, .avoid: 3...8
       case .run, .flee, .fetch, .chaseLight, .chaseWand: 2...6
       case .groom: 5...12
-      case .swat, .pounce, .playBow, .eatTreat, .confront: 1.5...4
+      case .swat, .pounce, .playBow, .eatTreat, .pettingResponse, .confront:
+        1.5...4
       }
     return range.lowerBound
       + (range.upperBound - range.lowerBound) * min(1, max(0, entropy))

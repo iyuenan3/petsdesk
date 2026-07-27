@@ -25,3 +25,19 @@
 - 可见性检测选型：`NSWorkspace` 其实**没有**全屏应用 / 屏幕共享 / 锁屏的通知（只有 `activeSpaceDidChange`）。预定方案 = `NSWindow.occlusionState` + displayLink 自动挂起 + `com.apple.screenIsLocked`（走 `DistributedNotificationCenter`），别再往 `NSWorkspace` 上找
 - **外部风险**：macOS 26 系列上「透明区域点击穿透」与「borderless 窗口可点性」这两条 OS 行为已回归过不止一次（社区报告：26.3 RC 破坏 → 26.3 正式修复 → 26.4 beta 复发；同批报告里去掉 `.titled` 的窗口不可点，正命中本项目的 `.borderless` 配置）。开发机当前 26.5.2。
   **结论：M3 一旦失败，先验 OS 行为（最小复现一个空的透明 panel / 换一版系统）再查自己的代码。** 这条属外部风险，不进 ARCHITECTURE 正文。
+
+## 2026-07-28 · 整屏鼠标门控识别到了宠物，但按下事件没有进入 responder 链
+
+**现象**：目标机日志持续输出 `hit-route <display>:<pet-id>`，证明当前鼠标位置、屏幕坐标和宠物外形命中都正确；用户单击和拖动仍完全无效，宠物 view 的 `mouseDown` 没有被调用。把 borderless panel 改成 titled full-size panel、允许成为 key window后仍然无效。
+
+**根因**：ADR-020 把“命中识别正确”误当成“整屏 panel 能在同一次交互前可靠地从穿透切成接收事件”。目标机证明确实存在窗口级事件入口问题。`NSView.hitTest` 只在事件已经进入本窗口后决定 responder，无法修复窗口根本没收到事件的情况。
+
+**结论**：不要继续给整屏 `ignoresMouseEvents` 门控叠加补丁。渲染和世界状态可以共享，输入窗口不必共享。改为每显示器一个永久穿透的被动舞台，加每宠物一个紧凑 nonactivating 交互窗口，见 ADR-021。
+
+## 2026-07-28 · Computer Use 首次验收受系统权限与锁屏状态约束
+
+**现象**：Computer Use MCP 客户端可以连接并列出 app，但 `get_app_state` 先等待 ChatGPT Computer Use 的辅助功能与屏幕录制权限；稍后重试时 Mac 已锁定，服务拒绝把请求关联到当前任务。
+
+**根因**：屏幕内容与真实鼠标控制是 macOS 保护能力，首次授权和解锁必须由用户本人完成，不能由被控制程序代替确认。
+
+**结论**：夜间无人值守时先完成核心测试、进程内窗口事件自检和窗口拓扑检查。最终 Computer Use 验收必须在用户解锁 Mac 并完成一次系统授权后补跑，不得把“工具已连接”写成“真实桌面鼠标已验收”。

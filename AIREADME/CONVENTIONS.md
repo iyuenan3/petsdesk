@@ -80,4 +80,4 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 
 ## 中文写作
 
-本项目中文产出不使用破折号（`——` / `—`），改用逗号、句号、冒号或括号。
+本项目中文产出不使用 U+2014 破折号，改用逗号、句号、冒号或括号。

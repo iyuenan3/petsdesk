@@ -58,6 +58,30 @@ public struct WorldProp: Equatable, Sendable {
   }
 }
 
+public enum PetMovementCompletion: Equatable, Sendable {
+  case active
+  case hidden(HiddenEdge)
+}
+
+public struct PetMovementTransition: Equatable, Sendable {
+  public var startsAt: TimeInterval
+  public var target: WorldPoint
+  public var speed: Double
+  public var completion: PetMovementCompletion
+
+  public init(
+    startsAt: TimeInterval,
+    target: WorldPoint,
+    speed: Double,
+    completion: PetMovementCompletion
+  ) {
+    self.startsAt = startsAt
+    self.target = target
+    self.speed = speed
+    self.completion = completion
+  }
+}
+
 public struct SimulatedPet: Equatable, Sendable {
   public var manifest: PetManifest
   public var behavior: BehaviorProfile
@@ -70,6 +94,7 @@ public struct SimulatedPet: Equatable, Sendable {
   public var decisionEndsAt: TimeInterval
   public var recentActions: [BehaviorAction]
   public var entropyState: UInt64
+  public var movementTransition: PetMovementTransition?
 
   public init(
     manifest: PetManifest,
@@ -82,7 +107,8 @@ public struct SimulatedPet: Equatable, Sendable {
     velocity: WorldPoint = WorldPoint(x: 0, y: 0),
     decisionEndsAt: TimeInterval = 0,
     recentActions: [BehaviorAction] = [],
-    entropyState: UInt64 = 1
+    entropyState: UInt64 = 1,
+    movementTransition: PetMovementTransition? = nil
   ) {
     self.manifest = manifest
     self.behavior = behavior
@@ -95,6 +121,7 @@ public struct SimulatedPet: Equatable, Sendable {
     self.decisionEndsAt = decisionEndsAt
     self.recentActions = recentActions
     self.entropyState = entropyState == 0 ? 1 : entropyState
+    self.movementTransition = movementTransition
   }
 
   public var id: String {
@@ -170,6 +197,10 @@ public struct SimulationWorld: Sendable {
     }
 
     for index in pets.indices {
+      if pets[index].movementTransition != nil {
+        advanceTransition(at: index, now: now, deltaTime: deltaTime)
+        continue
+      }
       guard pets[index].presentation == .active,
         let display = displays.first(where: { $0.id == pets[index].displayID })
       else {
@@ -188,6 +219,7 @@ public struct SimulationWorld: Sendable {
       return
     }
     pets[index].presentation = .dragging
+    pets[index].movementTransition = nil
     pets[index].action = .idle
     pets[index].velocity = WorldPoint(x: 0, y: 0)
   }
@@ -245,53 +277,111 @@ public struct SimulationWorld: Sendable {
   }
 
   public mutating func hideAll() {
-    var edgeCounts: [String: [HiddenEdge: Int]] = [:]
+    for display in displays {
+      let indices = pets.indices.filter {
+        pets[$0].displayID == display.id
+      }
+      let assignments = hiddenAssignments(for: indices)
+      for edge in HiddenEdge.allCases {
+        let edgeIndices = assignments[edge, default: []]
+        for (slot, index) in edgeIndices.enumerated() {
+          hidePet(at: index, edge: edge, display: display)
+          pets[index].movementTransition = nil
+          arrangeHiddenPet(
+            at: index,
+            edge: edge,
+            slot: slot,
+            count: edgeIndices.count,
+            groupIndices: edgeIndices,
+            display: display
+          )
+        }
+      }
+    }
+  }
+
+  public mutating func beginHideAll(
+    at time: TimeInterval,
+    stagger: TimeInterval = 0.14
+  ) {
+    var targetWorld = self
+    targetWorld.hideAll()
+
     for index in pets.indices {
-      guard let display = displays.first(where: { $0.id == pets[index].displayID }) else {
+      guard case .hidden(let edge) = targetWorld.pets[index].presentation else {
         continue
       }
-      let edge: HiddenEdge =
-        switch index % 3 {
-        case 0: .left
-        case 1: .right
-        default: .bottom
-        }
-      hidePet(at: index, edge: edge, display: display)
-      let count = edgeCounts[display.id, default: [:]][edge, default: 0]
-      edgeCounts[display.id, default: [:]][edge] = count + 1
-      arrangeHiddenPet(
-        at: index,
-        edge: edge,
-        slot: count,
-        display: display
+      pets[index].action = .idle
+      pets[index].velocity = WorldPoint(x: 0, y: 0)
+      pets[index].movementTransition = PetMovementTransition(
+        startsAt: time + Double(index) * max(0, stagger),
+        target: targetWorld.pets[index].position,
+        speed: 520,
+        completion: .hidden(edge)
       )
     }
   }
 
   public mutating func reveal(petID: String, now: TimeInterval) {
     guard let index = index(of: petID),
-      let display = displays.first(where: { $0.id == pets[index].displayID })
+      let target = activeLayoutTargets()[petID]
     else {
       return
     }
     pets[index].presentation = .active
-    pets[index].position = WorldPoint(
-      x: min(
-        display.size.width - pets[index].size.width / 2,
-        max(pets[index].size.width / 2, display.size.width / 2)
-      ),
-      y: min(
-        display.size.height - pets[index].size.height / 2,
-        max(pets[index].size.height / 2, display.size.height * 0.35)
-      )
-    )
+    pets[index].position = target
     pets[index].decisionEndsAt = now
+    pets[index].movementTransition = nil
   }
 
   public mutating func showAll(now: TimeInterval) {
     for petID in petIDs {
       reveal(petID: petID, now: now)
     }
+  }
+
+  public mutating func beginShowAll(
+    at time: TimeInterval,
+    stagger: TimeInterval = 0.14
+  ) {
+    let targets = activeLayoutTargets()
+    var order = 0
+    for index in pets.indices {
+      let isAtEdge: Bool
+      if case .hidden = pets[index].presentation {
+        isAtEdge = true
+      } else if case .hidden = pets[index].movementTransition?.completion {
+        isAtEdge = true
+      } else {
+        isAtEdge = false
+      }
+      guard isAtEdge, let target = targets[pets[index].id] else {
+        continue
+      }
+      pets[index].movementTransition = PetMovementTransition(
+        startsAt: time + Double(order) * max(0, stagger),
+        target: target,
+        speed: 520,
+        completion: .active
+      )
+      order += 1
+    }
+  }
+
+  public mutating func respondToPetting(
+    petID: String,
+    now: TimeInterval
+  ) {
+    guard let index = index(of: petID),
+      pets[index].manifest.capabilities.contains(.pettingResponse),
+      pets[index].presentation == .active
+    else {
+      return
+    }
+    pets[index].movementTransition = nil
+    pets[index].action = .pettingResponse
+    pets[index].velocity = WorldPoint(x: 0, y: 0)
+    pets[index].decisionEndsAt = now + 1.2
   }
 
   public mutating func releaseReminder(
@@ -338,6 +428,53 @@ public struct SimulationWorld: Sendable {
       pet: pets[index],
       targetPetID: decision.targetPetID,
       entropy: entropy
+    )
+  }
+
+  private mutating func advanceTransition(
+    at index: Int,
+    now: TimeInterval,
+    deltaTime: TimeInterval
+  ) {
+    guard let transition = pets[index].movementTransition,
+      now >= transition.startsAt
+    else {
+      return
+    }
+
+    pets[index].presentation = .active
+    pets[index].action =
+      pets[index].manifest.capabilities.contains(.run)
+      ? .run
+      : .walk
+
+    let deltaX = transition.target.x - pets[index].position.x
+    let deltaY = transition.target.y - pets[index].position.y
+    let distance = sqrt(deltaX * deltaX + deltaY * deltaY)
+    let step = max(1, transition.speed) * deltaTime
+    if distance <= step || distance < 1 {
+      pets[index].position = transition.target
+      pets[index].velocity = WorldPoint(x: 0, y: 0)
+      pets[index].movementTransition = nil
+      switch transition.completion {
+      case .active:
+        pets[index].presentation = .active
+        pets[index].action = .idle
+        pets[index].decisionEndsAt = now + 0.4
+      case .hidden(let edge):
+        pets[index].presentation = .hidden(edge)
+        pets[index].action = .idle
+      }
+      return
+    }
+
+    pets[index].velocity = WorldPoint(
+      x: deltaX / distance * transition.speed,
+      y: deltaY / distance * transition.speed
+    )
+    pets[index].position = WorldPoint(
+      x: pets[index].position.x + pets[index].velocity.x * deltaTime,
+      y: pets[index].position.y + pets[index].velocity.y * deltaTime
     )
   }
 
@@ -472,6 +609,7 @@ public struct SimulationWorld: Sendable {
     for index in pets.indices {
       let display = newDisplays.first { $0.id == pets[index].displayID } ?? fallback
       pets[index].displayID = display.id
+      pets[index].movementTransition = nil
       pets[index].position = constrainedPosition(
         pets[index].position,
         petSize: pets[index].size,
@@ -481,6 +619,42 @@ public struct SimulationWorld: Sendable {
         hidePet(at: index, edge: edge, display: display)
       }
     }
+  }
+
+  private func activeLayoutTargets() -> [String: WorldPoint] {
+    var targets: [String: WorldPoint] = [:]
+    for display in displays {
+      let indices = pets.indices.filter {
+        pets[$0].displayID == display.id
+      }
+      guard !indices.isEmpty else {
+        continue
+      }
+      let columnCount = min(5, indices.count)
+      let rowCount = Int(ceil(Double(indices.count) / Double(columnCount)))
+
+      for (ordinal, index) in indices.enumerated() {
+        let column = ordinal % columnCount
+        let row = ordinal / columnCount
+        let normalizedX =
+          columnCount == 1
+          ? 0.5
+          : 0.18 + 0.64 * Double(column) / Double(columnCount - 1)
+        let normalizedY =
+          rowCount == 1
+          ? 0.42
+          : 0.30 + 0.28 * Double(row) / Double(rowCount - 1)
+        targets[pets[index].id] = constrainedPosition(
+          WorldPoint(
+            x: display.size.width * normalizedX,
+            y: display.size.height * normalizedY
+          ),
+          petSize: pets[index].size,
+          display: display
+        )
+      }
+    }
+    return targets
   }
 
   private mutating func hidePet(
@@ -497,6 +671,7 @@ public struct SimulationWorld: Sendable {
         min(28, pet.size.height * 0.24)
       }
     pets[index].presentation = .hidden(edge)
+    pets[index].movementTransition = nil
     pets[index].action = .idle
     pets[index].velocity = WorldPoint(x: 0, y: 0)
 
@@ -526,24 +701,77 @@ public struct SimulationWorld: Sendable {
     at index: Int,
     edge: HiddenEdge,
     slot: Int,
+    count: Int,
+    groupIndices: [Int],
     display: DisplaySpace
   ) {
     let pet = pets[index]
     switch edge {
     case .left, .right:
-      let spacing = min(72, pet.size.height * 0.62)
-      pets[index].position.y = min(
-        display.size.height - pet.size.height / 2,
-        pet.size.height / 2 + Double(slot) * spacing
+      let largestHeight =
+        groupIndices.map { pets[$0].size.height }.max()
+        ?? pet.size.height
+      let lower = largestHeight / 2 + 72
+      let upper = max(
+        lower,
+        display.size.height - largestHeight / 2 - 140
       )
+      let progress =
+        count <= 1
+        ? 0.5
+        : Double(slot) / Double(count - 1)
+      pets[index].position.y = lower + (upper - lower) * progress
     case .bottom:
-      let pairIndex = slot / 2
-      let inset = pet.size.width / 2 + 20 + Double(pairIndex) * 68
-      pets[index].position.x =
-        slot.isMultiple(of: 2)
-        ? min(display.size.width / 2, inset)
-        : max(display.size.width / 2, display.size.width - inset)
+      let largestWidth =
+        groupIndices.map { pets[$0].size.width }.max()
+        ?? pet.size.width
+      let spacing = largestWidth + 28
+      let leftCount = (count + 1) / 2
+      if slot < leftCount {
+        pets[index].position.x =
+          largestWidth / 2 + 28 + Double(slot) * spacing
+      } else {
+        let rightSlot = slot - leftCount
+        pets[index].position.x =
+          display.size.width
+          - largestWidth / 2
+          - 28
+          - Double(rightSlot) * spacing
+      }
     }
+  }
+
+  private func hiddenAssignments(
+    for indices: [Int]
+  ) -> [HiddenEdge: [Int]] {
+    guard !indices.isEmpty else {
+      return [:]
+    }
+
+    let sortedByX = indices.sorted {
+      if pets[$0].position.x == pets[$1].position.x {
+        return pets[$0].position.y < pets[$1].position.y
+      }
+      return pets[$0].position.x < pets[$1].position.x
+    }
+    let leftCount = (indices.count + 2) / 3
+    let rightCount = (indices.count + 1) / 3
+    let left = Array(sortedByX.prefix(leftCount)).sorted {
+      pets[$0].position.y < pets[$1].position.y
+    }
+    let right = Array(sortedByX.suffix(rightCount)).sorted {
+      pets[$0].position.y < pets[$1].position.y
+    }
+    let bottomStart = leftCount
+    let bottomEnd = max(bottomStart, sortedByX.count - rightCount)
+    let bottom = Array(sortedByX[bottomStart..<bottomEnd]).sorted {
+      pets[$0].position.x < pets[$1].position.x
+    }
+    return [
+      .left: left,
+      .right: right,
+      .bottom: bottom,
+    ]
   }
 
   private func constrainedPosition(

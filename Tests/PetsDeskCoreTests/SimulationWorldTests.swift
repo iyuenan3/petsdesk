@@ -98,6 +98,87 @@ final class SimulationWorldTests: XCTestCase {
     }
   }
 
+  func testHideAllKeepsFullPetBoundsSeparatedOnEachEdge() {
+    let pets = PlaceholderHouseholdFactory.makeNinePets(displays: [display])
+    var world = SimulationWorld(pets: pets, displays: [display])
+
+    world.hideAll()
+
+    for edge in HiddenEdge.allCases {
+      let edgePets = world.pets.filter {
+        $0.presentation == .hidden(edge)
+      }
+      for firstIndex in edgePets.indices {
+        for secondIndex in edgePets.indices where secondIndex > firstIndex {
+          XCTAssertFalse(
+            framesOverlap(edgePets[firstIndex], edgePets[secondIndex]),
+            "\(edge) 上的 \(edgePets[firstIndex].id) 与 \(edgePets[secondIndex].id) 发生重叠"
+          )
+        }
+      }
+    }
+  }
+
+  func testAnimatedHideAllRunsPetsToEdgesWithStagger() {
+    let pets = PlaceholderHouseholdFactory.makeNinePets(displays: [display])
+    var world = SimulationWorld(pets: pets, displays: [display])
+
+    world.beginHideAll(at: 10, stagger: 0.2)
+
+    XCTAssertEqual(world.pets[0].movementTransition?.startsAt, 10)
+    XCTAssertEqual(world.pets[1].movementTransition?.startsAt, 10.2)
+    for step in 0...100 {
+      world.tick(
+        now: 10 + Double(step) * 0.1,
+        deltaTime: 0.1,
+        userActivity: .active
+      )
+    }
+
+    XCTAssertTrue(
+      world.pets.allSatisfy {
+        if case .hidden = $0.presentation {
+          return true
+        }
+        return false
+      }
+    )
+  }
+
+  func testAnimatedShowAllUsesDistinctTargets() {
+    let pets = PlaceholderHouseholdFactory.makeNinePets(displays: [display])
+    var world = SimulationWorld(pets: pets, displays: [display])
+    world.hideAll()
+
+    world.beginShowAll(at: 0, stagger: 0.1)
+    for step in 0...100 {
+      world.tick(
+        now: Double(step) * 0.1,
+        deltaTime: 0.1,
+        userActivity: .active
+      )
+    }
+
+    XCTAssertTrue(world.pets.allSatisfy { $0.presentation == .active })
+    XCTAssertEqual(
+      Set(world.pets.map { "\($0.position.x),\($0.position.y)" }).count,
+      9
+    )
+  }
+
+  func testPettingResponseInterruptsMovement() {
+    let pets = PlaceholderHouseholdFactory.makeNinePets(displays: [display])
+    var world = SimulationWorld(pets: pets, displays: [display])
+    let petID = pets[0].id
+    world.beginHideAll(at: 0)
+
+    world.respondToPetting(petID: petID, now: 1)
+
+    XCTAssertEqual(world.pet(petID)?.action, .pettingResponse)
+    XCTAssertNil(world.pet(petID)?.movementTransition)
+    XCTAssertEqual(world.pet(petID)?.velocity, WorldPoint(x: 0, y: 0))
+  }
+
   func testTickKeepsActivePetsInsideDisplay() {
     let pets = PlaceholderHouseholdFactory.makeNinePets(displays: [display])
     var world = SimulationWorld(pets: pets, displays: [display])
@@ -133,5 +214,15 @@ final class SimulationWorldTests: XCTestCase {
     XCTAssertEqual(world.activeProp?.position, WorldPoint(x: 0, y: 700))
     world.clearProp()
     XCTAssertNil(world.activeProp)
+  }
+
+  private func framesOverlap(
+    _ first: SimulatedPet,
+    _ second: SimulatedPet
+  ) -> Bool {
+    abs(first.position.x - second.position.x)
+      < (first.size.width + second.size.width) / 2
+      && abs(first.position.y - second.position.y)
+        < (first.size.height + second.size.height) / 2
   }
 }

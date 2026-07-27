@@ -9,14 +9,14 @@
 1. **`HANDOFF-CODEX.md`** ← 从这里开始，里面有分阶段的具体任务和验收标准
 2. `AIREADME/CORE.md` ← 身份、Non-Goals、六条红线
 3. `AIREADME/SPEC.md` ← 宠物包格式（素材侧与代码侧唯一契约）
-4. `AIREADME/ARCHITECTURE.md` ← 结构、关键选型、**5 条禁改项**
-5. `AIREADME/DECISIONS.md` ← 每个选型背后的理由与被否决的方案
+4. `AIREADME/ARCHITECTURE.md` ← 结构、关键选型、**7 条禁改项**
+5. `AIREADME/DECISIONS.md` ← 每个选型背后的理由与被否决的方案（ADR-011 / 012 修的是立项稿里的事实错误，别跳过）
 
 `CLAUDE.md` 是同一套内容的 router 版本，读了上面这些就不必再读。
 
 ## 三条最容易违反的红线
 - **不抢焦点**：nonactivating panel，不进 Dock / Cmd-Tab。
-- **idle 接近零 CPU**：硬性验收项，不是优化项。用 `CVDisplayLink`，禁止 `Timer` 循环、禁止轮询鼠标位置。
+- **idle 接近零 CPU**：硬性验收项，不是优化项。用 `NSView.displayLink(target:selector:)`（`CVDisplayLink` 已弃用禁用），禁止 `Timer` 循环、禁止定时轮询鼠标位置。
 - **代码里不出现任何一只宠物的名字或专属逻辑**：一切从 `pets/` 读。
 
 ## 改了架构或格式怎么办

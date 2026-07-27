@@ -13,9 +13,9 @@
 
 1. `AIREADME/CORE.md` ← 身份、Non-Goals、**六条红线**
 2. `AIREADME/SPEC.md` ← 宠物包格式（你出的素材和你写的代码，靠这份对齐）
-3. `AIREADME/ARCHITECTURE.md` ← 结构、选型、**5 条禁改项**
+3. `AIREADME/ARCHITECTURE.md` ← 结构、选型、**7 条禁改项**
 4. `AIREADME/PRD.md` ← 交互清单、性格与关系表、成功判据
-5. `AIREADME/DECISIONS.md` ← ADR-001..010，每个选型的理由和被否决的方案
+5. `AIREADME/DECISIONS.md` ← ADR-001..012，每个选型的理由和被否决的方案。**ADR-011 / 012 是立项后对抗验证修掉的两个事实错误，尤其别跳过**
 
 读完再动手。这里面已经排掉了几条会浪费你很多时间的路（尤其 ADR-002 / 003 / 006）。
 
@@ -58,7 +58,7 @@
 
 ### 做什么
 
-拿试片对象的同一批参考照，用 gpt-image2 出 **3 个风格**的**同一个姿态**（侧面站姿，朝右）立绘：
+拿试片对象的同一批参考照，出 **3 个风格**的**同一个姿态**（侧面站姿，朝右）立绘：
 
 | 风格 | prompt 方向 |
 |---|---|
@@ -66,35 +66,43 @@
 | **B · 粗描边 Q 版扁平** | 扁平矢量插画，2~3px 均匀粗描边，2 头身 Q 版比例，色块平涂无渐变，侧面站姿朝右，透明背景 |
 | **C · 拟真毛绒** | 写实毛发质感，柔和体积光，保留真实花色纹理，侧面站姿朝右，透明背景 |
 
-三张必须**同姿态、同参考照、同构图**，否则比较不成立。都按 @3x 出（约 360px 高有效内容），PNG 带 alpha。
+> ⚠️ **模型必须用 `gpt-image-1.5` + `background="transparent"`，不是 `gpt-image-2`**（ADR-012）。
+> `gpt-image-2` 的 `background` enum 只有 `auto` / `opaque`，**不支持透明背景**，你会拿到实心底或者「把棋盘格烤进像素」的假透明。
+> 透明靠 API 参数产出，**不靠 prompt 里写「透明背景」这几个字**。出图后必须验 alpha 通道真实存在（不是棋盘格像素）。
+> 这个失败模式在浅色壁纸上看不出来，一路带到 v1 才爆，所以现在就验。
 
-放 `assets/trials/`（已 gitignore）。
+三张必须**同姿态、同参考照、同构图、同模型同参数**，否则比较不成立。都按 @3x 出（约 360px 高有效内容），PNG 带真 alpha。
+
+放 `assets/trials/`（已 gitignore，是暂存区不是留档区，见下面「交付」段的落点）。
 
 ### 怎么评审（这一步做错了整轮白试）
 
 > ⚠️ **必须在 120pt 真实尺寸下、摆在 Maxwell 真实桌面壁纸上看。**
-> gpt-image2 出的 1024px 图在预览里张张好看，缩到桌宠的实际尺寸后，拟真毛绒会糊成一团色块，而像素风和粗描边反而立得住。**Figma 里放大看等于没看。**
+> gpt-image-2 出的 1024px 图在预览里张张好看，缩到桌宠的实际尺寸后，拟真毛绒会糊成一团色块，而像素风和粗描边反而立得住。**Figma 里放大看等于没看。**
 
 最省事的评审台 = 直接用第 2 步的渲染器骨架（它第一个能跑的版本就是「按 baseHeight 把一张 PNG 显示在透明置顶窗口里」，正好当试片评审器）。
 
 ### 判据（按序，前两条是硬闸）
 
 1. **辨识度**：缩到 120pt，Maxwell 不看名字能认出是哪只吗？**不过直接淘汰这个风格。**
-2. **可复现**：用选中风格把同一只**连生 5 张**，花色位置 / 体型 / 特征漂不漂？**风格选型的真正标准不是好看，是 gpt-image2 能不能稳定重复。**
+2. **可复现**：用选中风格把同一只**连生 5 张**，花色位置 / 体型 / 特征漂不漂？**风格选型的真正标准不是好看，是 gpt-image-2 能不能稳定重复。**
 3. **可扩展**：这个风格对 9 种不同花色（含纯色猫和两只狗）都成立吗？还是只对花猫友好？
 4. **想不想撸**：纯主观，Maxwell 说了算。这是产品的全部意义。
 
 ### 交付
 
-- 三张试片 + 一份评审记录（每个风格逐条判据的结论）
-- 定稿风格写进 `AIREADME/SPEC.md` 的 `art.style`
-- **沉淀一份可复用的 prompt 规格**：风格描述、必须锁死的措辞、参数。后面 9 只全靠它，这份东西的价值高于任何一张图。
-- 追加一条 ADR 记录选型结果与理由
+> ⚠️ `assets/trials/` 和 `assets/reference/` 都是 gitignore 的。**下面每一件都必须落到 tracked 路径**，否则一次 `git clean -fdx` 或换机就全没了。
+
+- **prompt 规格** → `assets/prompts/<style>.md`（**入 git**）。风格描述、必须锁死的措辞、模型与参数。后面 9 只全靠它复现，**这份东西的价值高于任何一张试片图**。
+- **定稿风格** → 写进 `AIREADME/SPEC.md` 的 `art.style`
+- **评审记录** → 写进新追加的那条 ADR（四条判据逐条结论 + 被否决的两个风格及理由），不要留成 `trials/` 里的散文件
+- **量产路线结论** → 连同风格一起定：方案 A 全程 `gpt-image-1.5`（省一道工序，但 image-to-image 派生的一致性弱于 `gpt-image-2`，而一致性是本项目最承重的假设）vs 方案 B `gpt-image-2` 出不透明图 + 强制串一道抠图（BiRefNet / RemBG 一类）。用选定风格实测哪条的 120pt 成片更能过判据 ①②，结论写进 SPEC「图像规范」的 alpha 来源条（ADR-012）
 
 ### 定稿之后
 
-给试片对象出 **canonical 三视图**（正 / 侧 / 背），这是这只宠物的**真相源**。
+给试片对象出 **canonical 三视图**（正 / 侧 / 背），**直接产在 `pets/<pet-id>/canonical/`，不落 `assets/trials/`**。这是这只宠物的**真相源**。
 **之后所有帧一律以三视图做 image-to-image 派生，绝不从 prompt 重新生成**（ADR-007，这是控一致性的主力，破了这条就前功尽弃）。
+三视图由不可再生的家庭照片经多轮生成而来，丢了这只宠物就再也无法一致地补帧，所以它必须进 git。
 
 ---
 
@@ -106,9 +114,19 @@
 
 - [ ] **M1 · 评审台**：全屏透明 `NSPanel` 里按 `baseHeight` 显示一张 PNG。这就是第 1 步的试片评审器。
 - [ ] **M2 · 不抢焦点**：`.nonactivatingPanel` + accessory 激活策略。实测：不在 Dock、不在 Cmd-Tab、点它不切当前 app。
-- [ ] **M3 · 穿透**：`hitTest` 按当前帧 alpha 掩码判命中，未命中返回 `nil`。实测：鼠标划过空白区域时，下层窗口正常收事件。
-      ⚠️ **不要用「全局 `ignoresMouseEvents` + 轮询鼠标位置来回切换」那套**（快速移动会丢事件，且持续轮询破坏 idle 零功耗红线）。
-- [ ] **M4 · 功耗**：`CVDisplayLink` 驱动、idle 降帧、不可见时**停止渲染循环**（不只是隐藏）。用 `powermetrics` 实测 idle CPU 与 Energy Impact，数字记进 `AIREADME/CHANGELOG.md`。这是硬性验收项。
+- [ ] **M3 · 穿透与命中**（先读 ARCHITECTURE「二、点击穿透」，那里讲了为什么这是**两件事**）：
+      主路径 = 窗口 alpha 决定穿透（`isOpaque = false` + `backgroundColor = .clear`，WindowServer 在事件进本进程之前就判掉了）；`hitTest` 只负责事件进来后判定命中哪只宠物。
+      **`hitTest` 返回 `nil` 不会让事件穿透**，只会被本窗口吞掉。
+      ⚠️ 禁止给 contentView 或其 layer 铺任何**覆盖全屏的非透明填充**（调试底色、蒙层、渐晕），会让 WindowServer 吞掉整屏点击，症状是「整块屏幕点不动」，而且查 `hitTest` 查不出来（禁改项 6）。
+      兜底 = `ignoresMouseEvents`，**事件驱动**切换（`NSTrackingArea` / `NSEvent` monitor），禁止定时轮询。
+      验收拆两条，都要**跨 app** 实测：
+      - 穿透：把 Finder 或编辑器窗口压在 panel 下面，空白区的**点击与滚轮**都由下层 app 收到
+      - 命中：两只宠物包围盒重叠时，点到的是视觉上在上面的那只
+- [ ] **M4 · 功耗**：`NSView.displayLink(target:selector:)` 驱动（**`CVDisplayLink` 已弃用禁用**，ADR-011）；idle 用 `preferredFrameRateRange` 降帧；不可见时**停止渲染循环**（不只是隐藏），分两种情形：
+      - 窗口隐藏 / 不在任何显示器上 → displayLink 自动不回调，无需额外代码
+      - ⚠️ **被全屏应用或屏幕共享遮挡不属于上述情形**。本窗口是 `.canJoinAllSpaces + .fullScreenAuxiliary`，遮挡时 displayLink 照常回调，必须显式判 `NSWindow.occlusionState` 不含 `.visible` 时把 `displayLink.isPaused = true`
+      - 锁屏走 `DistributedNotificationCenter` 的 `com.apple.screenIsLocked` / `com.apple.screenIsUnlocked`（`NSWorkspace` 没有锁屏通知）
+      - 验收：`sudo powermetrics --samplers tasks --show-process-energy`（**必须 root**），idle CPU 与 Energy Impact 记进 `AIREADME/CHANGELOG.md`。这是硬性验收项。
 - [ ] **M5 · 加载器**：读 `pets/` 目录 → 解析 `pet.json` → 播状态机。未知字段忽略不报错，坏包跳过不崩溃。
 
 M2 / M3 / M4 是这个项目全部的技术风险所在。**先把这三个打穿，再谈动画好不好看。**
@@ -133,7 +151,7 @@ M2 / M3 / M4 是这个项目全部的技术风险所在。**先把这三个打�
 
 1. **绝不抢焦点**：nonactivating panel，不进 Dock / Cmd-Tab，点它不切 app。
 2. **绝不干扰工作**：默认鼠标划过不响应（背景生物）；全屏应用 / 屏幕共享 / 锁屏时自动隐藏并**停止渲染**；逗猫棒必须显式进出模式，绝不默认跟随鼠标。
-3. **绝不高功耗常驻**：idle 接近零 CPU。验收项，不是优化项。禁 `Timer` 驱动渲染，禁轮询鼠标位置。
+3. **绝不高功耗常驻**：idle 接近零 CPU。验收项，不是优化项。禁 `Timer` 驱动渲染、禁 `CVDisplayLink`（已弃用）、禁定时轮询鼠标位置。
 4. **绝不联网**：app 无任何出站连接，包括检查更新和崩溃上报。素材生成是构建期离线行为。
 5. **绝不把 `assets/reference/` 的原始照片提交进 git。**
 6. **绝不为帧数牺牲一致性**：宁可少状态少帧、靠分层程序化动画补，也不能有一只在某些帧上不像它本猫。

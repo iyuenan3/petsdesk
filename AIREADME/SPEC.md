@@ -1,6 +1,6 @@
 # SPEC · petsdesk · 宠物包格式 v0（draft）
 
-> ⚑ **draft，未经实现验证**。这是素材侧（Codex + gpt-image2）与渲染器侧唯一的交接契约。
+> ⚑ **draft，未经实现验证**。这是素材侧（Codex + gpt-image-2）与渲染器侧唯一的交接契约。
 > v1 跑通第一只之后按实际需要定稿，定稿前 Codex 可以改，**但改了必须同步改这份文件**。
 > 渲染器只认这份契约，绝不硬编码任何一只宠物（见 ARCHITECTURE 禁改项 2）。
 
@@ -12,6 +12,8 @@ pets/
   <pet-id>/               # pet-id = 小写英文 slug，如 xiaohua
     pet.json              # 元数据 + 性格 + 状态机 + 图层
     portrait.png          # 托盘点名菜单用的头像，正方形，@2x
+    canonical/            # 生产期真相源：三视图。ADR-007 派生所有帧靠它
+      front.png  side.png  back.png
     frames/               # 帧图，PNG 带 alpha
       idle_00.png
       walk_00.png ...
@@ -19,8 +21,13 @@ pets/
       body.png  tail.png  ear_l.png  eye_open.png  eye_closed.png
 ```
 
+> `canonical/` 是**构建期资产，渲染器不加载**，但必须随宠物包一起提交进 git。
+> 三视图由不可再生的家庭照片经多轮生成而来，丢了这只宠物就再也无法一致地补帧（ADR-007 的一致性链直接断掉）。
+
 ## 图像规范
-- 格式 PNG，带 alpha 通道，**边缘不留白底**
+- 格式 PNG，带**真 alpha 通道**（不是把棋盘格或白底烤进像素里）
+- **alpha 来源必须显式注明**：模型原生透明，还是出不透明图后抠图。⚠️ `gpt-image-2` 的 `background` 参数只有 `auto` / `opaque`，**不支持 `transparent`**；仍原生支持的是 `gpt-image-1.5`。见 ADR-012
+  - **走抠图路线时**追加边缘验收：放大到 100% 无白边残留、半透明羽化过渡不超过 2px，且必须在**深色和浅色两种壁纸上各看一遍**（白边只在深色壁纸上暴露，这是最容易漏的一关）
 - 出图按 `@3x` 出（基准显示高度 120pt → 素材 360px 高），渲染时下采样
 - 所有帧**必须共用同一画布尺寸与同一脚底锚点**，否则播放时会抖
 - 朝向：素材一律画**朝右**，朝左由渲染器水平翻转，不出两套

@@ -4,7 +4,7 @@
 
 | 依赖 | 用途 | 性质 | 指向 |
 |---|---|---|---|
-| Codex + gpt-image2 | **素材管线**：立绘生成、多状态帧派生。唯一的图源 | 构建期外部工具，**非运行时依赖** | Maxwell 的 Codex 账号 |
+| Codex + OpenAI GPT Image 系列 | **素材管线**：立绘生成、多状态帧派生。唯一的图源。v0 试片走 `gpt-image-1.5`（`gpt-image-2` 不支持透明背景），量产模型待试片定，见 ADR-012 | 构建期外部工具，**非运行时依赖** | Maxwell 的 Codex 账号 |
 | macOS AppKit / Core Animation | 窗口、渲染、事件 | 系统框架 | 无 |
 | `petslog` | 9 只的基础档案（名字、品种、生日、花色）可作**种子数据一次性复制** | **不做运行时耦合**，只 copy 一份静态 JSON | `../petslog/AIREADME/` |
 

@@ -2,13 +2,18 @@
 
 > macOS 桌面宠物：把 Maxwell 家真实的 **7 猫 2 狗** 养在桌面上。纯陪伴，**不接任何 agent 状态**。
 > 本文件是 router；详细真相源在 `AIREADME/`（先读 `AIREADME/INDEX.md`）。
-> 实现交给 **Codex**（其 gpt-image2 是素材管线唯一图源），Codex 的入口是 `AGENTS.md`，内容指向同一套 AIREADME。
+> 实现交给 **Codex**（其 gpt-image-2 是素材管线唯一图源），Codex 的入口是 `AGENTS.md`，内容指向同一套 AIREADME。
 
 ## 状态
 立项 2026-07-27（周一）。**pre-code，零代码零素材。**
 当前唯一在跑的事 = **v0 画风试片**：1 只 × 3 风格（像素 / 粗描边 Q 版 / 拟真毛绒），按 **120pt 真实尺寸**摆在壁纸上评审。画风未定之前不铺量产素材。
 渲染器骨架可与试片并行（用占位素材验证穿透 / 不抢焦点 / idle 功耗）。
 阻塞项：**Maxwell 尚未交付 9 只的参考照片**，也未指定试片对象。
+
+立项当天跑过一轮多 agent 对抗验证（4 视角 8 条指控确认 4 条），修掉两个事实错误：
+① 跨进程穿透归因错（是 WindowServer 按窗口 alpha 判，不是 `hitTest` 返回 `nil`）→ ADR-002 订正 + 禁改项 6；
+② `gpt-image-2` 不支持透明背景，v0 试片改走 `gpt-image-1.5` → ADR-012。
+另修渲染循环选型（`CVDisplayLink` 已弃用 → ADR-011）与产出落点（三视图 / prompt 规格原本都落在 gitignore 目录里）。
 
 ## 加载路由（任务 → 读）
 | 任务 | 读 |
@@ -40,13 +45,16 @@
 
 ## 目录
 ```
-AIREADME/            真相源（先读 INDEX）
-HANDOFF-CODEX.md     交给 Codex 的交接提示词
-AGENTS.md            Codex 入口（指向 CLAUDE.md + AIREADME）
-assets/reference/    原始参考照片 · gitignore · 绝不提交
-pets/<pet-id>/       宠物包（帧图 + pet.json）· 入 git
-pets/relations.json  9×9 关系矩阵
-src/                 Swift 源码（尚未开始）
+AIREADME/                    真相源（先读 INDEX）
+HANDOFF-CODEX.md             交给 Codex 的交接作业书
+AGENTS.md                    Codex 入口（指向 CLAUDE.md + AIREADME）
+assets/reference/            原始参考照片 · gitignore · 绝不提交
+assets/trials/               试片暂存 · gitignore · 不留档
+assets/prompts/<style>.md    风格 prompt 规格 · 入 git · 比任何一张图都值钱
+pets/<pet-id>/canonical/     三视图，一致性链的真相源 · 入 git
+pets/<pet-id>/               宠物包（帧图 + layers + pet.json）· 入 git
+pets/relations.json          9×9 关系矩阵
+src/                         Swift 源码（尚未开始）
 ```
 
 ## 元信息

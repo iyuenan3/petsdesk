@@ -5,9 +5,15 @@
 ## v0.0.0 · 2026-07-27 · 立项
 
 ### Added
-- 项目骨架：`AIREADME/` 12 文件 + `CLAUDE.md`（router）+ `AGENTS.md`（Codex 入口）+ `README.md` + `HANDOFF-CODEX.md`（交接提示词）+ git init
+- 项目骨架：`AIREADME/` 12 文件 + `CLAUDE.md`（router）+ `AGENTS.md`（Codex 入口）+ `README.md` + `HANDOFF-CODEX.md`（交接作业书）+ git init
 - ADR-001..010：定位（纯陪伴不接 agent 状态）/ 单窗口拓扑 / Swift 原生 / 素材解耦 / 画风试片法 / 分层动画 / canonical 三视图 / 性格与关系表 / 背景生物红线 / v1 只做一只
 - `SPEC.md` 宠物包格式 v0（draft）：`pet.json` + `relations.json` + 目录布局 + 图像规范
 
+### Changed（立项当天对抗验证后修，4 视角 8 条指控确认 4 条）
+- **ADR-011** 渲染循环改用 `NSView.displayLink(target:selector:)`；`CVDisplayLink` 已于 macOS 15.0 弃用，列入禁改项 7。补部署目标（最低 macOS 14.0，验收在 26）、`preferredFrameRateRange` 降帧、`occlusionState` 判遮挡、`com.apple.screenIsLocked` 判锁屏、`powermetrics` 需 root
+- **ADR-012** 模型名订正为 `gpt-image-2`（16 处）；查实其 `background` enum 只有 `auto` / `opaque`，**不支持透明背景**，v0 试片改用 `gpt-image-1.5` + `background="transparent"`，量产路线留给试片定。SPEC 补真 alpha 要求与抠图边缘验收
+- **ARCHITECTURE「二、点击穿透」重写**：原稿把跨进程穿透归因给 `hitTest` 返回 `nil`，事实是穿透由 WindowServer 按窗口逐像素 alpha 在事件进本进程之前判定，`hitTest` 只负责判命中哪只。同步订正 ADR-002 的 Tradeoff，新增禁改项 6（禁全屏非透明填充），`ignoresMouseEvents` 从「禁用」放宽为「事件驱动的兜底开关」
+- **产出落点收口**：`canonical/` 三视图入 `pets/<pet-id>/canonical/`、prompt 规格入 `assets/prompts/`、评审记录入 ADR。原稿这三样默认全落在 gitignore 的 `assets/trials/` 里
+
 ### 现状
-零代码零素材。下一个闸口 = v0 画风试片（见 ROADMAP）。
+零代码零素材。下一个闸口 = v0 画风试片（见 ROADMAP），阻塞于参考照片。

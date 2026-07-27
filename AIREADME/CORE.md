@@ -27,4 +27,4 @@ Maxwell 一人（本机 Maxwell-MBP + 工作机 Yuenan-MBP，都是 macOS）。�
 ## 生命周期
 立项 2026-07-27（周一）。当前 = pre-code，零代码零素材。
 下一个闸口 = **v0 画风试片**（1 只 × 3 风格，在真实显示尺寸下评审）。画风未定之前不铺量产素材。
-实现交给 Codex（其 gpt-image2 是素材管线的唯一来源），本 repo 的 AIREADME 是双方共同的真相源。
+实现交给 Codex（其 GPT Image 系列是素材管线的唯一图源），本 repo 的 AIREADME 是双方共同的真相源。

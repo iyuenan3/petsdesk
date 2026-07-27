@@ -8,22 +8,25 @@
 
 - [ ] Maxwell 交付 9 只的参考照片（清单见 `HANDOFF-CODEX.md` 第 0 步）
 - [ ] 指定试片对象：1 只花色辨识度最高的（三花 / 玳瑁 / 奶牛优先）
-- [ ] 3 风格试片：像素风 / 粗描边 Q 版扁平 / 拟真毛绒，同姿态同参考照
+- [ ] 3 风格试片：像素风 / 粗描边 Q 版扁平 / 拟真毛绒，同姿态同参考照同模型参数
+      （模型用 `gpt-image-1.5` + `background="transparent"`，**不是 `gpt-image-2`**，后者不支持透明背景，见 ADR-012）
 - [ ] **按 120pt 摆在真实壁纸上评审**（不是在预览里放大看）
 - [ ] 一致性抽查：选中风格的那只连生 5 张，看漂移
-- [ ] 风格定稿 → 写进 `SPEC.md` 的 `art.style` + 沉淀一份可复用的 prompt 规格
+- [ ] 风格定稿 → `SPEC.md` 的 `art.style` + prompt 规格落 `assets/prompts/<style>.md`（入 git）+ 评审记录进 ADR
+- [ ] 量产模型路线定稿（全程 1.5 vs 2 + 抠图），写进 SPEC「图像规范」的 alpha 来源条
 
 并行（不依赖画风，可与试片同时开）：
-- [ ] 渲染器骨架：全屏 nonactivating panel + alpha hitTest + 用**占位素材**（纯色方块）验证穿透、不抢焦点、idle 功耗
+- [ ] 渲染器骨架：全屏 nonactivating panel + 窗口 alpha 穿透 + alpha 掩码 hitTest 判命中 + 用**占位素材**（纯色方块）验证穿透、不抢焦点、idle 功耗
 
 ## Next · v1 一只跑通全链路
 
 win 判据（全部满足才算过）：
-- [ ] 这只的完整宠物包按 SPEC 产出（三视图 + 各状态帧 + 分层素材 + pet.json）
+- [ ] 这只的完整宠物包按 SPEC 产出（`canonical/` 三视图 + 各状态帧 + 分层素材 + pet.json，全部入 git）
 - [ ] 在桌面上会 idle / walk / sit / sleep，自主活动不出屏
 - [ ] 可被撸（悬停阈值 → happy）、可被拎起拖拽（held → falling → 落地翻身）
 - [ ] **不抢焦点**实测：不在 Dock、不在 Cmd-Tab、点它不切 app
-- [ ] **穿透**实测：鼠标划过空白区域时下层窗口正常接收事件
+- [ ] **穿透**实测（跨 app）：Finder / 编辑器压在下面，空白区的点击与滚轮都由下层 app 收到
+- [ ] **命中**实测：两只宠物包围盒重叠时，点到的是视觉上在上面的那只
 - [ ] **功耗**实测：`powermetrics` 记录 idle CPU 与 Energy Impact，数字写进 CHANGELOG
 - [ ] 全屏应用 / 锁屏时自动隐藏且停止渲染
 - [ ] 埋 1 个稀有事件试水

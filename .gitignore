@@ -13,5 +13,9 @@ DerivedData/
 xcuserdata/
 .swiftpm/
 
-# 试片中间产物（评审完即弃，只有定稿的 canonical 三视图入 pets/）
+# 试片中间产物（暂存区，评审完即弃）
+# ⚠️ 要长期留存的三样东西都不落这里：
+#   canonical 三视图 → pets/<pet-id>/canonical/   （入 git）
+#   风格 prompt 规格 → assets/prompts/<style>.md   （入 git）
+#   评审记录         → AIREADME/DECISIONS.md 的 ADR
 assets/trials/

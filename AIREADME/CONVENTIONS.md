@@ -9,8 +9,9 @@
 - 中文名只出现在 `pet.json` 的 `name` 字段和 UI 上，不参与任何路径或标识。
 
 ## 素材
-- 一律 PNG 带 alpha，边缘不留白底。
+- 一律 PNG 带**真 alpha 通道**（非棋盘格 / 白底烤进像素），边缘不留白底。alpha 来源与抠图验收见 `AIREADME/SPEC.md`「图像规范」。
 - 按 `@3x` 出图（基准 120pt → 360px 高）。
+- 定稿的风格 prompt 规格落 `assets/prompts/<style>.md`（**入 git**）；canonical 三视图落 `pets/<pet-id>/canonical/`（**入 git**）。`assets/reference/` 与 `assets/trials/` 是 gitignore 的，任何要长期留存的产物都不许留在那里。
 - **同一只的所有帧共用同一画布尺寸与同一脚底锚点**，否则播放会抖。
 - 朝向一律画**朝右**，朝左由渲染器翻转，不出两套素材。
 
@@ -21,8 +22,9 @@
 
 ## 禁用模式
 - ❌ 代码里出现任何一只宠物的名字、花色或专属逻辑（见 ARCHITECTURE 禁改项 2）。
-- ❌ `Timer` 驱动渲染循环。用 `CVDisplayLink` / `CADisplayLink`。
-- ❌ 轮询鼠标位置来切换 `ignoresMouseEvents`。用 `hitTest` 返回 `nil`（见 ARCHITECTURE 禁改项）。
+- ❌ `Timer` 驱动渲染循环，❌ `CVDisplayLink`（macOS 15 起已弃用）。统一用 `NSView.displayLink(target:selector:)`。
+- ❌ **定时轮询**鼠标位置来切换 `ignoresMouseEvents`（丢事件 + 破坏 idle 零功耗）。穿透主路径是窗口 alpha，`ignoresMouseEvents` 只作事件驱动的兜底开关，见 ARCHITECTURE「二、点击穿透」。
+- ❌ 给 contentView 或其 layer 铺任何**覆盖全屏的非透明填充**（含调试底色、蒙层、渐晕）。会让 WindowServer 吞掉整屏点击，见 ARCHITECTURE 禁改项 6。
 - ❌ 任何出站网络调用，包括「检查更新」「崩溃上报」。
 - ❌ 把 `assets/reference/` 下的原始照片提交进 git。
 

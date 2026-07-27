@@ -1,2 +1,3 @@
-原始参考照片放这里，每只一个子目录（assets/reference/<pet-id>/）。
-本目录已 gitignore，绝不提交（见 AIREADME/CORE 红线）。
+9 只的参考照片放这里，每只一个子目录（`assets/reference/<pet-id>/`）。
+每只 3~5 张，最关键的是**全身侧面站姿 / 走姿**（缺了出不了行走帧）。
+照片随项目一起进 git 并公开（ADR-013）。

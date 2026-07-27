@@ -52,8 +52,8 @@
 - **`hitTest(_:)` 只在事件已经进来之后起作用**，用途是判定命中的是哪只宠物、是否命中它当前帧的不透明像素（两只宠物包围盒重叠时不可省，对应 SPEC 的 `hitbox: "alpha"`）。
 - **`hitTest` 返回 `nil` 不会让事件穿透**，只会让本窗口把它吞掉。AppKit 没有任何 API 能把已投递到本进程的鼠标事件转交给别的 app。
 
-> **兜底路径**：`ignoresMouseEvents` 保留为兼容开关，允许用**事件驱动**方式切换（`NSTrackingArea` 或 `NSEvent.addGlobalMonitorForEvents`）。
-> 禁的是**定时轮询鼠标位置**那套写法（快速移动丢事件 + 持续轮询破坏 idle 零功耗红线），不是禁这个 API 本身。
+> **兜底**：`ignoresMouseEvents` 可以留作兼容开关，用**事件驱动**方式切换（`NSTrackingArea` / `NSEvent` monitor）。
+> 别用定时轮询鼠标位置那套写法：快速移动会丢事件，而且持续轮询会毁掉 idle 功耗。
 
 ### 三、宠物：状态机 + 图层
 每只 `PetActor` 持有：
@@ -76,11 +76,10 @@
   - 锁屏走 `DistributedNotificationCenter` 的 `com.apple.screenIsLocked` / `com.apple.screenIsUnlocked`（`NSWorkspace` 没有锁屏通知）
 - 验收：`sudo powermetrics --samplers tasks --show-process-energy`（**必须 root**，否则直接报 `powermetrics must be invoked as the superuser`），idle CPU 与 Energy Impact 数字写进 CHANGELOG
 
-## 禁改项（改了要先回写 DECISIONS）
-1. **单窗口拓扑**。改成一只一窗口就杀掉了宠物互动。
-2. **渲染器不认识具体宠物**。app 里绝不能出现任何一只猫的名字、花色、专属逻辑，一切从 `pets/` 读。
-3. **零网络**。app 不得引入任何发起出站连接的代码路径。
-4. **nonactivating**。任何让窗口能被激活、进 Dock 或 Cmd-Tab 的改动都是红线。
-5. **原始照片不进 git**。
-6. **contentView 及其任何 layer 绝不允许出现覆盖全屏的非透明填充**。包括调试底色、逗猫模式蒙层、渐晕、`shouldRasterize` 产生的整屏 surface。一旦全屏出现非零 alpha，WindowServer 立刻开始吞掉整屏点击，此时 `hitTest` 返回 `nil` 也救不了，表现是「整块屏幕点不动」。需要蒙层时只在宠物周围局部铺，或另开小窗口。不要靠「调得很淡应该没事」，一律禁止比卡阈值安全。
-7. **`CVDisplayLink`**。已弃用，禁用，见「五、功耗」与 ADR-011。
+## 几个反直觉的点（这节能省你很多时间）
+
+1. **不要给 contentView 或它的 layer 铺覆盖全屏的非透明填充**。调试底色、逗猫模式蒙层、渐晕、`shouldRasterize` 产生的整屏 surface 都算。一旦全屏出现非零 alpha，WindowServer 立刻开始吞掉整屏点击，症状是「整块屏幕点不动」，而且**查 `hitTest` 永远查不出来**。需要蒙层就只在宠物周围局部铺，或另开一个小窗口。
+2. **`CVDisplayLink` 已于 macOS 15.0 弃用**，替代是 `NSView.displayLink(target:selector:)`。见「五、功耗」与 ADR-011。
+3. **`NSView.displayLink` 的自动挂起覆盖不到「被全屏应用或屏幕共享遮挡」**。本窗口是 `.canJoinAllSpaces + .fullScreenAuxiliary`，遮挡时它照常回调，要自己判 `occlusionState`。
+4. **单窗口拓扑是刻意的**。改成一只一窗口，宠物之间就看不见彼此、无法互相遮挡，互动这个核心乐趣直接没了（ADR-002）。
+5. **渲染器不该认识任何一只具体宠物**。app 里出现某只猫的名字或花色分支，就意味着加第 10 只要改代码（ADR-004）。想让某只特别一点，走 `pet.json` 的参数。

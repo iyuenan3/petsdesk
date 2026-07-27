@@ -15,5 +15,10 @@
 - **ARCHITECTURE「二、点击穿透」重写**：原稿把跨进程穿透归因给 `hitTest` 返回 `nil`，事实是穿透由 WindowServer 按窗口逐像素 alpha 在事件进本进程之前判定，`hitTest` 只负责判命中哪只。同步订正 ADR-002 的 Tradeoff，新增禁改项 6（禁全屏非透明填充），`ignoresMouseEvents` 从「禁用」放宽为「事件驱动的兜底开关」
 - **产出落点收口**：`canonical/` 三视图入 `pets/<pet-id>/canonical/`、prompt 规格入 `assets/prompts/`、评审记录入 ADR。原稿这三样默认全落在 gitignore 的 `assets/trials/` 里
 
+### Changed（Maxwell 拍板，ADR-013）
+- **开源公开**：宠物名字 / 参考照片 / 立绘 / 性格与关系数据全部入 git，计划推 GitHub 公开仓。`.gitignore` 只留构建产物。加 MIT LICENSE
+- **拆掉红线体系**：CORE 的六条「绝不」压成两条**设计前提**（不抢焦点 / idle 不掉电）；ARCHITECTURE 的七条禁改项改写成「几个反直觉的点」（措辞从禁令改成会省时间的事实）；CLAUDE.md / AGENTS.md / HANDOFF 里的红线复述全部删除，每条只在一处展开
+- 两条被降级的约束**保留在 ROADMAP 的 v1 验收清单里**，靠验收兜住而不是靠禁令（ADR-013 Tradeoff）
+
 ### 现状
 零代码零素材。下一个闸口 = v0 画风试片（见 ROADMAP），阻塞于参考照片。

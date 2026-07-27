@@ -12,7 +12,7 @@
       （模型用 `gpt-image-1.5` + `background="transparent"`，**不是 `gpt-image-2`**，后者不支持透明背景，见 ADR-012）
 - [ ] **按 120pt 摆在真实壁纸上评审**（不是在预览里放大看）
 - [ ] 一致性抽查：选中风格的那只连生 5 张，看漂移
-- [ ] 风格定稿 → `SPEC.md` 的 `art.style` + prompt 规格落 `assets/prompts/<style>.md`（入 git）+ 评审记录进 ADR
+- [ ] 风格定稿 → `SPEC.md` 的 `art.style` + prompt 规格落 `assets/prompts/<style>.md` + 评审记录进 ADR
 - [ ] 量产模型路线定稿（全程 1.5 vs 2 + 抠图），写进 SPEC「图像规范」的 alpha 来源条
 
 并行（不依赖画风，可与试片同时开）：
@@ -21,7 +21,7 @@
 ## Next · v1 一只跑通全链路
 
 win 判据（全部满足才算过）：
-- [ ] 这只的完整宠物包按 SPEC 产出（`canonical/` 三视图 + 各状态帧 + 分层素材 + pet.json，全部入 git）
+- [ ] 这只的完整宠物包按 SPEC 产出（`canonical/` 三视图 + 各状态帧 + 分层素材 + pet.json）
 - [ ] 在桌面上会 idle / walk / sit / sleep，自主活动不出屏
 - [ ] 可被撸（悬停阈值 → happy）、可被拎起拖拽（held → falling → 落地翻身）
 - [ ] **不抢焦点**实测：不在 Dock、不在 Cmd-Tab、点它不切 app
@@ -46,7 +46,7 @@ win 判据（全部满足才算过）：
 
 ## 搁置（明确不做，见 CORE Non-Goals）
 - 跨平台（Windows / Linux）
-- 联网 / 云同步 / 遥测 / 更新检查
-- 宠物商店 / 对外分发 / 上架
+- 运行时联网 / 云同步 / 遥测 / 更新检查
+- 上架、公证、宠物商店
 - 养成数值 / 成就 / 经济系统
 - 任何 agent 或系统状态显示（ADR-001）

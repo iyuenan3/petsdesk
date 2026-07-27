@@ -1,7 +1,7 @@
 # petsdesk · 桌上九只 · AIREADME
 > 个人优先的 macOS 多宠桌面陪伴 app，Maxwell 家 7 猫 2 狗是首个完整家庭包 ｜ 生命周期: pre-code
-> last-synced: fad2c48 · 2026-07-28
-<!-- 2026-07-28 根据 Maxwell 需求访谈重建产品基线；当前工作树尚未提交，因此锚点指向更新前 HEAD。 -->
+> last-synced: acade71 · 2026-07-28
+<!-- 2026-07-28 根据 Maxwell 需求访谈重建产品基线，并创建 GitHub 公开仓库。 -->
 
 ## 状态
 
@@ -17,7 +17,7 @@
 | CONVENTIONS | ⚑ | 家庭包、数据分层与行为约定已定；Swift 代码与测试约定待原型补充 |
 | MEMORY | ⚑ | 尚无实战事故，保留目标 macOS、多显示器、命中与可见性预判风险 |
 | CHANGELOG | ✅ | v0.0.0 立项；v0.0.1 产品基线重建 |
-| DEPLOYMENT | ⚑ | 纯本地 app + 可导入家庭包；实际目录、签名与最低系统待原型定稿 |
+| DEPLOYMENT | ⚑ | GitHub 公开仓 + 纯本地 app + 可导入家庭包；实际目录、签名与最低系统待原型定稿 |
 
 ## 当前产品结论
 

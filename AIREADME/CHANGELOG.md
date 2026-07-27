@@ -9,6 +9,8 @@
 - ADR-014..018：九宠 MVP、直接交互、家庭包与行为模型、每显示器舞台、后置 LLM / 音效 / 屏保 / Watch
 - 家庭包 v1 draft：`household.json` + `pet.json` + `behavior.json` + 定向 `relations.json`
 - 朋友家庭包的本地导入边界：朋友自行提供合规素材，app 不负责原始照片生成
+- GitHub 公开仓库 `iyuenan3/petsdesk`，默认分支 `main`
+- 面向开源访问者的项目 README
 
 ### Changed
 - 产品成功从“单宠 120pt 试片与连续生图稳定”改为“九只可辨认、行为像本宠、可陪伴且可控收纳”

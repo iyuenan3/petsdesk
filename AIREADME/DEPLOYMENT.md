@@ -6,6 +6,10 @@
 
 pre-code，尚未产出可运行 app。
 
+- 公开仓库：`https://github.com/iyuenan3/petsdesk`
+- 默认分支：`main`
+- 本地 `main` 跟踪 `origin/main`
+
 ## 计划产物
 
 - `petsdesk.app`：核心运行程序。
@@ -42,7 +46,7 @@ MVP 不包含屏保模块、watchOS app 或音效资源。
 
 - 使用 Xcode 或 Swift 构建。
 - MVP 可直接从构建目录运行，或拖入 `/Applications`。
-- 开源仓不以 Mac App Store、公证或自动更新为 MVP 目标。
+- GitHub 公开仓不以 Mac App Store、公证或自动更新为 MVP 目标。
 - 签名与分发方式在首次可运行构建后决定。
 
 ## 升级与回滚

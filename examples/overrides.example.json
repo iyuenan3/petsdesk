@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "pets": [
+    {
+      "petId": "pet-01",
+      "lifeStage": "senior",
+      "personality": {
+        "activity": 0.2,
+        "sleepiness": 0.9
+      },
+      "preferences": {
+        "toys": {
+          "laser": 0.1
+        },
+        "zones": [
+          "dock-right"
+        ]
+      }
+    }
+  ],
+  "relations": [
+    {
+      "from": "pet-01",
+      "to": "pet-02",
+      "attitude": "tolerate",
+      "strength": 0.5
+    }
+  ]
+}

@@ -2,7 +2,21 @@
 
 > 每条 = 现象 + 根因 + 结论 / 避免。踩坑与事故记这里，决策记 DECISIONS。
 
-⚑ 立项占位，尚无实战记录。
+## 2026-07-28 · SwiftPM 在受限执行环境内二次沙箱失败
+
+**现象**：`swift test` 在 Codex 的 workspace 沙箱中报模块缓存写入失败，改到 `/tmp` 后又出现 `sandbox-exec: Operation not permitted`。
+
+**根因**：SwiftPM 会启动自己的构建沙箱，并写入 Xcode 与 Clang 模块缓存。外层受限沙箱不允许这层嵌套行为。
+
+**结论**：在本地开发机直接运行不受影响。Codex 环境需要使用完整 Xcode `DEVELOPER_DIR`、把缓存放到 `/tmp`，并以获批的非沙箱命令运行测试。不得把这个环境问题误判为项目编译失败。
+
+## 2026-07-28 · `main.swift` 与 `@main` 冲突
+
+**现象**：SwiftPM 报错：`'main' attribute cannot be used in a module that contains top-level code`，文件中明明只有声明。
+
+**根因**：可执行 target 中名为 `main.swift` 的文件本身被 Swift 当作顶层入口，同时文件又使用 `@main`，形成两个入口语义。
+
+**结论**：入口文件改名为 `PetsDeskApplication.swift`，保留 `@main`。以后不要把含 `@main` 的文件命名为 `main.swift`。
 
 预期最先踩到的几个坑（**未验证，属预判不属记录**，真踩到后按格式改写成正式条目）：
 - 生图模型派生帧时花色位置漂移（预判缓解见 ADR-007）

@@ -4,11 +4,12 @@
 
 ## 现状
 
-pre-code，尚未产出可运行 app。
+已有可构建、可启动的 SwiftPM 技术原型，尚未打包为可分发的 `.app`。
 
 - 公开仓库：`https://github.com/iyuenan3/petsdesk`
 - 默认分支：`main`
 - 本地 `main` 跟踪 `origin/main`
+- 开发分支：`codex/overnight-foundation`
 
 ## 计划产物
 
@@ -21,33 +22,38 @@ MVP 不包含屏保模块、watchOS app 或音效资源。
 
 - 首要设备：Maxwell 的 MacBook。
 - 支持 MacBook 内屏与外接显示器共同使用。
-- 最低 macOS 版本在窗口和输入原型验证后定稿，当前候选为 macOS 14+。
+- Swift package 最低版本当前为 macOS 14。
 
 ## 本地目录
 
-计划使用：
+当前已经使用：
 
 ```text
 ~/Library/Application Support/petsdesk/
-  households/
-  profiles/
-  settings/
-  logs/
+  overrides.json
 ```
 
-- `households/`：已导入家庭包的本地副本或引用。
-- `profiles/`：未来问卷与编辑器产生的性格、偏好和关系覆盖。
-- `settings/`：闲置阈值、快捷键、当前家庭和提醒设置。
-- `logs/`：本地诊断日志，不上传。
+- `overrides.json`：生命阶段、性格、偏好与定向关系的本地覆盖。
+- 闲置阈值当前写入 `UserDefaults`。
+- 家庭包图形化导入尚未实现，开发时用 `PETSDESK_HOUSEHOLD` 指向包目录。
+- `PETSDESK_OVERRIDES` 可以覆盖默认本地档案路径。
 
-实际目录结构在首个原型落地后以代码为准并回写本文件。
+家庭包复制、当前家庭选择、诊断日志和图形化设置的目录在实现时继续回写本文件。
 
 ## 构建与安装
 
-- 使用 Xcode 或 Swift 构建。
+- 使用 Xcode 26.6 工具链和 Swift Package Manager 构建。
 - MVP 可直接从构建目录运行，或拖入 `/Applications`。
 - GitHub 公开仓不以 Mac App Store、公证或自动更新为 MVP 目标。
 - 签名与分发方式在首次可运行构建后决定。
+
+当前开发命令：
+
+```bash
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk-validate <家庭包目录>
+```
 
 ## 升级与回滚
 

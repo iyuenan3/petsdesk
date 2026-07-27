@@ -6,7 +6,7 @@ petsdesk 起源于一个很私人的愿望：我在杭州工作，家里的 7 �
 
 它们会始终悬浮在桌面上，有各自的性格、作息、招牌动作和真实关系。你可以撸它们、拎起它们、用玩具陪它们玩，也可以在准备专注工作时把它们赶到屏幕边缘，只留下半个脑袋偷看。
 
-> 项目目前处于 pre-code 阶段。PRD 和家庭包契约已经完成第一轮重建，代码与正式宠物素材尚未开始交付。
+> 项目目前处于技术原型阶段。Swift/AppKit 底座已经可以构建和启动，当前使用 7 只占位猫和 2 只占位狗；正式宠物素材尚未开始制作。
 
 ## 想做成什么
 
@@ -84,6 +84,58 @@ MVP 必须包含 Maxwell 家完整的 7 猫 2 狗。单宠和双宠版本只用�
 
 音效、家庭档案问卷、屏保、Apple Watch 和可选 LLM 场景导演不进入 MVP。
 
+## 当前原型
+
+已经实现：
+
+- Swift Package Manager 项目和 macOS 菜单栏入口
+- 每块显示器一个透明舞台，共享同一个九宠模拟世界
+- 九只矢量占位宠物，启动时默认全部放出
+- 直接点击、拖拽、左右边缘与底部 Dock 两侧收纳
+- “隐藏全部”“全部放出”和专注会话状态
+- 约 40 分钟首次提醒、约 20 分钟递增提醒的可测试状态机
+- 默认 5 分钟且可配置的键鼠闲置检测
+- 猫狗物种模板、个体性格、素材能力、偏好和定向关系
+- 激光笔、逗猫棒、飞盘和零食的统一道具接口
+- 家庭包解析、坏宠物隔离、PNG alpha 与尺寸校验
+- 锁屏和系统睡眠时暂停舞台与专注计时
+
+仍需在 Maxwell 的真实工作环境中验证：
+
+- 透明空白区域跨应用点击与滚轮穿透
+- nonactivating 舞台在不同 Space 和全屏组合下是否始终不抢焦点
+- 单屏全屏视频保护和多屏空闲屏迁移
+- 九只同时活动的 CPU、GPU、内存和电量表现
+- 正式素材在真实壁纸和实际显示尺寸下的辨识度
+
+## 构建与运行
+
+需要 Xcode 及 macOS 14 或更高版本。
+
+```bash
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
+```
+
+启动后在菜单栏寻找 `🐾`。原型默认显示九只占位宠物。
+
+校验家庭包：
+
+```bash
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+  swift run petsdesk-validate /path/to/example.petsdesk-family
+```
+
+临时加载一个家庭包：
+
+```bash
+PETSDESK_HOUSEHOLD=/path/to/example.petsdesk-family \
+  DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+  swift run petsdesk
+```
+
+家庭包即使加载成功，目前仍用矢量占位外观渲染。正式 PNG 动画渲染管线将在画风与素材规格由 Maxwell 评审后接入。
+
 ## 实现方向
 
 - Swift + AppKit + Core Animation
@@ -93,7 +145,7 @@ MVP 必须包含 Maxwell 家完整的 7 猫 2 狗。单宠和双宠版本只用�
 - 素材、行为档案、关系与核心代码分离
 - MVP 运行时不联网
 
-项目仍在原型前阶段，具体 AppKit 窗口、事件穿透和最低系统版本需要在目标 MacBook 上实测后定稿。
+最低系统版本暂定为 macOS 14。具体 AppKit 窗口、事件穿透、全屏媒体保护和功耗仍需要在目标 MacBook 上实测后定稿。
 
 ## 路线
 
@@ -118,7 +170,8 @@ MVP 必须包含 Maxwell 家完整的 7 猫 2 狗。单宠和双宠版本只用�
 
 - 2026-07-27：项目立项。
 - 2026-07-28：根据真实使用场景重建 PRD、家庭包与行为模型。
-- 下一步：家庭资料收集、单宠窗口原型和九角色占位性能验证。
+- 2026-07-28：完成首个可构建技术底座、九宠占位舞台和核心状态机。
+- 下一步：目标机交互与功耗验证、正式家庭资料收集和宠物画风试片。
 
 ## License
 

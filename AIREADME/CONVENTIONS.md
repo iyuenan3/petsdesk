@@ -1,6 +1,6 @@
 # CONVENTIONS · petsdesk
 
-> ⚑ Swift 文件组织与测试基线在首个原型落地后补充。以下约定从家庭包 v1 draft 起生效。
+> 家庭包 v1 draft 与首个 Swift 原型共同采用的约定。
 
 ## 命名
 
@@ -44,6 +44,22 @@
 - 全局产品模式与单只宠物动画状态分开命名，例如 `userInactive` 与 `petIdle`。
 - 窗口、输入、多显示器和功耗先用占位素材验证。
 - 朋友家庭包先走校验器，再进入运行时。
+
+## Swift
+
+- `PetsDeskCore` 不依赖具体宠物名字或图像内容，纯规则优先放这里并用 XCTest 覆盖。
+- `PetsDeskApp` 承担 AppKit、显示器、菜单栏、全局键鼠状态和系统生命周期。
+- `PetsDeskValidate` 只组合核心加载器与校验器，不复制校验规则。
+- 时间相关规则使用显式 `TimeInterval` 输入，测试不得真实等待 40 分钟。
+- 随机行为需要可复现的熵输入或稳定种子，测试不得依赖某次随机恰好命中。
+- AppKit 行为分为“编译与启动冒烟通过”和“目标机人工验收通过”，两者不得混写。
+
+开发命令：
+
+```bash
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
+```
 
 ## Avoid
 

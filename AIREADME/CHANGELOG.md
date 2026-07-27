@@ -2,6 +2,31 @@
 
 > 版本块 = 版本 + 日期 + Added / Changed / Fixed / Removed / Deprecated。理由链 DECISIONS。
 
+## v0.1.0 · 2026-07-28 · 技术底座原型
+
+### Added
+- SwiftPM 工程：`PetsDeskCore`、`PetsDeskApp`、`PetsDeskValidate` 和 XCTest
+- 家庭包模型、严格与恢复式加载器、PNG alpha 与尺寸校验、路径安全和命令行校验器
+- 猫狗物种模板、个体性格、能力过滤、偏好、定向关系和本地覆盖合并
+- 自由模式闲置策略、专注会话、约 40 分钟首次提醒和约 20 分钟递增提醒
+- 7 只占位猫与 2 只占位狗的共享模拟世界
+- 每显示器 AppKit 透明舞台、直接拖拽、边缘偷看、全员收纳和全员放出
+- 激光笔、逗猫棒、飞盘和零食的统一道具接口与占位交互
+- 锁屏和系统睡眠暂停，解锁与唤醒后恢复原会话
+- 31 项自动化测试
+
+### Changed
+- 生命周期从 pre-code 进入技术原型
+- ADR-011 的单个 view display link 细化为单个 `NSScreen.displayLink` 推进共享世界，见 ADR-019
+- 本地行为覆盖落点定为 `Application Support/petsdesk/overrides.json`
+- 单宠文件损坏可隔离跳过，家庭级清单、关系文件和不安全路径仍拒绝整包
+
+### Known gaps
+- 正式 PNG 动画渲染与逐帧 alpha 命中尚未接入
+- 跨应用点击穿透、不抢焦点、Space、全屏媒体和显示器热插拔需要目标机人工验收
+- 功耗尚未运行 `powermetrics`，不能宣称达标
+- 正式九宠素材、真实档案与关系尚未创建
+
 ## v0.0.1 · 2026-07-28 · 产品基线重建
 
 ### Added

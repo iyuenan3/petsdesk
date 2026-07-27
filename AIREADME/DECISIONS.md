@@ -3,6 +3,7 @@
 > 每条 = Problem / Constraint / Decision / Alternatives（否决）/ Tradeoff。
 > ADR-001..013 为 2026-07-27 立项与当天订正。
 > ADR-014..018 为 2026-07-28 根据 Maxwell 真实使用场景重建产品基线，并显式订正与新 PRD 冲突的旧结论。
+> ADR-019..020 为首个 Swift/AppKit 原型落地后的实现细化。
 > 历史 ADR 不改写；当前结论以编号更大的订正条目为准。
 
 ---
@@ -223,3 +224,24 @@
 ④ 自定义屏保、Apple Watch 离席检测和窗口化视频语义进入 Later。
 **Alternatives**：MVP 直接接远程 LLM（否决：延迟、费用、网络和不可用状态没有对应核心价值）；MVP 同时做音效与屏保（否决：扩大素材和系统集成范围）。
 **Tradeoff**：MVP 的场景组合上限较低，但核心陪伴在离线、无模型情况下仍然成立；后续能力可以作为可选增强逐项验证。
+
+---
+
+## ADR-019 · 共享世界只由一个 `NSScreen.displayLink` 推进
+**日期**：2026-07-28（首个实现原型）
+**Problem**：每块显示器各有一个舞台 view。如果每个 view 都建立 display link 并直接推进 `SimulationWorld`，双屏时同一世界会被重复 tick，速度和专注时钟都可能随屏幕数量变化。
+**Constraint**：所有舞台必须共享同一位置、关系、行为和专注会话；渲染节奏要与显示刷新同步，同时避免固定高频 `Timer`。
+**Decision**：运行时选择一块当前屏幕创建单个 `NSScreen.displayLink`，每次回调只推进共享世界一次，再把同一快照分发给所有舞台。屏幕变化时重建 link；边缘休息、用户活跃和无人放风使用不同 `preferredFrameRateRange`。锁屏与睡眠显式暂停。
+**Alternatives**：每个 `NSView.displayLink` 各自推进（否决：多屏重复 tick）；固定 `Timer`（否决：与显示不同步且隐藏时浪费）；独立后台时钟加每屏渲染 link（暂缓：原型复杂度没有收益）。
+**Tradeoff**：失去 `NSView.displayLink` 随 view 离屏自动挂起的便利，必须自己处理锁屏、睡眠和无显示器状态。换来世界时间与显示器数量无关。
+**订正**：本条细化 ADR-011。仍使用 Apple 在 macOS 14 提供的 display link 家族，只把绑定对象从 view 改为 screen。
+
+---
+
+## ADR-020 · 首个穿透原型用鼠标位置门控整个舞台
+**日期**：2026-07-28（首个实现原型）
+**Problem**：一个显示器只有一个全屏透明 panel。宠物可见区域必须收事件，其他位置必须让下层 app 收事件，单靠 view 的 `hitTest(nil)` 无法把已经进入本窗口的点击转交给别的进程。
+**Constraint**：原型目前使用矢量占位宠物，没有正式动画帧 alpha 掩码；目标 macOS 的透明窗口事件行为存在版本回归风险。
+**Decision**：每次显示刷新前，用当前鼠标位置查询舞台内视觉上层宠物的可见形状。命中宠物时把 panel 的 `ignoresMouseEvents` 设为 false，未命中时设为 true。事件进入进程后仍由宠物 view 做第二次形状命中与 z-order 选择。
+**Alternatives**：只返回 `hitTest(nil)`（否决：下层进程拿不到该事件）；一宠一窗口（否决：破坏同屏共享遮挡与窗口拓扑）；假定 WindowServer 在所有目标版本都按 backing alpha 稳定判定（否决：尚未实测且有系统回归记录）。
+**Tradeoff**：鼠标快速移动与点击之间存在一个显示帧内的理论竞态，滚轮与跨 app 行为也必须人工验证。正式素材接入后仍要比较逐像素窗口 alpha 和事件门控的实际可靠性，本条不是最终验收结论。

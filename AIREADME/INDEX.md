@@ -1,7 +1,7 @@
 # petsdesk · 桌上九只 · AIREADME
 > macOS 桌面宠物：把 Maxwell 家真实的 7 猫 2 狗养在桌面上，纯陪伴、不接任何 agent 状态 ｜ 生命周期: 立项 pre-code
-> last-synced: 753081b · 2026-07-27
-<!-- 立项首个 commit；check.sh --drift 据此算 AIREADME 落后 HEAD 多少 commit -->
+> last-synced: 3c92549 · 2026-07-27
+<!-- 立项 + 对抗验证修复；check.sh --drift 据此算 AIREADME 落后 HEAD 多少 commit -->
 
 ## 状态
 | 文件 | 状态 | 摘要 |

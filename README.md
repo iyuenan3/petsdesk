@@ -1,4 +1,4 @@
-# petsdesk · 桌上九只
+# petsdesk · 桌面宠物
 
 把真实的猫猫狗狗带到 macOS 桌面上。
 

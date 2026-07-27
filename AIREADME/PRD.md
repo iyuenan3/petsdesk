@@ -1,4 +1,4 @@
-# PRD · petsdesk（桌上九只）
+# PRD · petsdesk（桌面宠物）
 
 ## 1. Summary
 

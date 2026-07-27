@@ -1,4 +1,4 @@
-# CORE · petsdesk（桌上九只）
+# CORE · petsdesk（桌面宠物）
 
 ## 身份
 

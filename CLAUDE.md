@@ -1,4 +1,4 @@
-# CLAUDE.md · petsdesk（桌上九只）· router
+# CLAUDE.md · petsdesk（桌面宠物）· router
 
 > macOS 桌面宠物：把 Maxwell 家真实的 **7 猫 2 狗** 养在桌面上。纯陪伴，**不接任何 agent 状态**。
 > 本文件是 router；详细真相源在 `AIREADME/`（先读 `AIREADME/INDEX.md`）。
@@ -53,6 +53,6 @@ src/                         Swift 源码（尚未开始）
 
 ## 元信息
 - git: main。计划开源到 GitHub 公开仓（`iyuenan3/petsdesk`），宠物名字 / 照片 / 立绘都公开。**尚未创建远程，待 Maxwell 确认后再 push。**
-- slug `petsdesk` / 中文名「桌上九只」。
+- slug `petsdesk` / 中文名「桌面宠物」。
 - 中文产出不使用破折号（`——` / `—`）。
 - AIREADME 体系：`/aireadme` 触发维护；标准在 `~/.claude/skills/aireadme/`。

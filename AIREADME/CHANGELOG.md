@@ -2,6 +2,27 @@
 
 > 版本块 = 版本 + 日期 + Added / Changed / Fixed / Removed / Deprecated。理由链 DECISIONS。
 
+## v0.1.3 · 2026-07-28 · 隐藏全过程防重叠
+
+### Added
+- `PetRoutePlanner`：按目标槽位占用关系安排出发顺序，并在完整宠物窗口之间规划绕行路径
+- 两项逐帧隐藏测试，覆盖 1000 × 700 测试空间与目标机 2056 × 1329 分辨率、60Hz 推进
+- `PetsDeskEventDriver overlap-check`：直接从 WindowServer 连续采样实际宠物窗口并报告首次相交
+- 锁屏下可运行的确定性自动隐藏时钟，只在 `PETSDESK_SELF_TEST_HIDE=1` 验收模式启用
+
+### Fixed
+- 修复直线隐藏轨迹在途中穿过其他宠物，以及后出发宠物挡住先到达槽位的问题
+- 修复多段路径在拐点丢失本帧剩余路程，导致实际完成时间晚于下一只出发时间
+- 修复 macOS 自动约束 titled panel 到可见区域，导致底部偷看宠物被抬高并撞上左下角宠物
+
+### Verification
+- 41 项 Swift 测试通过，Release 构建与格式检查通过
+- 目标 MacBook 上连续 15 秒采样 515 次，每次均观察到 9 个宠物小窗口，隐藏全过程零重叠
+- 最终底部窗口位于 WindowServer y=1302/1304，左右边缘与 Dock 两侧的完整窗口边界互不相交
+
+### Pending manual check
+- Computer Use 仍因 Mac 锁定而不能发送真实鼠标事件；点击、拖动、抚摸、跨 app 穿透和不抢焦点待解锁后完成
+
 ## v0.1.2 · 2026-07-28 · 可重复桌面交互验收
 
 ### Added

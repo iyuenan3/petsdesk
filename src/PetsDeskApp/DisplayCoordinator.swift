@@ -18,6 +18,7 @@ final class DisplayCoordinator {
   private var stages: [String: Stage] = [:]
   private var petWindows: [String: PetWindow] = [:]
   private var lastPetOrder: [String] = []
+  private var lastLoggedOverlaps: Set<String> = []
   private let debugLayout =
     ProcessInfo.processInfo.environment["PETSDESK_DEBUG_LAYOUT"] == "1"
 
@@ -75,6 +76,7 @@ final class DisplayCoordinator {
       lastPetOrder.removeAll()
     }
 
+    var renderedFrames: [String: NSRect] = [:]
     for (index, pet) in pets.enumerated() {
       guard let stage = stages[pet.displayID] else {
         continue
@@ -102,6 +104,7 @@ final class DisplayCoordinator {
         width: pet.size.width,
         height: pet.size.height
       )
+      renderedFrames[pet.id] = contentFrame
       setContentFrame(contentFrame, for: petWindow.panel)
       petWindow.view.frame = NSRect(
         origin: .zero,
@@ -114,6 +117,7 @@ final class DisplayCoordinator {
       )
     }
     reorderPetWindowsIfNeeded(pets.map(\.id))
+    logOverlaps(in: renderedFrames)
   }
 
   func runInputSelfTest() {
@@ -286,6 +290,7 @@ final class DisplayCoordinator {
       screen: screen
     )
     configurePanel(panel)
+    panel.title = pet.id
     panel.ignoresMouseEvents = false
     panel.becomesKeyOnlyIfNeeded = true
 
@@ -344,6 +349,37 @@ final class DisplayCoordinator {
       previousWindowNumber = panel.windowNumber
     }
     lastPetOrder = order
+  }
+
+  private func logOverlaps(in frames: [String: NSRect]) {
+    guard debugLayout else {
+      return
+    }
+    let ids = frames.keys.sorted()
+    var current: Set<String> = []
+    for firstIndex in ids.indices {
+      for secondIndex in ids.indices
+      where secondIndex > firstIndex {
+        let firstID = ids[firstIndex]
+        let secondID = ids[secondIndex]
+        guard
+          let first = frames[firstID],
+          let second = frames[secondID],
+          first.intersects(second)
+        else {
+          continue
+        }
+        let key = "\(firstID)|\(secondID)"
+        current.insert(key)
+        if !lastLoggedOverlaps.contains(key) {
+          print(
+            "pet-window-overlap \(firstID) \(first) "
+              + "\(secondID) \(second)"
+          )
+        }
+      }
+    }
+    lastLoggedOverlaps = current
   }
 
   private func setContentFrame(

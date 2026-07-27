@@ -125,14 +125,96 @@ final class SimulationWorldTests: XCTestCase {
 
     world.beginHideAll(at: 10, stagger: 0.2)
 
-    XCTAssertEqual(world.pets[0].movementTransition?.startsAt, 10)
-    XCTAssertEqual(world.pets[1].movementTransition?.startsAt, 10.2)
-    for step in 0...100 {
+    let starts = world.pets.compactMap {
+      $0.movementTransition?.startsAt
+    }.sorted()
+    XCTAssertEqual(starts.count, 9)
+    XCTAssertEqual(starts.first, 10)
+    for pair in zip(starts, starts.dropFirst()) {
+      XCTAssertGreaterThanOrEqual(pair.1 - pair.0, 0.2)
+    }
+    for step in 0...200 {
       world.tick(
         now: 10 + Double(step) * 0.1,
         deltaTime: 0.1,
         userActivity: .active
       )
+    }
+
+    XCTAssertTrue(
+      world.pets.allSatisfy {
+        if case .hidden = $0.presentation {
+          return true
+        }
+        return false
+      }
+    )
+  }
+
+  func testAnimatedHideAllKeepsPetBoundsSeparatedDuringTransition() {
+    let pets = PlaceholderHouseholdFactory.makeNinePets(displays: [display])
+    var world = SimulationWorld(pets: pets, displays: [display])
+
+    world.beginHideAll(at: 10, stagger: 0.2)
+
+    for step in 0...400 {
+      let now = 10 + Double(step) * 0.05
+      world.tick(
+        now: now,
+        deltaTime: 0.05,
+        userActivity: .active
+      )
+      for firstIndex in world.pets.indices {
+        for secondIndex in world.pets.indices
+        where secondIndex > firstIndex {
+          XCTAssertFalse(
+            framesOverlap(
+              world.pets[firstIndex],
+              world.pets[secondIndex]
+            ),
+            "t=\(now) 时 \(world.pets[firstIndex].id) 与 "
+              + "\(world.pets[secondIndex].id) 发生重叠"
+          )
+        }
+      }
+    }
+  }
+
+  func testAnimatedHideAllKeepsPetBoundsSeparatedAtTargetResolution() {
+    let targetDisplay = DisplaySpace(
+      id: "target",
+      size: WorldSize(width: 2_056, height: 1_329)
+    )
+    let pets = PlaceholderHouseholdFactory.makeNinePets(
+      displays: [targetDisplay]
+    )
+    var world = SimulationWorld(
+      pets: pets,
+      displays: [targetDisplay]
+    )
+
+    world.beginHideAll(at: 10)
+
+    for step in 0...1_200 {
+      let now = 10 + Double(step) / 60
+      world.tick(
+        now: now,
+        deltaTime: 1.0 / 60.0,
+        userActivity: .active
+      )
+      for firstIndex in world.pets.indices {
+        for secondIndex in world.pets.indices
+        where secondIndex > firstIndex {
+          XCTAssertFalse(
+            framesOverlap(
+              world.pets[firstIndex],
+              world.pets[secondIndex]
+            ),
+            "t=\(now) 时 \(world.pets[firstIndex].id) 与 "
+              + "\(world.pets[secondIndex].id) 发生重叠"
+          )
+        }
+      }
     }
 
     XCTAssertTrue(

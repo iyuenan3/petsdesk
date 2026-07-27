@@ -21,6 +21,8 @@ final class DesktopPetRuntime: NSObject {
   private var propPlacementMonitor: Any?
   private var isSuspended = false
   private var frameCadence: FrameCadence?
+  private var hideSelfTestTimer: Timer?
+  private var hideSelfTestLastTick: TimeInterval?
   private let freezeWorldForInputTest =
     ProcessInfo.processInfo.environment["PETSDESK_TEST_FREEZE_WORLD"] == "1"
   private let runInputSelfTest =
@@ -91,6 +93,7 @@ final class DesktopPetRuntime: NSObject {
     if runHideSelfTest {
       DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
         self.hideAll()
+        self.startHideSelfTestTimer()
       }
     }
     installDisplayLink()
@@ -130,6 +133,8 @@ final class DesktopPetRuntime: NSObject {
   }
 
   func stop() {
+    hideSelfTestTimer?.invalidate()
+    hideSelfTestTimer = nil
     displayLink?.invalidate()
     displayLink = nil
     if let screenChangeObserver {
@@ -250,6 +255,51 @@ final class DesktopPetRuntime: NSObject {
     link.add(to: .main, forMode: .common)
     displayLink = link
     frameCadence = nil
+  }
+
+  private func startHideSelfTestTimer() {
+    displayLink?.isPaused = true
+    hideSelfTestLastTick = ProcessInfo.processInfo.systemUptime
+    hideSelfTestTimer?.invalidate()
+    hideSelfTestTimer = Timer.scheduledTimer(
+      timeInterval: 1.0 / 60.0,
+      target: self,
+      selector: #selector(hideSelfTestTimerDidFire(_:)),
+      userInfo: nil,
+      repeats: true
+    )
+  }
+
+  @objc
+  private func hideSelfTestTimerDidFire(_ timer: Timer) {
+    let now = ProcessInfo.processInfo.systemUptime
+    let delta = min(
+      0.1,
+      max(0, now - (hideSelfTestLastTick ?? now))
+    )
+    hideSelfTestLastTick = now
+    world?.tick(
+      now: now,
+      deltaTime: delta,
+      userActivity: .active
+    )
+    renderNow()
+
+    let allHidden =
+      world?.pets.allSatisfy {
+        if case .hidden = $0.presentation {
+          return true
+        }
+        return false
+      } == true
+    if allHidden {
+      timer.invalidate()
+      hideSelfTestTimer = nil
+      hideSelfTestLastTick = nil
+      if debugInput {
+        print("pet-hide self-test complete")
+      }
+    }
   }
 
   private func screensDidChange() {

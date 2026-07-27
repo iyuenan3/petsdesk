@@ -46,3 +46,11 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 ## Event driver
 
 `PetsDeskEventDriver.swift` 用于查看 petsdesk 窗口边界，并在系统允许发送合成事件时执行点击、拖拽和往返抚摸。运行 `petsdesk-event-driver` 不带参数可查看完整用法。
+
+连续检查实际宠物小窗口是否相交：
+
+```bash
+/private/tmp/petsdesk-event-driver overlap-check petsdesk 15
+```
+
+输出中的 `min-windows` 和 `max-windows` 都应为 9，`overlap` 应为 `false`。全屏被动舞台会被尺寸过滤，不参与重叠判断。

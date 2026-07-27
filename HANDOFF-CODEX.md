@@ -50,7 +50,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 - 家庭包加载、坏宠物隔离、路径、schema、PNG alpha、尺寸、能力和关系校验。
 - `Application Support/petsdesk/overrides.json` 本地覆盖。
 - 锁屏与系统睡眠暂停舞台和专注计时。
-- 39 项自动化测试、进程内 AppKit 输入自检和目标机窗口边界检查。
+- 41 项自动化测试、进程内 AppKit 输入自检和目标机 WindowServer 全过程窗口采样。
 
 ## 不能宣称已经完成
 
@@ -78,6 +78,8 @@ Maxwell 解锁 Mac 并完成一次 ChatGPT Computer Use 的辅助功能与屏幕
 - 内屏加外接屏、分辨率变化和热插拔。
 
 结果写入 `AIREADME/CHANGELOG.md`。遇到系统版本回归先按 `AIREADME/MEMORY.md` 做最小 panel 复现。
+
+隐藏重叠已有自动证据：`PetsDeskEventDriver overlap-check petsdesk 15` 在目标机连续 515 次采样中保持 9 个窗口且零相交。解锁后只需补视觉节奏确认，不重复证明窗口几何。
 
 ### 2. 功耗与可见性
 

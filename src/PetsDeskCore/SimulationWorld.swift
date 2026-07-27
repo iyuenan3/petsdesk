@@ -66,17 +66,20 @@ public enum PetMovementCompletion: Equatable, Sendable {
 public struct PetMovementTransition: Equatable, Sendable {
   public var startsAt: TimeInterval
   public var target: WorldPoint
+  public var waypoints: [WorldPoint]
   public var speed: Double
   public var completion: PetMovementCompletion
 
   public init(
     startsAt: TimeInterval,
     target: WorldPoint,
+    waypoints: [WorldPoint]? = nil,
     speed: Double,
     completion: PetMovementCompletion
   ) {
     self.startsAt = startsAt
     self.target = target
+    self.waypoints = waypoints ?? [target]
     self.speed = speed
     self.completion = completion
   }
@@ -306,19 +309,115 @@ public struct SimulationWorld: Sendable {
   ) {
     var targetWorld = self
     targetWorld.hideAll()
+    var pending = Array(pets.indices)
+    var plannedPositions = pets.map(\.position)
+    var nextStart = time
+    let speed = 700.0
 
-    for index in pets.indices {
-      guard case .hidden(let edge) = targetWorld.pets[index].presentation else {
-        continue
+    while !pending.isEmpty {
+      var selection:
+        (
+          offset: Int,
+          index: Int,
+          edge: HiddenEdge,
+          target: WorldPoint,
+          waypoints: [WorldPoint]
+        )?
+
+      for (offset, index) in pending.enumerated() {
+        guard
+          case .hidden(let edge) =
+            targetWorld.pets[index].presentation,
+          let display = displays.first(where: {
+            $0.id == pets[index].displayID
+          })
+        else {
+          continue
+        }
+        let target = targetWorld.pets[index].position
+        let obstacles = pets.indices.compactMap {
+          obstacleIndex -> PetRouteObstacle? in
+          guard obstacleIndex != index else {
+            return nil
+          }
+          return PetRouteObstacle(
+            position: plannedPositions[obstacleIndex],
+            size: pets[obstacleIndex].size
+          )
+        }
+        let planner = PetRoutePlanner(
+          display: display,
+          movingSize: pets[index].size
+        )
+        let exitRoutes = transitionExitRoutes(
+          for: pets[index],
+          edge: edge,
+          target: target,
+          display: display
+        )
+        var waypoints: [WorldPoint]?
+        for exitRoute in exitRoutes {
+          guard
+            transitionPathIsClear(
+              [exitRoute.entry] + exitRoute.tail,
+              for: index,
+              plannedPositions: plannedPositions
+            )
+          else {
+            continue
+          }
+          guard
+            let route = planner.route(
+              from: pets[index].position,
+              through: exitRoute.entry,
+              then: exitRoute.tail,
+              avoiding: obstacles
+            )
+          else {
+            continue
+          }
+          waypoints = route
+          break
+        }
+        guard let waypoints else {
+          continue
+        }
+        selection = (
+          offset,
+          index,
+          edge,
+          target,
+          waypoints
+        )
+        break
       }
+
+      guard let selection else {
+        scheduleFallbackHideTransitions(
+          pending,
+          targetWorld: targetWorld,
+          startsAt: nextStart,
+          stagger: stagger
+        )
+        return
+      }
+      pending.remove(at: selection.offset)
+      let index = selection.index
       pets[index].action = .idle
       pets[index].velocity = WorldPoint(x: 0, y: 0)
       pets[index].movementTransition = PetMovementTransition(
-        startsAt: time + Double(index) * max(0, stagger),
-        target: targetWorld.pets[index].position,
-        speed: 520,
-        completion: .hidden(edge)
+        startsAt: nextStart,
+        target: selection.target,
+        waypoints: selection.waypoints,
+        speed: speed,
+        completion: .hidden(selection.edge)
       )
+      nextStart +=
+        routeLength(
+          from: pets[index].position,
+          through: selection.waypoints
+        ) / speed + max(0, stagger)
+      plannedPositions[index] = selection.target
     }
   }
 
@@ -436,7 +535,7 @@ public struct SimulationWorld: Sendable {
     now: TimeInterval,
     deltaTime: TimeInterval
   ) {
-    guard let transition = pets[index].movementTransition,
+    guard var transition = pets[index].movementTransition,
       now >= transition.startsAt
     else {
       return
@@ -448,34 +547,57 @@ public struct SimulationWorld: Sendable {
       ? .run
       : .walk
 
-    let deltaX = transition.target.x - pets[index].position.x
-    let deltaY = transition.target.y - pets[index].position.y
-    let distance = sqrt(deltaX * deltaX + deltaY * deltaY)
-    let step = max(1, transition.speed) * deltaTime
-    if distance <= step || distance < 1 {
-      pets[index].position = transition.target
-      pets[index].velocity = WorldPoint(x: 0, y: 0)
-      pets[index].movementTransition = nil
-      switch transition.completion {
-      case .active:
-        pets[index].presentation = .active
-        pets[index].action = .idle
-        pets[index].decisionEndsAt = now + 0.4
-      case .hidden(let edge):
-        pets[index].presentation = .hidden(edge)
-        pets[index].action = .idle
+    let speed = max(1, transition.speed)
+    var remainingDistance = speed * deltaTime
+
+    while true {
+      let currentTarget =
+        transition.waypoints.first
+        ?? transition.target
+      let deltaX = currentTarget.x - pets[index].position.x
+      let deltaY = currentTarget.y - pets[index].position.y
+      let distance = sqrt(deltaX * deltaX + deltaY * deltaY)
+
+      if distance <= remainingDistance || distance < 1 {
+        pets[index].position = currentTarget
+        pets[index].velocity = WorldPoint(x: 0, y: 0)
+        remainingDistance = max(0, remainingDistance - distance)
+        if !transition.waypoints.isEmpty {
+          transition.waypoints.removeFirst()
+        }
+        if transition.waypoints.isEmpty {
+          pets[index].movementTransition = nil
+          switch transition.completion {
+          case .active:
+            pets[index].presentation = .active
+            pets[index].action = .idle
+            pets[index].decisionEndsAt = now + 0.4
+          case .hidden(let edge):
+            pets[index].presentation = .hidden(edge)
+            pets[index].action = .idle
+          }
+          return
+        }
+        pets[index].movementTransition = transition
+        if remainingDistance <= 0 {
+          return
+        }
+        continue
       }
+
+      pets[index].velocity = WorldPoint(
+        x: deltaX / distance * speed,
+        y: deltaY / distance * speed
+      )
+      pets[index].position = WorldPoint(
+        x: pets[index].position.x
+          + deltaX / distance * remainingDistance,
+        y: pets[index].position.y
+          + deltaY / distance * remainingDistance
+      )
+      pets[index].movementTransition = transition
       return
     }
-
-    pets[index].velocity = WorldPoint(
-      x: deltaX / distance * transition.speed,
-      y: deltaY / distance * transition.speed
-    )
-    pets[index].position = WorldPoint(
-      x: pets[index].position.x + pets[index].velocity.x * deltaTime,
-      y: pets[index].position.y + pets[index].velocity.y * deltaTime
-    )
   }
 
   private func nearbyContext(for index: Int) -> NearbyPetContext? {
@@ -655,6 +777,178 @@ public struct SimulationWorld: Sendable {
       }
     }
     return targets
+  }
+
+  private func transitionExitRoutes(
+    for pet: SimulatedPet,
+    edge: HiddenEdge,
+    target: WorldPoint,
+    display: DisplaySpace
+  ) -> [(entry: WorldPoint, tail: [WorldPoint])] {
+    switch edge {
+    case .left:
+      return transitionLanes(
+        preferred: target.y,
+        lower: pet.size.height / 2,
+        upper: display.size.height - pet.size.height / 2
+      ).map { lane in
+        (
+          WorldPoint(x: pet.size.width / 2, y: lane),
+          [
+            WorldPoint(x: target.x, y: lane),
+            target,
+          ]
+        )
+      }
+    case .right:
+      return transitionLanes(
+        preferred: target.y,
+        lower: pet.size.height / 2,
+        upper: display.size.height - pet.size.height / 2
+      ).map { lane in
+        (
+          WorldPoint(
+            x: display.size.width - pet.size.width / 2,
+            y: lane
+          ),
+          [
+            WorldPoint(x: target.x, y: lane),
+            target,
+          ]
+        )
+      }
+    case .bottom:
+      return transitionLanes(
+        preferred: target.x,
+        lower: pet.size.width / 2,
+        upper: display.size.width - pet.size.width / 2
+      ).map { lane in
+        (
+          WorldPoint(x: lane, y: pet.size.height / 2),
+          [
+            WorldPoint(x: lane, y: target.y),
+            target,
+          ]
+        )
+      }
+    }
+  }
+
+  private func transitionLanes(
+    preferred: Double,
+    lower: Double,
+    upper: Double,
+    step: Double = 20
+  ) -> [Double] {
+    guard upper >= lower else {
+      return [preferred]
+    }
+    let preferred = min(upper, max(lower, preferred))
+    let maximumOffset = max(
+      preferred - lower,
+      upper - preferred
+    )
+    var result: [Double] = [preferred]
+    var offset = step
+    while offset <= maximumOffset + step {
+      for candidate in [preferred - offset, preferred + offset]
+      where candidate >= lower && candidate <= upper {
+        if !result.contains(where: { abs($0 - candidate) < 0.001 }) {
+          result.append(candidate)
+        }
+      }
+      offset += step
+    }
+    return result
+  }
+
+  private func transitionPathIsClear(
+    _ points: [WorldPoint],
+    for index: Int,
+    plannedPositions: [WorldPoint]
+  ) -> Bool {
+    guard !points.isEmpty else {
+      return false
+    }
+    var previous = points[0]
+    for point in points {
+      let distance = sqrt(
+        pow(point.x - previous.x, 2)
+          + pow(point.y - previous.y, 2)
+      )
+      let sampleCount = max(1, Int(ceil(distance / 8)))
+      for sample in 0...sampleCount {
+        let progress = Double(sample) / Double(sampleCount)
+        let position = WorldPoint(
+          x: previous.x + (point.x - previous.x) * progress,
+          y: previous.y + (point.y - previous.y) * progress
+        )
+        let isClear = pets.indices.allSatisfy { other in
+          other == index
+            || !petFramesOverlap(
+              position: position,
+              size: pets[index].size,
+              otherPosition: plannedPositions[other],
+              otherSize: pets[other].size,
+              clearance: 2
+            )
+        }
+        if !isClear {
+          return false
+        }
+      }
+      previous = point
+    }
+    return true
+  }
+
+  private mutating func scheduleFallbackHideTransitions(
+    _ indices: [Int],
+    targetWorld: SimulationWorld,
+    startsAt time: TimeInterval,
+    stagger: TimeInterval
+  ) {
+    for (offset, index) in indices.enumerated() {
+      guard case .hidden(let edge) = targetWorld.pets[index].presentation else {
+        continue
+      }
+      let target = targetWorld.pets[index].position
+      pets[index].movementTransition = PetMovementTransition(
+        startsAt: time + Double(offset) * max(0.5, stagger),
+        target: target,
+        speed: 520,
+        completion: .hidden(edge)
+      )
+    }
+  }
+
+  private func routeLength(
+    from start: WorldPoint,
+    through waypoints: [WorldPoint]
+  ) -> Double {
+    var total = 0.0
+    var previous = start
+    for point in waypoints {
+      total += sqrt(
+        pow(point.x - previous.x, 2)
+          + pow(point.y - previous.y, 2)
+      )
+      previous = point
+    }
+    return total
+  }
+
+  private func petFramesOverlap(
+    position: WorldPoint,
+    size: WorldSize,
+    otherPosition: WorldPoint,
+    otherSize: WorldSize,
+    clearance: Double = 0
+  ) -> Bool {
+    abs(position.x - otherPosition.x)
+      < (size.width + otherSize.width) / 2 + clearance
+      && abs(position.y - otherPosition.y)
+        < (size.height + otherSize.height) / 2 + clearance
   }
 
   private mutating func hidePet(

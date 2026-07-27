@@ -14,6 +14,7 @@ enum DriverError: Error, CustomStringConvertible {
       用法：
         petsdesk-event-driver status
         petsdesk-event-driver windows [owner-name]
+        petsdesk-event-driver overlap-check [owner-name] [duration-seconds]
         petsdesk-event-driver target x y
         petsdesk-event-driver move x y
         petsdesk-event-driver click x y
@@ -113,6 +114,59 @@ func rub(around center: CGPoint, processID: pid_t? = nil) throws {
   send(try event(.leftMouseUp, at: center), to: processID)
 }
 
+struct ObservedWindow {
+  var name: String
+  var bounds: CGRect
+}
+
+func compactWindows(ownerName: String) -> [ObservedWindow] {
+  let options: CGWindowListOption = [
+    .optionOnScreenOnly,
+    .excludeDesktopElements,
+  ]
+  let windows =
+    CGWindowListCopyWindowInfo(options, kCGNullWindowID)
+    as? [[String: Any]] ?? []
+  return windows.compactMap { window in
+    guard
+      window[kCGWindowOwnerName as String] as? String == ownerName,
+      let dictionary =
+        window[kCGWindowBounds as String] as? NSDictionary,
+      let bounds = CGRect(
+        dictionaryRepresentation: dictionary
+      ),
+      bounds.width <= 300,
+      bounds.height <= 300
+    else {
+      return nil
+    }
+    return ObservedWindow(
+      name: window[kCGWindowName as String] as? String ?? "?",
+      bounds: bounds
+    )
+  }
+}
+
+func firstOverlap(
+  in windows: [ObservedWindow]
+) -> (ObservedWindow, ObservedWindow)? {
+  for firstIndex in windows.indices {
+    for secondIndex in windows.indices
+    where secondIndex > firstIndex {
+      let intersection = windows[firstIndex].bounds.intersection(
+        windows[secondIndex].bounds
+      )
+      if !intersection.isNull,
+        intersection.width > 0,
+        intersection.height > 0
+      {
+        return (windows[firstIndex], windows[secondIndex])
+      }
+    }
+  }
+  return nil
+}
+
 do {
   let arguments = Array(CommandLine.arguments.dropFirst())
   guard let command = arguments.first else {
@@ -140,8 +194,45 @@ do {
       let layer = window[kCGWindowLayer as String] ?? "?"
       let bounds = window[kCGWindowBounds as String] ?? "?"
       let alpha = window[kCGWindowAlpha as String] ?? "?"
-      print("window=\(number) layer=\(layer) alpha=\(alpha) bounds=\(bounds)")
+      let name = window[kCGWindowName as String] ?? "?"
+      print(
+        "window=\(number) name=\(name) layer=\(layer) "
+          + "alpha=\(alpha) bounds=\(bounds)"
+      )
     }
+  case "overlap-check" where (1...3).contains(arguments.count):
+    let ownerName =
+      arguments.count >= 2
+      ? arguments[1]
+      : "petsdesk"
+    let duration =
+      arguments.count == 3
+      ? try number(arguments[2])
+      : 10
+    let deadline = Date().addingTimeInterval(max(0.1, duration))
+    var sampleCount = 0
+    var minimumWindowCount = Int.max
+    var maximumWindowCount = 0
+    while Date() < deadline {
+      let windows = compactWindows(ownerName: ownerName)
+      sampleCount += 1
+      minimumWindowCount = min(minimumWindowCount, windows.count)
+      maximumWindowCount = max(maximumWindowCount, windows.count)
+      if let overlap = firstOverlap(in: windows) {
+        print(
+          "overlap=true sample=\(sampleCount) "
+            + "first=\(overlap.0.name):\(overlap.0.bounds) "
+            + "second=\(overlap.1.name):\(overlap.1.bounds)"
+        )
+        exit(3)
+      }
+      usleep(20_000)
+    }
+    print(
+      "overlap=false samples=\(sampleCount) "
+        + "min-windows=\(minimumWindowCount) "
+        + "max-windows=\(maximumWindowCount)"
+    )
   case "target" where arguments.count == 3:
     let location = try point(arguments[1], arguments[2])
     let candidates = [0, -1, Int.max].map {

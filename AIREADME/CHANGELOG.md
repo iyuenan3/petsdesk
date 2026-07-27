@@ -2,6 +2,21 @@
 
 > 版本块 = 版本 + 日期 + Added / Changed / Fixed / Removed / Deprecated。理由链 DECISIONS。
 
+## v0.1.2 · 2026-07-28 · 可重复桌面交互验收
+
+### Added
+- `tools/PetsDeskInteractionProbe.swift`：受控底层窗口，实时显示按钮点击计数、文本输入焦点、active app 和 key window 状态
+- `tools/README.md`：Computer Use 真实鼠标验收顺序和两个诊断工具的构建方法
+- `PetsDeskEventDriver windows [owner-name]`：可以检查 petsdesk 之外的验收窗口边界
+
+### Verification
+- 交互探针已通过独立 Swift 编译与格式检查
+- 目标机已成功创建 720 × 472 点的探针窗口，Core Graphics 可以读取其边界
+- 39 项核心测试再次通过
+
+### Pending manual check
+- Computer Use 第二次连接仍明确报告 Mac 已锁定；真实鼠标验收仍需用户解锁并完成首次系统授权
+
 ## v0.1.1 · 2026-07-28 · 桌面交互与群体收纳修复
 
 ### Added

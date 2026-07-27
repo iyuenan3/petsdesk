@@ -1,7 +1,7 @@
 # petsdesk · 桌面宠物 · AIREADME
 > 个人优先的 macOS 多宠桌面陪伴 app，Maxwell 家 7 猫 2 狗是首个完整家庭包 ｜ 生命周期: 技术原型
-> last-synced: v0.1.1 working tree · 2026-07-28
-<!-- 2026-07-28 修复窗口交互与群体收纳，正式素材与最终 Computer Use 验收尚未完成。 -->
+> last-synced: v0.1.2 working tree · 2026-07-28
+<!-- 2026-07-28 增加可重复桌面交互探针，正式素材与最终 Computer Use 验收尚未完成。 -->
 
 ## 状态
 
@@ -16,7 +16,7 @@
 | ROADMAP | ✅ | Now 单宠技术原型，Next 双宠行为原型，MVP 完整九只，后续问卷与真实音效 |
 | CONVENTIONS | ✅ | 家庭包、数据分层、Swift 模块、确定性测试和人工验收边界 |
 | MEMORY | ⚑ | 已记录 SwiftPM、入口文件、整屏鼠标门控与 Computer Use 权限问题 |
-| CHANGELOG | ✅ | v0.0.0 立项；v0.0.1 产品基线；v0.1.0 技术底座；v0.1.1 交互修复 |
+| CHANGELOG | ✅ | v0.0.0 立项；v0.0.1 产品基线；v0.1.0 技术底座；v0.1.1 交互修复；v0.1.2 验收探针 |
 | DEPLOYMENT | ⚑ | SwiftPM 原型可运行；`.app` 打包、签名、导入 UI 和分发待实现 |
 
 ## 当前产品结论

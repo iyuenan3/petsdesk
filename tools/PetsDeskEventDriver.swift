@@ -13,7 +13,7 @@ enum DriverError: Error, CustomStringConvertible {
       """
       用法：
         petsdesk-event-driver status
-        petsdesk-event-driver windows
+        petsdesk-event-driver windows [owner-name]
         petsdesk-event-driver target x y
         petsdesk-event-driver move x y
         petsdesk-event-driver click x y
@@ -122,7 +122,11 @@ do {
   switch command {
   case "status" where arguments.count == 1:
     print("post-event-access=\(CGPreflightPostEventAccess())")
-  case "windows" where arguments.count == 1:
+  case "windows" where arguments.count == 1 || arguments.count == 2:
+    let ownerName =
+      arguments.count == 2
+      ? arguments[1]
+      : "petsdesk"
     let options: CGWindowListOption = [
       .optionOnScreenOnly,
       .excludeDesktopElements,
@@ -130,7 +134,8 @@ do {
     let windows =
       CGWindowListCopyWindowInfo(options, kCGNullWindowID)
       as? [[String: Any]] ?? []
-    for window in windows where window[kCGWindowOwnerName as String] as? String == "petsdesk" {
+    for window in windows
+    where window[kCGWindowOwnerName as String] as? String == ownerName {
       let number = window[kCGWindowNumber as String] ?? "?"
       let layer = window[kCGWindowLayer as String] ?? "?"
       let bounds = window[kCGWindowBounds as String] ?? "?"

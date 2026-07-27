@@ -68,9 +68,10 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 
 Maxwell 解锁 Mac 并完成一次 ChatGPT Computer Use 的辅助功能与屏幕录制授权后，用当前占位宠物完成：
 
+- 先按 `tools/README.md` 启动 `PetsDeskInteractionProbe` 和固定世界的 petsdesk。
 - Finder、浏览器和编辑器下，宠物小窗口之外的点击与滚轮穿透。
 - 单击出现轻回应，直线拖动能移动，按住往返移动能连续抚摸。
-- 点宠物不切走当前工作 app。
+- 点宠物不切走当前工作 app。探针的 active、key 和 first responder 状态必须保持。
 - 两只占位宠物重叠时上层优先。
 - 拖到三类边缘后仍能从露出的部分拎回来。
 - 隐藏全部与全部放出的逐只过渡没有视觉重叠。

@@ -1,0 +1,17 @@
+# 原始宠物照片：隐私 + 体积，绝不提交（见 AIREADME/CORE 红线）
+assets/reference/
+
+# macOS
+.DS_Store
+
+# Xcode / Swift
+build/
+.build/
+DerivedData/
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+.swiftpm/
+
+# 试片中间产物（评审完即弃，只有定稿的 canonical 三视图入 pets/）
+assets/trials/

@@ -1,23 +1,69 @@
 # DEPLOYMENT · petsdesk
 
-> — **N/A · 纯本地 macOS app，无服务端、无域名、无网络。**
+> 纯本地 macOS app。无服务端、域名、数据库或在线账号。
 
 ## 现状
-pre-code。尚未产出任何可运行产物。
 
-## 计划形态
-- **产物**：一个 `.app`，本机 `Xcode` / `swift build` 构建，拖进 `/Applications` 或直接从构建目录跑。
-- **目标机器**：Maxwell-MBP（本机，当前 macOS 26.5.2）+ Yuenan-MBP（工作机），均 macOS。**最低支持 macOS 14.0**（`NSView.displayLink` 的下限，见 ADR-011）。
-- **签名**：自签或不签名，本机 `xattr -d com.apple.quarantine` 放行即可。开源在 GitHub 公开仓（ADR-013），但**不做公证、不上架**，别人要用自己构建。
-- **自启**：v4 才考虑（`SMAppService` 注册登录项）。
-- **无服务端 / 无域名 / 无数据库 / 无反代 / 无备份需求**：所有状态都是本地文件（`pets/` 是内容，配置走 `UserDefaults`）。
+pre-code，尚未产出可运行 app。
+
+## 计划产物
+
+- `petsdesk.app`：核心运行程序。
+- `*.petsdesk-family`：可独立导入、更新和备份的家庭包。
+
+MVP 不包含屏保模块、watchOS app 或音效资源。
+
+## 目标环境
+
+- 首要设备：Maxwell 的 MacBook。
+- 支持 MacBook 内屏与外接显示器共同使用。
+- 最低 macOS 版本在窗口和输入原型验证后定稿，当前候选为 macOS 14+。
+
+## 本地目录
+
+计划使用：
+
+```text
+~/Library/Application Support/petsdesk/
+  households/
+  profiles/
+  settings/
+  logs/
+```
+
+- `households/`：已导入家庭包的本地副本或引用。
+- `profiles/`：未来问卷与编辑器产生的性格、偏好和关系覆盖。
+- `settings/`：闲置阈值、快捷键、当前家庭和提醒设置。
+- `logs/`：本地诊断日志，不上传。
+
+实际目录结构在首个原型落地后以代码为准并回写本文件。
+
+## 构建与安装
+
+- 使用 Xcode 或 Swift 构建。
+- MVP 可直接从构建目录运行，或拖入 `/Applications`。
+- 开源仓不以 Mac App Store、公证或自动更新为 MVP 目标。
+- 签名与分发方式在首次可运行构建后决定。
+
+## 升级与回滚
+
+- 核心 app 升级不得覆盖家庭包。
+- 家庭包 schema 变更必须有明确兼容策略。
+- 本地行为覆盖与素材分离，更新图片时保留性格和关系。
+- 回滚 app 后，不认识的新 schema 应拒绝对应内容并给出错误，不得破坏原文件。
+
+## 备份
+
+- Maxwell 的源照片、canonical 素材和家庭包随 Git 保存。
+- 朋友的家庭包由朋友自行备份。
+- 未来本地档案编辑器需要提供导出家庭档案的能力，但不进入 MVP。
 
 ## 运维约束
-- 唯一需要长期盯的指标是 **idle 功耗**。每次 release 实测一次，数字写进 CHANGELOG（见 ARCHITECTURE「功耗」段，这是硬性验收项）：
-  ```bash
-  sudo powermetrics --samplers tasks --show-process-energy   # 必须 root，否则直接报 must be invoked as the superuser
-  ```
-- 用户数据 = 参考照片 + 宠物包 + 两张表（性格 / 关系），全在 repo 里，随 git 走，无额外备份需求。
+
+- 不可见、锁屏、屏保或没有可用显示器时暂停不必要的渲染与行为计算。
+- 每次里程碑在目标 MacBook 上记录九只同时活动与全部隐藏时的 CPU、GPU、内存和电量表现。
+- 功耗结果写入 `CHANGELOG.md`，运行时事故写入 `MEMORY.md`。
 
 ## 凭证
-无。本项目不持有任何 key / token / secret。
+
+MVP 无 key、token 或 secret。

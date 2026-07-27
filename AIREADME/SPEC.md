@@ -1,109 +1,322 @@
-# SPEC · petsdesk · 宠物包格式 v0（draft）
+# SPEC · petsdesk 家庭包格式 v1（draft）
 
-> ⚑ **draft，未经实现验证**。这是素材侧（Codex + gpt-image-2）与渲染器侧唯一的交接契约。
-> v1 跑通第一只之后按实际需要定稿，定稿前 Codex 可以改，**但改了必须同步改这份文件**。
-> 渲染器只认这份契约，不硬编码任何一只宠物（见 ARCHITECTURE「几个反直觉的点」第 5 条）。
+> ⚑ 未经实现验证。家庭包是内容作者与 petsdesk 运行时之间的唯一契约。
+> MVP 跑通 Maxwell 家九只后再定稿；字段变更必须同步本文件并追加 ADR。
+
+## 目标
+
+- 一个家庭包承载同一家庭的多只宠物、默认行为档案和定向关系。
+- 核心代码不认识任何具体宠物。
+- 素材与行为数据分离，宠物长大、变老或关系改变时不需要重做图片。
+- 朋友只需提供符合本契约的素材，不需要修改 app。
 
 ## 目录布局
 
-```
-pets/
-  relations.json          # 全局关系矩阵
-  <pet-id>/               # pet-id = 小写英文 slug，如 xiaohua
-    pet.json              # 元数据 + 性格 + 状态机 + 图层
-    portrait.png          # 托盘点名菜单用的头像，正方形，@2x
-    canonical/            # 生产期真相源：三视图。ADR-007 派生所有帧靠它
-      front.png  side.png  back.png
-    frames/               # 帧图，PNG 带 alpha
-      idle_00.png
-      walk_00.png ...
-    layers/               # 可选，分层素材
-      body.png  tail.png  ear_l.png  eye_open.png  eye_closed.png
+```text
+households/
+  <household-id>.petsdesk-family/
+    household.json
+    relations.json
+    pets/
+      <pet-id>/
+        pet.json
+        behavior.json
+        portrait.png
+        canonical/
+          front.png
+          side.png
+          back.png
+        frames/
+          idle_00.png
+          walk_00.png
+          sleep_00.png
+          held_00.png
+          edge-peek_00.png
+        layers/
+          body.png
+          tail.png
+          eye-open.png
+          eye-closed.png
 ```
 
-> `canonical/` 是**构建期资产，渲染器不加载**，但要随宠物包一起进 git。
-> 三视图由不可再生的家庭照片经多轮生成而来，丢了这只宠物就再也无法一致地补帧（ADR-007 的一致性链直接断掉）。
+- `household-id` 与 `pet-id` 使用稳定的小写英文 slug。
+- `canonical/` 是可选的生产源素材，不参与运行时渲染，但建议随家庭包保留。
+- `layers/` 可选；没有分层素材时使用逐帧动画。
+- MVP 不定义音效目录。音效契约在下一版本单独追加。
 
-## 图像规范
-- 格式 PNG，带**真 alpha 通道**（不是把棋盘格或白底烤进像素里）
-- **alpha 来源必须显式注明**：模型原生透明，还是出不透明图后抠图。⚠️ `gpt-image-2` 的 `background` 参数只有 `auto` / `opaque`，**不支持 `transparent`**；仍原生支持的是 `gpt-image-1.5`。见 ADR-012
-  - **走抠图路线时**追加边缘验收：放大到 100% 无白边残留、半透明羽化过渡不超过 2px，且必须在**深色和浅色两种壁纸上各看一遍**（白边只在深色壁纸上暴露，这是最容易漏的一关）
-- 出图按 `@3x` 出（基准显示高度 120pt → 素材 360px 高），渲染时下采样
-- 所有帧**必须共用同一画布尺寸与同一脚底锚点**，否则播放时会抖
-- 朝向：素材一律画**朝右**，朝左由渲染器水平翻转，不出两套
+## household.json
+
+```json
+{
+  "schema": 1,
+  "id": "maxwell-home",
+  "name": "Maxwell 家",
+  "pets": [
+    { "id": "xiaohua", "path": "pets/xiaohua" },
+    { "id": "damao", "path": "pets/damao" }
+  ],
+  "defaults": {
+    "userInactiveDelaySeconds": 300
+  }
+}
+```
+
+约定：
+
+- `pets[].id` 必须与对应 `pet.json` 的 `id` 及目录名一致。
+- 同一家庭包内 `pet-id` 不得重复。
+- `defaults` 只提供初始值，用户本地设置优先。
+- 包内路径必须是相对家庭包根目录的安全路径，不得越过包根目录。
 
 ## pet.json
 
-```jsonc
+`pet.json` 描述身份、图像几何、动画与素材能力，不存放易变化的性格。
+
+```json
 {
   "schema": 1,
   "id": "xiaohua",
   "name": "小花",
-  "species": "cat",              // cat | dog
-
+  "species": "cat",
   "art": {
-    "style": "flat-outline",     // v0 试片选定后填
-    "canvas": [360, 360],        // 帧画布像素尺寸（@3x）
-    "baseHeight": 120,           // 屏上逻辑高度 pt
-    "feetAnchor": [180, 348]     // 脚底锚点（画布坐标），贴地与落地物理用它
+    "style": "house-style-id",
+    "canvas": [480, 480],
+    "baseHeight": 120,
+    "feetAnchor": [240, 452],
+    "defaultFacing": "right"
   },
-
-  "personality": {
-    "energy": 0.8,               // 0-1 活泼度 → walk/run 权重、投喂谁先到
-    "clingy": 0.6,               // 0-1 粘人度 → 撸的触发阈值、是否主动靠近鼠标
-    "sleepiness": 0.5,           // 0-1 睡眠占比
-    "boldness": 0.3,             // 0-1 胆量 → 受惊概率、消气时长、遇狗是否躲
-    "nocturnal": 0.2,            // 0-1 夜行性 → 出勤轮换的时段权重
-    "anchor": "bottom-left",     // 常驻位置偏好
-    "signature": ["chase-tail", "loaf"]   // 招牌动作，映射到 states 里的可选状态
+  "capabilities": [
+    "walk",
+    "sleep",
+    "held",
+    "fall",
+    "land",
+    "edge-peek",
+    "petting-response",
+    "groom",
+    "chase-light"
+  ],
+  "animations": {
+    "idle": {
+      "frames": ["idle_00", "idle_01"],
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "frames": ["walk_00", "walk_01", "walk_02", "walk_03"],
+      "fps": 8,
+      "loop": true,
+      "speed": 40
+    },
+    "sleep": {
+      "frames": ["sleep_00", "sleep_01"],
+      "fps": 1,
+      "loop": true
+    },
+    "held": {
+      "frames": ["held_00"],
+      "loop": true
+    },
+    "edge-peek": {
+      "frames": ["edge-peek_00", "edge-peek_01"],
+      "fps": 2,
+      "loop": true
+    }
   },
-
-  "states": {
-    "idle":     { "frames": ["idle_00", "idle_01"], "fps": 4, "loop": true },
-    "walk":     { "frames": ["walk_00", "walk_01", "walk_02", "walk_03"],
-                  "fps": 8, "loop": true, "speed": 40 },   // speed = pt/s
-    "sit":      { "frames": ["sit_00"], "loop": true },
-    "sleep":    { "frames": ["sleep_00", "sleep_01"], "fps": 1, "loop": true },
-    "happy":    { "frames": ["happy_00", "happy_01"], "fps": 6, "loop": true },
-    "startled": { "frames": ["startled_00"], "fps": 8, "loop": false },
-    "held":     { "frames": ["held_00", "held_01"], "fps": 4, "loop": true },
-    "falling":  { "frames": ["falling_00"], "loop": false }
-  },
-
-  "layers": {                    // 可选。有则程序化二次动画接管，帧数可大幅减少
-    "body": "body.png",
-    "tail":  { "src": "tail.png",  "pivot": [140, 300], "sway": { "amp": 8, "hz": 0.5 } },
-    "ear_l": { "src": "ear_l.png", "pivot": [150, 90],  "twitch": { "interval": [4, 12] } },
-    "eye":   { "open": "eye_open.png", "closed": "eye_closed.png",
-               "blink": { "interval": [3, 8], "dur": 0.12 } }
-  },
-
-  "hitbox": "alpha"              // alpha = 按当前帧不透明像素判命中（唯一取值）
+  "layers": {
+    "body": "layers/body.png",
+    "tail": {
+      "src": "layers/tail.png",
+      "pivot": [140, 300]
+    },
+    "eyes": {
+      "open": "layers/eye-open.png",
+      "closed": "layers/eye-closed.png"
+    }
+  }
 }
 ```
 
-### 字段约定
-- 缺省即禁用：没有 `layers` 就是纯逐帧；某个 state 缺失就不进入该状态
-- `personality` 全部 0-1，缺省 0.5
-- **未知字段渲染器必须忽略而不是报错**（素材侧走在前面时不能卡住）
+### 物种
+
+MVP 支持：
+
+- `cat`
+- `dog`
+
+物种只选择默认行为模板。个体行为必须允许 `behavior.json` 覆盖，不能假设所有猫或所有狗都喜欢同一件事。
+
+### MVP 必备能力
+
+每只宠物至少提供：
+
+- `walk`
+- `sleep`
+- `held`
+- `fall`
+- `land`
+- `edge-peek`
+- `petting-response`
+
+`idle` 是运行所需基础动画，不需要写入 `capabilities`。
+
+其余能力可选，例如：
+
+- `run`
+- `groom`
+- `swat`
+- `pounce`
+- `play-bow`
+- `fetch`
+- `chase-light`
+- `chase-wand`
+- `eat-treat`
+
+行为系统只能选择素材实际声明并能解析的能力。缺少某能力时应使用物种模板定义的安全回退，不得崩溃。
+
+## behavior.json
+
+`behavior.json` 是可修改的个体档案。数值范围均为 `0...1`，缺省值由物种模板提供。
+
+```json
+{
+  "schema": 1,
+  "petId": "xiaohua",
+  "lifeStage": "adult",
+  "personality": {
+    "activity": 0.3,
+    "playfulness": 0.8,
+    "sleepiness": 0.7,
+    "sociability": 0.4,
+    "humanAffinity": 0.9,
+    "boldness": 0.2,
+    "assertiveness": 0.3,
+    "foodMotivation": 0.6,
+    "curiosity": 0.7
+  },
+  "preferences": {
+    "toys": {
+      "laser": 0.9,
+      "cat-wand": 0.7,
+      "frisbee": 0.0,
+      "treat": 0.5
+    },
+    "actions": {
+      "sleep": 1.4,
+      "groom": 1.2,
+      "loaf": 1.8
+    },
+    "zones": ["bottom-left", "dock-right"]
+  },
+  "signatureActions": ["loaf", "watch-from-edge"]
+}
+```
+
+### 生命阶段
+
+- `juvenile`
+- `young`
+- `adult`
+- `senior`
+
+生命阶段只影响默认值。app 不得仅根据生日自动覆盖主人填写的性格。
+
+### 性格字段
+
+| 字段 | 含义 |
+|---|---|
+| `activity` | 主动移动频率 |
+| `playfulness` | 选择玩耍与回应邀玩的倾向 |
+| `sleepiness` | 睡眠频率与单次时长倾向 |
+| `sociability` | 主动接近其他宠物的倾向 |
+| `humanAffinity` | 靠近鼠标、回应撸和拖拽的倾向 |
+| `boldness` | 面对突然动作或冲突时不逃跑的倾向 |
+| `assertiveness` | 冲突时反击、驱赶而不是退让的倾向 |
+| `foodMotivation` | 对零食与抢食的积极程度 |
+| `curiosity` | 检查新物体、窗口和道具的倾向 |
+
+高 `sleepiness` 与高 `playfulness` 可以同时存在，表示平时睡得多但醒来后玩得激烈。
 
 ## relations.json
 
-```jsonc
+所有关系均为定向关系。未列出的方向使用 `ignore`。
+
+```json
 {
   "schema": 1,
-  "pairs": [
-    { "a": "xiaohua", "b": "damao",  "relation": "bond",   "weight": 0.9 },
-    { "a": "xiaohua", "b": "dabai",  "relation": "fear",   "weight": 0.7 },
-    { "a": "damao",   "b": "erhei",  "relation": "chase",  "weight": 0.5 }
+  "relations": [
+    {
+      "from": "xiaohua",
+      "to": "dabai",
+      "attitude": "fear",
+      "strength": 0.9
+    },
+    {
+      "from": "dabai",
+      "to": "xiaohua",
+      "attitude": "playmate",
+      "strength": 0.6
+    }
   ]
 }
 ```
 
-- `relation`：`bond`（贴贴，会主动靠近同睡）｜ `chase`（追赶）｜ `avoid`（保持距离）｜ `fear`（单方面怕，`a` 怕 `b`）｜ `ignore`（默认，可不写）
-- **有向性**：`bond` / `chase` / `avoid` 视为无向，`fear` 是有向的（`a` 怕 `b`）
-- `weight` 0-1，触发概率与反应强度
-- 未列出的两只 = `ignore`
+`attitude` 支持：
+
+- `bonded`：主动靠近、贴贴、共同休息。
+- `friendly`：愿意靠近并回应。
+- `playmate`：主动邀请追逐或玩耍。
+- `tolerate`：允许靠近，但不主动互动。
+- `ignore`：对方不改变当前行为。
+- `avoid`：保持距离，但不惊慌。
+- `fear`：逃跑、躲藏或寻找安全位置。
+- `confront`：接近、威吓、拍打或驱赶。
+- `bully`：主动追赶、抢食或抢占位置。
+
+`strength` 范围为 `0...1`。
+
+同一 `from + to` 最多出现一条当前关系。需要表达复杂关系时，通过个体性格、动作偏好和运行时短期记忆共同调制，不在 v1 同时叠加多个关系标签。
+
+## 图像规范
+
+- 运行时图像使用带真实 alpha 通道的 PNG。
+- 不接受把棋盘格、白底或其他背景烤进图像的伪透明素材。
+- 同一宠物的动画帧共用画布尺寸与脚底锚点，播放时不得抖动。
+- 素材默认朝向由 `defaultFacing` 声明；运行时可以水平翻转。
+- `baseHeight` 是包声明的默认显示高度，不锁死为全局固定值。
+- 素材分辨率应支持在目标显示高度下清晰下采样。
+- 抠图素材需要在深色与浅色背景上检查边缘，不得有明显白边或背景残留。
+
+本契约不规定素材必须由哪个模型、工具或人工流程生成。
+
+## 行为数据覆盖
+
+运行时值按以下优先级合并：
+
+1. 用户本地编辑值
+2. 家庭包内 `behavior.json` 与 `relations.json`
+3. 猫或狗的物种模板默认值
+
+本地编辑不得修改图像素材。未来问卷和档案编辑器只写行为与关系覆盖。
+
+## 导入与校验
+
+导入家庭包时必须校验：
+
+- 家庭与宠物 schema
+- ID 唯一性与引用完整性
+- 路径安全
+- 必备文件与必备能力
+- 动画引用的帧是否存在
+- 图像尺寸、alpha 与脚底锚点
+- 关系引用的宠物是否存在
+- 数值范围与枚举值
+
+单只宠物损坏时可以跳过该只并报告原因；家庭级清单或路径不安全时拒绝整个包。任何坏包都不得导致 app 崩溃。
 
 ## 版本兼容
-`schema` 字段是唯一的兼容开关。渲染器遇到不认识的 `schema` 值应拒绝加载该只并在日志里说明，不得崩溃、不得影响其他宠物。
+
+- `schema` 是兼容开关。
+- 未知字段必须忽略，允许新版本素材被旧版本安全读取其已知部分。
+- 不认识的 schema 主版本应拒绝对应文件并给出可读错误。
+- 已导入家庭包的行为与关系未来允许更新，不要求重新生成素材。

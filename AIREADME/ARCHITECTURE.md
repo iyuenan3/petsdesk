@@ -1,85 +1,191 @@
 # ARCHITECTURE · petsdesk
 
-> 决策理由在 `DECISIONS.md`，这里只放结论与结构。宠物包格式在 `SPEC.md`。
+> 当前结构结论。产品要求见 `PRD.md`，家庭包契约见 `SPEC.md`，取舍理由见 `DECISIONS.md`。
+> 项目仍为 pre-code，窗口与输入机制必须先在目标 macOS 上做最小原型验证。
 
-## 分层
+## 总体结构
 
+```text
+家庭包
+  素材 + 默认行为档案 + 定向关系
+                 │
+                 ▼
+HouseholdLoader ── Validator ── LocalOverrides
+                 │
+                 ▼
+SimulationWorld
+  ├─ PetActor × N
+  ├─ BehaviorPlanner
+  ├─ RelationshipResolver
+  ├─ PropSystem
+  └─ FocusSession
+                 │
+                 ▼
+DisplayCoordinator
+  ├─ PetStageWindow × active display
+  ├─ HitTester
+  ├─ SafeZoneResolver
+  └─ MediaGuard
+                 │
+                 ▼
+MenuBarController + Shortcuts + Settings
 ```
-┌─────────────────────────────────────────────┐
-│  素材管线（构建期，在 Codex 侧跑，不进 app） │
-│  参考照 → canonical 三视图 → 帧派生 → 宠物包 │
-└───────────────────┬─────────────────────────┘
-                    │  宠物包（帧图 + pet.json）= 唯一交接契约
-┌───────────────────▼─────────────────────────┐
-│  app（Swift / AppKit，macOS，零网络）        │
-│                                             │
-│  OverlayWindow   单个全屏 nonactivating panel│
-│    └ PetStage    所有宠物共处的渲染上下文    │
-│        ├ PetActor × N   单只：状态机 + 图层  │
-│        ├ Director       出勤轮换 + 关系互动  │
-│        └ HitTester      按 alpha 掩码判命中  │
-│  TrayMenu        点名 / 全员 / 逗猫模式 / 退出│
-│  PetLoader       读 pets/ 目录，热加载       │
-└─────────────────────────────────────────────┘
-```
 
-## 关键选型（理由见 DECISIONS）
+## 平台
 
-| 项 | 选择 | 否决项 |
-|---|---|---|
-| 平台层 | **Swift + AppKit + Core Animation** | Tauri / Electron（常驻功耗 + nonactivating 在 macOS 上难做干净），SpriteKit（常驻场景功耗偏高，对纯 2D 精灵过重） |
-| 窗口拓扑 | **单个全屏透明窗口装全部宠物** | 一只一个小窗口（宠物之间看不见彼此、无法互相遮挡，杀掉互动这个核心乐趣） |
-| 动画 | **少帧 + 分层程序化二次动画** | 全逐帧（9 只 × 7 状态 × 6 帧 = 378 帧，gpt-image-2 一致性撑不住） |
-| 素材耦合 | **包格式解耦，渲染器只认包** | 素材编译进 app（9 只无法增量交付，加第 10 只要改代码） |
+- Swift + AppKit + Core Animation。
+- 只支持 macOS。
+- 首要设备是 MacBook，外接显示器属于 MVP 场景。
+- MVP 运行时零网络。
+- 最低系统版本在窗口原型完成后定稿；当前候选仍为 macOS 14+。
 
-## 部署目标
-**最低 macOS 14.0**（`NSView.displayLink` 的下限），**实际开发与验收在 macOS 26**（Maxwell-MBP 当前 26.5.2）。
+## 窗口与多显示器
 
-## 核心机制
+### 当前结论
 
-### 一、窗口：全屏 nonactivating panel
-- `NSPanel`，`styleMask` 含 `.nonactivatingPanel` + `.borderless`，`isFloatingPanel = true`
-- `level` 取桌面图标之上、普通窗口之下或之上（v1 定在普通窗口之上，浮在最前；可配）
-- `collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary, .ignoresCycle]`
-- `isOpaque = false`，`backgroundColor = .clear`，`hasShadow = false`
-- 不进 Dock / Cmd-Tab：app 以 accessory 形态运行（`LSUIElement` / `NSApp.setActivationPolicy(.accessory)`）
+- 每块可用显示器使用一个透明、无标题、nonactivating 的舞台窗口。
+- 所有舞台窗口共享同一个 `SimulationWorld`，宠物跨显示器时不丢失状态、关系或专注会话。
+- 每块显示器内部只有一个舞台窗口，不为每只宠物创建独立窗口。
+- `DisplayCoordinator` 负责显示器连接、拔出、分辨率变化、Space 变化与宠物迁移。
 
-### 二、点击穿透：窗口 alpha 决定穿透，hitTest 决定命中谁
+这取代了旧文档中“全局只有一个跨屏全屏窗口”的表述。多显示器是 MVP 要求，一个 `NSWindow` 不应被假定能可靠承载所有显示器与 Space。
 
-这是两件不同的事，**别搞混，混了会把排查方向带偏一整天**：
+### 层级
 
-- **跨进程穿透由 WindowServer 负责，发生在事件投递进本进程之前。** 依据是窗口 backing store 的逐像素 alpha：透明区域的点击直接落到下层的别的 app，根本不会进入 petsdesk。前提就是上面那节的 `isOpaque = false` + `backgroundColor = .clear`。
-- **`hitTest(_:)` 只在事件已经进来之后起作用**，用途是判定命中的是哪只宠物、是否命中它当前帧的不透明像素（两只宠物包围盒重叠时不可省，对应 SPEC 的 `hitbox: "alpha"`）。
-- **`hitTest` 返回 `nil` 不会让事件穿透**，只会让本窗口把它吞掉。AppKit 没有任何 API 能把已投递到本进程的鼠标事件转交给别的 app。
+- 宠物出现在普通应用之上。
+- app 使用 accessory 激活策略，不应出现在 Dock 或 Cmd-Tab，也不因点击宠物切换当前工作应用。
+- 系统锁屏、屏保或没有可用舞台时隐藏窗口并暂停动画。
 
-> **兜底**：`ignoresMouseEvents` 可以留作兼容开关，用**事件驱动**方式切换（`NSTrackingArea` / `NSEvent` monitor）。
-> 别用定时轮询鼠标位置那套写法：快速移动会丢事件，而且持续轮询会毁掉 idle 功耗。
+窗口级别、Space 行为和全屏辅助行为必须通过目标系统原型确认，不把未经实测的组合写成既定事实。
 
-### 三、宠物：状态机 + 图层
-每只 `PetActor` 持有：
-- **行为状态机**：`idle / walk / sit / sleep / groom / happy / startled / held / falling` 等，转移权重由 `pet.json` 的 `personality` 调制
-- **图层组**：身体是少量帧，尾巴 / 耳朵 / 眼睛是独立图层，由代码驱动摆动、眨眼、呼吸缩放、挤压拉伸（squash & stretch）
-- **脚底锚点**：贴地和落地物理用它，不用图片中心
+## 输入与命中
 
-### 四、Director：出勤与互动
-- **出勤**：维护在场名单（默认 2~3 只），按性格作息随机换班；支持钉选、点名、全员出场
-- **互动**：每 tick 检查在场宠物两两距离，按 `relations.json` 的关系触发互动（贴贴 / 追赶 / 躲避 / 怕）
-- **稀有事件**：低频随机 + 日期触发（生日 / 节日），复用现有帧 + 脚本编排
+产品规则：
 
-### 五、功耗（硬性验收项，不是优化项）
-- 渲染循环用 `NSView.displayLink(target:selector:)`（macOS 14+，返回 `CADisplayLink`），不用 `Timer` 死循环
-- ⛔ **`CVDisplayLink` 整族已于 macOS 15.0 弃用，本项目禁用**。Apple 给的替代就是上面那个。它的 callback 还跑在非主线程，与 CALayer 渲染不匹配。见 ADR-011
-- idle 降帧用 `CADisplayLink.preferredFrameRateRange` 表达（idle 8~12 fps，全体 idle 且无交互时降到 2~4 fps），不要自己数帧丢帧
-- 窗口不可见时**停止渲染循环**，不只是隐藏。分两种情形，**第二种是自动挂起覆盖不到的**：
-  - 窗口隐藏 / 不在任何显示器上 → displayLink 自动不回调，无需额外代码
-  - ⚠️ 被**全屏应用 / 屏幕共享遮挡**不属于上述情形。本窗口是 `.canJoinAllSpaces + .fullScreenAuxiliary`，遮挡时 displayLink 照常回调，必须显式判 `NSWindow.occlusionState` 不含 `.visible` 时把 `displayLink.isPaused = true`
-  - 锁屏走 `DistributedNotificationCenter` 的 `com.apple.screenIsLocked` / `com.apple.screenIsUnlocked`（`NSWorkspace` 没有锁屏通知）
-- 验收：`sudo powermetrics --samplers tasks --show-process-energy`（**必须 root**，否则直接报 `powermetrics must be invoked as the superuser`），idle CPU 与 Energy Impact 数字写进 CHANGELOG
+- 宠物当前可见像素优先接收点击。
+- 舞台透明空白区域的点击与滚轮交给下层应用。
+- 两只宠物重叠时，视觉上层宠物优先。
+- 宠物可以直接拖拽，不需要先进入互动模式。
 
-## 几个反直觉的点（这节能省你很多时间）
+实现分成两层：
 
-1. **不要给 contentView 或它的 layer 铺覆盖全屏的非透明填充**。调试底色、逗猫模式蒙层、渐晕、`shouldRasterize` 产生的整屏 surface 都算。一旦全屏出现非零 alpha，WindowServer 立刻开始吞掉整屏点击，症状是「整块屏幕点不动」，而且**查 `hitTest` 永远查不出来**。需要蒙层就只在宠物周围局部铺，或另开一个小窗口。
-2. **`CVDisplayLink` 已于 macOS 15.0 弃用**，替代是 `NSView.displayLink(target:selector:)`。见「五、功耗」与 ADR-011。
-3. **`NSView.displayLink` 的自动挂起覆盖不到「被全屏应用或屏幕共享遮挡」**。本窗口是 `.canJoinAllSpaces + .fullScreenAuxiliary`，遮挡时它照常回调，要自己判 `occlusionState`。
-4. **单窗口拓扑是刻意的**。改成一只一窗口，宠物之间就看不见彼此、无法互相遮挡，互动这个核心乐趣直接没了（ADR-002）。
-5. **渲染器不该认识任何一只具体宠物**。app 里出现某只猫的名字或花色分支，就意味着加第 10 只要改代码（ADR-004）。想让某只特别一点，走 `pet.json` 的参数。
+1. **窗口级穿透**：确保舞台透明区域不吞掉其他 app 的事件。
+2. **宠物级命中**：按当前帧 alpha、变换、显示缩放和 z-order 判断命中哪只宠物。
+
+具体 AppKit 组合必须用最小原型跨 app 验证。不得假设 `hitTest`、窗口 alpha 或 `ignoresMouseEvents` 中任何单一机制自动满足全部产品语义。
+
+## 安全区域与边缘收纳
+
+`SafeZoneResolver` 为每块显示器计算：
+
+- 左侧与右侧可隐藏区域
+- 底部 Dock 左右两侧剩余区域
+- 菜单栏、Dock、窗口控制高频区域和角落禁区
+- 全屏内容占用状态
+
+规则：
+
+- 不使用左上角与右上角。
+- Dock 可见时不覆盖图标。
+- Dock 空间不足时把宠物分配到左右侧。
+- 宠物只露半个脑袋，但露出部分仍可命中和拖回。
+- 显示器变化后重新分配，不让宠物永久留在屏幕外。
+
+## 产品模式
+
+### 自由模式
+
+- app 启动后默认进入。
+- 用户活跃时降低整体活动倾向，不强制中断已开始动作。
+- `UserActivityMonitor` 记录全局键鼠空闲时间。
+- 达到配置阈值后提高活动倾向，默认阈值 300 秒。
+
+### 专注会话
+
+- “隐藏全部”直接开始。
+- 用户逐只收纳时，从未全部隐藏变成全部隐藏的边沿事件也开始。
+- 会话一旦开始，不再依赖当前是否全部隐藏。
+- “全部放出”是唯一结束命令，同时返回自由模式。
+- 首次提醒约 40 分钟，之后约每 20 分钟一次，并加入随机波动。
+- 每轮提醒的参与宠物从 1 只递增到 9 只。
+
+`FocusSession` 只维护会话状态、时间和提醒轮次，不决定具体动画。提醒场景仍由 `BehaviorPlanner` 从可用宠物与能力中选择。
+
+## 显示环境策略
+
+`MediaGuard` 与用户活动状态分离：
+
+- 单显示器全屏视频时，该显示器不显示宠物。
+- 多显示器时，宠物迁移到未被全屏内容占用的显示器。
+- 屏保与锁屏时全部暂停，包括专注会话的计时推进；解锁后恢复原模式。
+- 窗口化视频内容理解与偷看互动不进入 MVP。
+
+MVP 可以先实现可靠的全屏占用保护，再扩展到具体播放器和窗口语义。不得为了识别视频而默认申请屏幕录制权限。
+
+## 行为系统
+
+### 分层输入
+
+`BehaviorPlanner` 合并：
+
+1. 猫或狗的物种模板
+2. 个体性格
+3. 动作、道具与区域偏好
+4. 定向关系
+5. 当前精力、困倦、玩心、压力与社交需要
+6. 最近动作、冷却与短期记忆
+7. 环境、用户模式和少量随机变化
+
+### 动作选择
+
+- 每个候选动作计算效用分数。
+- 没有素材能力的动作在评分前过滤。
+- 选中动作后运行一个自然时长，不逐帧重新决策。
+- 最近重复动作受到降权。
+- 多宠互动由发起者和回应者分别计算，不假设关系对称。
+- 找不到可执行动作时回退到 `idle`、`walk` 或 `sleep`。
+
+### 物种与能力
+
+- 猫狗共享移动、睡眠、拖拽、收纳和进食等底层动作协议。
+- 猫与狗使用不同的默认模板和可选动作库。
+- 具体差异通过能力与数据表达，避免在各组件散落某只宠物或某品种的特判。
+
+### 道具
+
+`PropSystem` 提供逗猫棒、激光笔、飞盘和零食的统一事件接口。宠物根据能力、偏好、关系和当前状态决定是否参与。
+
+## 内容加载与本地覆盖
+
+- `HouseholdLoader` 只读取符合 `SPEC.md` 的家庭包。
+- `Validator` 在内容进入模拟世界前完成 schema、路径、引用、图像和能力校验。
+- 家庭包提供默认行为与关系。
+- 未来问卷和档案编辑器写入本地覆盖，不修改图像素材。
+- 合并优先级是本地覆盖、家庭包默认、物种模板。
+- 坏宠物可以单独跳过；家庭清单或路径不安全时拒绝整个包。
+
+## 渲染与功耗
+
+- 渲染循环优先使用与 `NSView` 或 `NSWindow` 绑定的系统 display link。
+- 活跃追逐、普通陪伴、边缘偷看使用不同帧率范围。
+- 所有舞台不可见、屏保、锁屏或无可用显示器时暂停渲染与行为 tick。
+- 图片解码、alpha 掩码和动画帧缓存按宠物复用。
+- 九个占位角色必须先完成性能验证，再导入完整素材。
+- 功耗指标以目标 MacBook 实测为准，结果进入 `CHANGELOG.md`。
+
+## 当前禁改项
+
+- 不把具体宠物名字、花色或关系写进核心代码。
+- 不让 LLM、网络或素材生成成为 MVP 运行依赖。
+- 不把九只拆成九个互不共享世界状态的窗口。
+- 不在舞台透明空白区域铺非透明全屏图层。
+- 不让自动闲置检测结束或覆盖用户主动开启的专注会话。
+- 不在未经验证前承诺普通 app 窗口能覆盖系统屏保或锁屏。
+
+## MVP 前必须验证的技术风险
+
+1. 目标 macOS 上透明区域穿透与宠物像素命中能否同时稳定成立。
+2. nonactivating 窗口点击与拖拽是否始终不抢当前 app 焦点。
+3. 每显示器舞台在 Space、全屏视频和显示器热插拔时是否可靠。
+4. 九只同时活动时的 CPU、GPU、内存和电量影响。
+5. 全局键鼠空闲检测所需权限与失败回退。

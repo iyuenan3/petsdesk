@@ -79,12 +79,21 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 
 输出中的 `min-windows` 和 `max-windows` 都应为 9，`overlap` 应为 `false`。全屏被动舞台会被尺寸过滤，不参与重叠判断。
 
+`overlap-check` 适合收纳过程，因为收纳要求完整窗口零相交。自由活动允许耳朵、尾巴、四肢和贴贴部分重叠，应改用更保守的身体核心检查：
+
+```bash
+/private/tmp/petsdesk-event-driver body-overlap-check petsdesk 30
+```
+
+这个命令以每个小窗口短边的 24% 作为最小社交身体核心，并保留 3 点 WindowServer 取整容差。输出中的 `body-overlap` 应为 `false`；普通窗口相交不会被当成失败。
+
 2026-07-28 目标机验收结果：
 
 - Computer Use 直接点击探针底层按钮，计数从 13 增加到 14。
 - Maxwell 已完成旧版的基础点击、拖拽、覆盖优先、底层恢复和焦点保持验收，并发现旧手势存在“小幅移动不能连续抚摸、拖拽会误闪爱心”的问题；上述第 6、7 步用于复验修订后的 0.18 秒加轨迹折返仲裁。
 - 最终候选的进程内真实窗口事件自检记录到 1 次单击回应、一次按住往返的 4 次连续反馈，以及完全没有抚摸事件的完整拖拽链。
 - `overlap-check petsdesk 15` 解锁后复验采样 582 次，`min-windows=9`、`max-windows=9`、`overlap=false`。
+- `body-overlap-check petsdesk 30` 对自由活动复验采样 1135 次，始终观察到 9 个窗口且 `body-overlap=false`。
 
 ## Resource baseline
 

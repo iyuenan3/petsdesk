@@ -99,6 +99,7 @@ MenuBarController + Shortcuts + Settings
 - 底层滚轮探针连续收到 650 次滚轮事件，期间文本框持续为 first responder。
 - Computer Use 切换到另一个 Space 后，宠物仍能接收真实鼠标交互，原工作 app 仍为 frontmost。
 - 最终候选的进程内真实 `NSWindow.sendEvent` 自检记录到单击 1 次回应、一次按住往返 4 次连续抚摸反馈，以及没有任何抚摸事件的完整开始拖拽、拖动和结束拖拽链。
+- `body-overlap-check` 使用最小社交身体核心连续采样 WindowServer 中的自由活动窗口；目标机 30 秒内完成 1135 次采样，始终观察到 9 个窗口且零次身体中心深度侵入。完整画布部分相交不会被判为失败。
 
 MVP 保留的是紧贴素材画布的最小矩形区域，不宣称做到跨进程的逐像素 alpha 穿透。素材需要裁掉多余透明边距。未来若要让矩形内的透明边角也穿透，必须先在目标 macOS 上验证可行机制，不能把 `NSView.hitTest(nil)` 当作跨进程转发。
 

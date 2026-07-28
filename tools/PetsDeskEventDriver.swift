@@ -18,6 +18,7 @@ enum DriverError: Error, CustomStringConvertible {
         petsdesk-event-driver windows [owner-name]
         petsdesk-event-driver windows-all [owner-name]
         petsdesk-event-driver overlap-check [owner-name] [duration-seconds]
+        petsdesk-event-driver body-overlap-check [owner-name] [duration-seconds]
         petsdesk-event-driver target x y
         petsdesk-event-driver move x y
         petsdesk-event-driver click x y
@@ -198,6 +199,41 @@ func firstOverlap(
   return nil
 }
 
+func firstDeepBodyOverlap(
+  in windows: [ObservedWindow],
+  coreScale: CGFloat = 0.24,
+  roundingTolerance: CGFloat = 3
+) -> (
+  first: ObservedWindow,
+  second: ObservedWindow,
+  centerDistance: CGFloat,
+  minimumDistance: CGFloat
+)? {
+  for firstIndex in windows.indices {
+    for secondIndex in windows.indices
+    where secondIndex > firstIndex {
+      let first = windows[firstIndex]
+      let second = windows[secondIndex]
+      let centerDistance = hypot(
+        second.bounds.midX - first.bounds.midX,
+        second.bounds.midY - first.bounds.midY
+      )
+      let minimumDistance =
+        min(first.bounds.width, first.bounds.height) * coreScale
+        + min(second.bounds.width, second.bounds.height) * coreScale
+      if centerDistance + roundingTolerance < minimumDistance {
+        return (
+          first,
+          second,
+          centerDistance,
+          minimumDistance
+        )
+      }
+    }
+  }
+  return nil
+}
+
 do {
   let arguments = Array(CommandLine.arguments.dropFirst())
   guard let command = arguments.first else {
@@ -278,6 +314,41 @@ do {
     }
     print(
       "overlap=false samples=\(sampleCount) "
+        + "min-windows=\(minimumWindowCount) "
+        + "max-windows=\(maximumWindowCount)"
+    )
+  case "body-overlap-check" where (1...3).contains(arguments.count):
+    let ownerName =
+      arguments.count >= 2
+      ? arguments[1]
+      : "petsdesk"
+    let duration =
+      arguments.count == 3
+      ? try number(arguments[2])
+      : 15
+    let deadline = Date().addingTimeInterval(duration)
+    var sampleCount = 0
+    var minimumWindowCount = Int.max
+    var maximumWindowCount = 0
+    while Date() < deadline {
+      let windows = compactWindows(ownerName: ownerName)
+      sampleCount += 1
+      minimumWindowCount = min(minimumWindowCount, windows.count)
+      maximumWindowCount = max(maximumWindowCount, windows.count)
+      if let overlap = firstDeepBodyOverlap(in: windows) {
+        print(
+          "body-overlap=true sample=\(sampleCount) "
+            + "first=\(overlap.first.name):\(overlap.first.bounds) "
+            + "second=\(overlap.second.name):\(overlap.second.bounds) "
+            + "distance=\(String(format: "%.2f", overlap.centerDistance)) "
+            + "minimum=\(String(format: "%.2f", overlap.minimumDistance))"
+        )
+        exit(4)
+      }
+      usleep(20_000)
+    }
+    print(
+      "body-overlap=false samples=\(sampleCount) "
         + "min-windows=\(minimumWindowCount) "
         + "max-windows=\(maximumWindowCount)"
     )

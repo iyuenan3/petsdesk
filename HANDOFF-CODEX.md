@@ -75,7 +75,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 
 结果写入 `AIREADME/CHANGELOG.md`。遇到系统版本回归先按 `AIREADME/MEMORY.md` 做最小 panel 复现。
 
-当前证据：Computer Use 直接把探针底层按钮计数从 13 增加到 14；底层滚轮计数达到 650；跨 Space 后宠物继续接收真实鼠标且原 app 保持 frontmost；进程内真实窗口事件覆盖单击、连续抚摸与完整拖拽；`PetsDeskEventDriver overlap-check petsdesk 15` 的最新复验连续 582 次采样保持 9 个窗口且零相交。
+当前证据：Computer Use 直接把探针底层按钮计数从 13 增加到 14；底层滚轮计数达到 650；跨 Space 后宠物继续接收真实鼠标且原 app 保持 frontmost；进程内真实窗口事件覆盖单击、连续抚摸与完整拖拽；`overlap-check petsdesk 15` 的收纳复验连续 582 次保持 9 个窗口且完整窗口零相交；`body-overlap-check petsdesk 30` 的自由活动复验连续 1135 次保持 9 个窗口且身体核心零次深度侵入。
 
 ### 2. 功耗与可见性
 

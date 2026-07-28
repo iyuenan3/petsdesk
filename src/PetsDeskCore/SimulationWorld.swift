@@ -215,6 +215,7 @@ public struct SimulationWorld: Sendable {
       }
       advancePet(at: index, by: deltaTime, inside: display)
     }
+    resolveActivePetCoreCollisions()
   }
 
   public mutating func beginDragging(petID: String) {
@@ -722,6 +723,111 @@ public struct SimulationWorld: Sendable {
       )
     }
     pets[index].position = next
+  }
+
+  private mutating func resolveActivePetCoreCollisions() {
+    for pass in 0..<3 {
+      var resolvedAny = false
+      for firstIndex in pets.indices {
+        for secondIndex in pets.indices
+        where secondIndex > firstIndex {
+          guard
+            pets[firstIndex].presentation == .active,
+            pets[secondIndex].presentation == .active,
+            pets[firstIndex].movementTransition == nil,
+            pets[secondIndex].movementTransition == nil,
+            pets[firstIndex].displayID == pets[secondIndex].displayID,
+            let display = displays.first(where: {
+              $0.id == pets[firstIndex].displayID
+            })
+          else {
+            continue
+          }
+
+          let deltaX =
+            pets[secondIndex].position.x - pets[firstIndex].position.x
+          let deltaY =
+            pets[secondIndex].position.y - pets[firstIndex].position.y
+          let distance = hypot(deltaX, deltaY)
+          let minimumDistance =
+            petCoreRadius(pets[firstIndex])
+            + petCoreRadius(pets[secondIndex])
+          guard distance < minimumDistance else {
+            continue
+          }
+
+          let normal: WorldPoint
+          if distance < 0.001 {
+            normal =
+              (firstIndex + secondIndex + pass).isMultiple(of: 2)
+              ? WorldPoint(x: 1, y: 0)
+              : WorldPoint(x: 0, y: 1)
+          } else {
+            normal = WorldPoint(
+              x: deltaX / distance,
+              y: deltaY / distance
+            )
+          }
+          let correction = (minimumDistance - distance) / 2 + 0.01
+          pets[firstIndex].position = constrainedPosition(
+            WorldPoint(
+              x: pets[firstIndex].position.x - normal.x * correction,
+              y: pets[firstIndex].position.y - normal.y * correction
+            ),
+            petSize: pets[firstIndex].size,
+            display: display
+          )
+          pets[secondIndex].position = constrainedPosition(
+            WorldPoint(
+              x: pets[secondIndex].position.x + normal.x * correction,
+              y: pets[secondIndex].position.y + normal.y * correction
+            ),
+            petSize: pets[secondIndex].size,
+            display: display
+          )
+          stopVelocityTowardOther(
+            at: firstIndex,
+            normalTowardOther: normal
+          )
+          stopVelocityTowardOther(
+            at: secondIndex,
+            normalTowardOther: WorldPoint(
+              x: -normal.x,
+              y: -normal.y
+            )
+          )
+          resolvedAny = true
+        }
+      }
+      if !resolvedAny {
+        return
+      }
+    }
+  }
+
+  private func petCoreRadius(_ pet: SimulatedPet) -> Double {
+    let contactScale: Double =
+      switch pet.action {
+      case .approach, .socialRest, .swat, .pounce, .playBow:
+        0.24
+      default:
+        0.32
+      }
+    return min(pet.size.width, pet.size.height) * contactScale
+  }
+
+  private mutating func stopVelocityTowardOther(
+    at index: Int,
+    normalTowardOther: WorldPoint
+  ) {
+    let inwardSpeed =
+      pets[index].velocity.x * normalTowardOther.x
+      + pets[index].velocity.y * normalTowardOther.y
+    guard inwardSpeed > 0 else {
+      return
+    }
+    pets[index].velocity.x -= inwardSpeed * normalTowardOther.x
+    pets[index].velocity.y -= inwardSpeed * normalTowardOther.y
   }
 
   private mutating func reconcileDisplays(_ newDisplays: [DisplaySpace]) {

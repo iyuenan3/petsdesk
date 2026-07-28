@@ -106,10 +106,13 @@ final class DisplayCoordinator {
       )
       renderedFrames[pet.id] = contentFrame
       setContentFrame(contentFrame, for: petWindow.panel)
-      petWindow.view.frame = NSRect(
+      let viewFrame = NSRect(
         origin: .zero,
         size: contentFrame.size
       )
+      if petWindow.view.frame != viewFrame {
+        petWindow.view.frame = viewFrame
+      }
       petWindow.view.update(
         species: pet.manifest.species,
         action: pet.action,
@@ -224,6 +227,18 @@ final class DisplayCoordinator {
         stage.panel.orderOut(nil)
       }
     }
+  }
+
+  func spaceDiagnosticSummary() -> String {
+    let activePetWindows = petWindows.values.filter {
+      $0.panel.isOnActiveSpace
+    }.count
+    let activeStages = stages.values.filter {
+      $0.panel.isOnActiveSpace
+    }.count
+    return
+      "active-stages=\(activeStages)/\(stages.count) "
+      + "active-pets=\(activePetWindows)/\(petWindows.count)"
   }
 
   private func makeStage(for screen: NSScreen) -> Stage {
@@ -387,7 +402,21 @@ final class DisplayCoordinator {
     for panel: NSWindow
   ) {
     let frame = panel.frameRect(forContentRect: contentFrame)
+    guard !approximatelyEqual(panel.frame, frame) else {
+      return
+    }
     panel.setFrame(frame, display: true)
+  }
+
+  private func approximatelyEqual(
+    _ first: NSRect,
+    _ second: NSRect,
+    tolerance: CGFloat = 0.1
+  ) -> Bool {
+    abs(first.origin.x - second.origin.x) <= tolerance
+      && abs(first.origin.y - second.origin.y) <= tolerance
+      && abs(first.size.width - second.size.width) <= tolerance
+      && abs(first.size.height - second.size.height) <= tolerance
   }
 
   private func sendSelfTestEvents(
@@ -400,36 +429,42 @@ final class DisplayCoordinator {
     let resolved = localPoints.map {
       selfTestPoint($0, in: petWindow.view.bounds)
     }
+    let startedAt = ProcessInfo.processInfo.systemUptime
+    let eventInterval = 0.07
     sendMouseEvent(
       .leftMouseDown,
       at: resolved[0],
-      to: petWindow.panel
+      to: petWindow.panel,
+      timestamp: startedAt
     )
-    for point in resolved.dropFirst() {
+    for (index, point) in resolved.dropFirst().enumerated() {
       sendMouseEvent(
         .leftMouseDragged,
         at: point,
-        to: petWindow.panel
+        to: petWindow.panel,
+        timestamp: startedAt + Double(index + 1) * eventInterval
       )
     }
     sendMouseEvent(
       .leftMouseUp,
       at: resolved.last ?? resolved[0],
-      to: petWindow.panel
+      to: petWindow.panel,
+      timestamp: startedAt + Double(resolved.count) * eventInterval
     )
   }
 
   private func sendMouseEvent(
     _ type: NSEvent.EventType,
     at point: NSPoint,
-    to panel: NSWindow
+    to panel: NSWindow,
+    timestamp: TimeInterval
   ) {
     guard
       let event = NSEvent.mouseEvent(
         with: type,
         location: point,
         modifierFlags: [],
-        timestamp: ProcessInfo.processInfo.systemUptime,
+        timestamp: timestamp,
         windowNumber: panel.windowNumber,
         context: nil,
         eventNumber: 0,

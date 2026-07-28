@@ -70,6 +70,94 @@ final class SimulationWorldTests: XCTestCase {
     )
   }
 
+  func testDisplayAdditionPreservesExistingPetPlacement() {
+    let pets = PlaceholderHouseholdFactory.makeNinePets(displays: [display])
+    var world = SimulationWorld(pets: pets, displays: [display])
+    let original = Dictionary(
+      uniqueKeysWithValues: world.pets.map {
+        ($0.id, ($0.displayID, $0.position))
+      }
+    )
+    let second = DisplaySpace(
+      id: "second",
+      size: WorldSize(width: 800, height: 600)
+    )
+
+    world.updateDisplays([display, second])
+
+    for pet in world.pets {
+      XCTAssertEqual(pet.displayID, original[pet.id]?.0)
+      XCTAssertEqual(pet.position, original[pet.id]?.1)
+    }
+  }
+
+  func testDisplayResizeConstrainsActivePetsToNewBounds() {
+    let pets = PlaceholderHouseholdFactory.makeNinePets(displays: [display])
+    var world = SimulationWorld(pets: pets, displays: [display])
+    let resized = DisplaySpace(
+      id: display.id,
+      size: WorldSize(width: 720, height: 520)
+    )
+
+    world.updateDisplays([resized])
+
+    XCTAssertTrue(
+      world.pets.allSatisfy {
+        $0.position.x >= $0.size.width / 2
+          && $0.position.x <= resized.size.width - $0.size.width / 2
+          && $0.position.y >= $0.size.height / 2
+          && $0.position.y <= resized.size.height - $0.size.height / 2
+      }
+    )
+  }
+
+  func testDisplayRemovalClearsPropFromDisconnectedDisplay() {
+    let second = DisplaySpace(
+      id: "second",
+      size: WorldSize(width: 800, height: 600)
+    )
+    let pets = PlaceholderHouseholdFactory.makeNinePets(
+      displays: [display, second]
+    )
+    var world = SimulationWorld(
+      pets: pets,
+      displays: [display, second]
+    )
+    world.placeProp(
+      .frisbee,
+      at: WorldPoint(x: 200, y: 200),
+      displayID: second.id
+    )
+
+    world.updateDisplays([display])
+
+    XCTAssertNil(world.activeProp)
+  }
+
+  func testDisplayResizePreservesHiddenEdges() {
+    let pets = PlaceholderHouseholdFactory.makeNinePets(displays: [display])
+    var world = SimulationWorld(pets: pets, displays: [display])
+    world.hideAll()
+    let originalEdges = Dictionary(
+      uniqueKeysWithValues: world.pets.compactMap { pet in
+        if case .hidden(let edge) = pet.presentation {
+          return (pet.id, edge)
+        }
+        return nil
+      }
+    )
+    let resized = DisplaySpace(
+      id: display.id,
+      size: WorldSize(width: 720, height: 520)
+    )
+
+    world.updateDisplays([resized])
+
+    for pet in world.pets {
+      XCTAssertEqual(pet.presentation, .hidden(originalEdges[pet.id]!))
+    }
+  }
+
   func testFocusReminderReleasesOnlySelectedPets() {
     let pets = PlaceholderHouseholdFactory.makeNinePets(displays: [display])
     var world = SimulationWorld(pets: pets, displays: [display])
@@ -281,6 +369,61 @@ final class SimulationWorldTests: XCTestCase {
           && $0.position.y <= display.size.height - $0.size.height / 2
       }
     )
+  }
+
+  func testFreeActivitySeparatesCoincidentPetCores() {
+    var pets = Array(
+      PlaceholderHouseholdFactory.makeNinePets(displays: [display])
+        .prefix(2)
+    )
+    pets[0].position = WorldPoint(x: 500, y: 350)
+    pets[1].position = WorldPoint(x: 500, y: 350)
+    pets[0].decisionEndsAt = 100
+    pets[1].decisionEndsAt = 100
+    var world = SimulationWorld(pets: pets, displays: [display])
+
+    world.tick(
+      now: 1,
+      deltaTime: 1.0 / 60.0,
+      userActivity: .inactive
+    )
+
+    let separated = world.pets
+    let distance = hypot(
+      separated[1].position.x - separated[0].position.x,
+      separated[1].position.y - separated[0].position.y
+    )
+    let minimumCoreDistance =
+      min(separated[0].size.width, separated[0].size.height) * 0.32
+      + min(separated[1].size.width, separated[1].size.height) * 0.32
+    XCTAssertGreaterThanOrEqual(distance, minimumCoreDistance)
+    XCTAssertTrue(framesOverlap(separated[0], separated[1]))
+  }
+
+  func testSocialContactAllowsPartialBodyOverlap() {
+    var pets = Array(
+      PlaceholderHouseholdFactory.makeNinePets(displays: [display])
+        .prefix(2)
+    )
+    pets[0].position = WorldPoint(x: 470, y: 350)
+    pets[1].position = WorldPoint(x: 530, y: 350)
+    pets[0].action = .approach
+    pets[1].action = .socialRest
+    pets[0].decisionEndsAt = 100
+    pets[1].decisionEndsAt = 100
+    pets[0].velocity = WorldPoint(x: 0, y: 0)
+    pets[1].velocity = WorldPoint(x: 0, y: 0)
+    var world = SimulationWorld(pets: pets, displays: [display])
+
+    world.tick(
+      now: 1,
+      deltaTime: 1.0 / 60.0,
+      userActivity: .inactive
+    )
+
+    XCTAssertEqual(world.pets[0].position, pets[0].position)
+    XCTAssertEqual(world.pets[1].position, pets[1].position)
+    XCTAssertTrue(framesOverlap(world.pets[0], world.pets[1]))
   }
 
   func testWorldPlacesAndClearsPropWithinDisplay() {

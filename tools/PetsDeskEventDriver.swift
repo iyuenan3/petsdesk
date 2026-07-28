@@ -13,7 +13,10 @@ enum DriverError: Error, CustomStringConvertible {
       """
       用法：
         petsdesk-event-driver status
+        petsdesk-event-driver displays
+        petsdesk-event-driver owners
         petsdesk-event-driver windows [owner-name]
+        petsdesk-event-driver windows-all [owner-name]
         petsdesk-event-driver overlap-check [owner-name] [duration-seconds]
         petsdesk-event-driver target x y
         petsdesk-event-driver move x y
@@ -147,6 +150,34 @@ func compactWindows(ownerName: String) -> [ObservedWindow] {
   }
 }
 
+func windowDescriptions(
+  options: CGWindowListOption
+) -> [[String: Any]] {
+  CGWindowListCopyWindowInfo(options, kCGNullWindowID)
+    as? [[String: Any]] ?? []
+}
+
+func printWindows(
+  ownerName: String,
+  options: CGWindowListOption
+) {
+  for window in windowDescriptions(options: options)
+  where window[kCGWindowOwnerName as String] as? String == ownerName {
+    let number = window[kCGWindowNumber as String] ?? "?"
+    let layer = window[kCGWindowLayer as String] ?? "?"
+    let bounds = window[kCGWindowBounds as String] ?? "?"
+    let alpha = window[kCGWindowAlpha as String] ?? "?"
+    let name = window[kCGWindowName as String] ?? "?"
+    let workspace = window["kCGWindowWorkspace"] ?? "?"
+    let onScreen = window[kCGWindowIsOnscreen as String] ?? "?"
+    print(
+      "window=\(number) name=\(name) layer=\(layer) "
+        + "alpha=\(alpha) on-screen=\(onScreen) "
+        + "workspace=\(workspace) bounds=\(bounds)"
+    )
+  }
+}
+
 func firstOverlap(
   in windows: [ObservedWindow]
 ) -> (ObservedWindow, ObservedWindow)? {
@@ -176,30 +207,47 @@ do {
   switch command {
   case "status" where arguments.count == 1:
     print("post-event-access=\(CGPreflightPostEventAccess())")
+  case "displays" where arguments.count == 1:
+    let key = NSDeviceDescriptionKey("NSScreenNumber")
+    for (index, screen) in NSScreen.screens.enumerated() {
+      let id = (screen.deviceDescription[key] as? NSNumber)?.stringValue ?? "?"
+      print(
+        "display=\(index) id=\(id) main=\(screen == NSScreen.main) "
+          + "frame=\(screen.frame) visible=\(screen.visibleFrame) "
+          + "scale=\(screen.backingScaleFactor)"
+      )
+    }
+  case "owners" where arguments.count == 1:
+    let windows = windowDescriptions(
+      options: [.optionOnScreenOnly, .excludeDesktopElements]
+    )
+    let counts = Dictionary(
+      grouping: windows.compactMap {
+        $0[kCGWindowOwnerName as String] as? String
+      },
+      by: { $0 }
+    ).mapValues(\.count)
+    for (owner, count) in counts.sorted(by: { $0.key < $1.key }) {
+      print("owner=\(owner) windows=\(count)")
+    }
   case "windows" where arguments.count == 1 || arguments.count == 2:
     let ownerName =
       arguments.count == 2
       ? arguments[1]
       : "petsdesk"
-    let options: CGWindowListOption = [
-      .optionOnScreenOnly,
-      .excludeDesktopElements,
-    ]
-    let windows =
-      CGWindowListCopyWindowInfo(options, kCGNullWindowID)
-      as? [[String: Any]] ?? []
-    for window in windows
-    where window[kCGWindowOwnerName as String] as? String == ownerName {
-      let number = window[kCGWindowNumber as String] ?? "?"
-      let layer = window[kCGWindowLayer as String] ?? "?"
-      let bounds = window[kCGWindowBounds as String] ?? "?"
-      let alpha = window[kCGWindowAlpha as String] ?? "?"
-      let name = window[kCGWindowName as String] ?? "?"
-      print(
-        "window=\(number) name=\(name) layer=\(layer) "
-          + "alpha=\(alpha) bounds=\(bounds)"
-      )
-    }
+    printWindows(
+      ownerName: ownerName,
+      options: [.optionOnScreenOnly, .excludeDesktopElements]
+    )
+  case "windows-all" where arguments.count == 1 || arguments.count == 2:
+    let ownerName =
+      arguments.count == 2
+      ? arguments[1]
+      : "petsdesk"
+    printWindows(
+      ownerName: ownerName,
+      options: [.optionAll, .excludeDesktopElements]
+    )
   case "overlap-check" where (1...3).contains(arguments.count):
     let ownerName =
       arguments.count >= 2

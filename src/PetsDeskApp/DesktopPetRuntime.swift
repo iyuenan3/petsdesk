@@ -15,6 +15,7 @@ final class DesktopPetRuntime: NSObject {
   private var displayLink: CADisplayLink?
   private var lastFrameTime: TimeInterval?
   private var screenChangeObserver: NSObjectProtocol?
+  private var activeSpaceObserver: NSObjectProtocol?
   private var reminderReturnTimes: [String: TimeInterval] = [:]
   private var activePropKind: PropKind?
   private var propFollowsPointer = false
@@ -23,6 +24,8 @@ final class DesktopPetRuntime: NSObject {
   private var frameCadence: FrameCadence?
   private var hideSelfTestTimer: Timer?
   private var hideSelfTestLastTick: TimeInterval?
+  private var performanceSampleStartedAt: TimeInterval?
+  private var performanceFrameCount = 0
   private let freezeWorldForInputTest =
     ProcessInfo.processInfo.environment["PETSDESK_TEST_FREEZE_WORLD"] == "1"
   private let runInputSelfTest =
@@ -31,6 +34,22 @@ final class DesktopPetRuntime: NSObject {
     ProcessInfo.processInfo.environment["PETSDESK_SELF_TEST_HIDE"] == "1"
   private let debugInput =
     ProcessInfo.processInfo.environment["PETSDESK_DEBUG_INPUT"] == "1"
+  private let debugLifecycle =
+    ProcessInfo.processInfo.environment["PETSDESK_DEBUG_LIFECYCLE"] == "1"
+  private let debugPerformance =
+    ProcessInfo.processInfo.environment["PETSDESK_DEBUG_PERFORMANCE"] == "1"
+  private let startHiddenForPerformanceTest =
+    ProcessInfo.processInfo.environment["PETSDESK_TEST_START_HIDDEN"] == "1"
+  private let forcedUserActivity: UserActivityLevel? = {
+    switch ProcessInfo.processInfo.environment["PETSDESK_TEST_ACTIVITY"] {
+    case "active":
+      .active
+    case "inactive":
+      .inactive
+    default:
+      nil
+    }
+  }()
 
   override init() {
     let stored = UserDefaults.standard.double(
@@ -86,7 +105,12 @@ final class DesktopPetRuntime: NSObject {
       relations: relations
     )
     modeCoordinator = PetModeCoordinator(petIDs: pets.map(\.id))
-    displayCoordinator.render(pets, prop: nil)
+    if startHiddenForPerformanceTest {
+      let now = ProcessInfo.processInfo.systemUptime
+      world?.hideAll()
+      modeCoordinator?.hideAll(at: now)
+    }
+    renderNow()
     if runInputSelfTest {
       displayCoordinator.runInputSelfTest()
     }
@@ -104,6 +128,15 @@ final class DesktopPetRuntime: NSObject {
     ) { [weak self] _ in
       MainActor.assumeIsolated {
         self?.screensDidChange()
+      }
+    }
+    activeSpaceObserver = NSWorkspace.shared.notificationCenter.addObserver(
+      forName: NSWorkspace.activeSpaceDidChangeNotification,
+      object: nil,
+      queue: .main
+    ) { [weak self] _ in
+      MainActor.assumeIsolated {
+        self?.activeSpaceDidChange()
       }
     }
     DistributedNotificationCenter.default().addObserver(
@@ -141,6 +174,10 @@ final class DesktopPetRuntime: NSObject {
       NotificationCenter.default.removeObserver(screenChangeObserver)
     }
     screenChangeObserver = nil
+    if let activeSpaceObserver {
+      NSWorkspace.shared.notificationCenter.removeObserver(activeSpaceObserver)
+    }
+    activeSpaceObserver = nil
     DistributedNotificationCenter.default().removeObserver(self)
     NSWorkspace.shared.notificationCenter.removeObserver(self)
     removePropPlacementMonitor()
@@ -226,7 +263,7 @@ final class DesktopPetRuntime: NSObject {
     if propFollowsPointer {
       updatePointerFollowingProp()
     }
-    let userActivity = activityMonitor.currentLevel()
+    let userActivity = forcedUserActivity ?? activityMonitor.currentLevel()
     if !freezeWorldForInputTest {
       world?.tick(
         now: now,
@@ -236,6 +273,7 @@ final class DesktopPetRuntime: NSObject {
     }
     updateFrameCadence(userActivity: userActivity)
     renderNow()
+    recordPerformanceFrame(now: now, userActivity: userActivity)
   }
 
   private func installDisplayLink() {
@@ -307,6 +345,17 @@ final class DesktopPetRuntime: NSObject {
     world?.updateDisplays(displays)
     installDisplayLink()
     renderNow()
+  }
+
+  private func activeSpaceDidChange() {
+    guard debugLifecycle else {
+      return
+    }
+    print(
+      "pet-lifecycle active-space-changed "
+        + displayCoordinator.spaceDiagnosticSummary()
+    )
+    fflush(stdout)
   }
 
   @objc
@@ -384,6 +433,41 @@ final class DesktopPetRuntime: NSObject {
     }
     frameCadence = next
     displayLink?.preferredFrameRateRange = next.range
+    if debugPerformance {
+      print(
+        "pet-performance cadence=\(next.label) "
+          + "preferred-fps=\(Int(next.range.preferred ?? 0))"
+      )
+      fflush(stdout)
+    }
+  }
+
+  private func recordPerformanceFrame(
+    now: TimeInterval,
+    userActivity: UserActivityLevel
+  ) {
+    guard debugPerformance else {
+      return
+    }
+    performanceFrameCount += 1
+    guard let startedAt = performanceSampleStartedAt else {
+      performanceSampleStartedAt = now
+      return
+    }
+    let elapsed = now - startedAt
+    guard elapsed >= 5 else {
+      return
+    }
+    let measuredFPS = Double(performanceFrameCount) / elapsed
+    print(
+      "pet-performance sample cadence=\(frameCadence?.label ?? "unknown") "
+        + "activity=\(userActivity) frames=\(performanceFrameCount) "
+        + "seconds=\(String(format: "%.2f", elapsed)) "
+        + "measured-fps=\(String(format: "%.2f", measuredFPS))"
+    )
+    fflush(stdout)
+    performanceSampleStartedAt = now
+    performanceFrameCount = 0
   }
 
   private func updatePointerFollowingProp() {
@@ -550,6 +634,17 @@ private enum FrameCadence {
       CAFrameRateRange(minimum: 8, maximum: 30, preferred: 18)
     case .playful:
       CAFrameRateRange(minimum: 20, maximum: 60, preferred: 30)
+    }
+  }
+
+  var label: String {
+    switch self {
+    case .edgeRest:
+      "edge-rest"
+    case .calm:
+      "calm"
+    case .playful:
+      "playful"
     }
   }
 }

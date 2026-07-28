@@ -37,6 +37,7 @@ MVP 不包含屏保模块、watchOS app 或音效资源。
 - 闲置阈值当前写入 `UserDefaults`。
 - 家庭包图形化导入尚未实现，开发时用 `PETSDESK_HOUSEHOLD` 指向包目录。
 - `PETSDESK_OVERRIDES` 可以覆盖默认本地档案路径。
+- `PETSDESK_TEST_ACTIVITY`、`PETSDESK_TEST_START_HIDDEN`、`PETSDESK_DEBUG_PERFORMANCE` 和 `PETSDESK_DEBUG_LIFECYCLE` 只用于本地回归，不应写入用户启动项。
 
 家庭包复制、当前家庭选择、诊断日志和图形化设置的目录在实现时继续回写本文件。
 
@@ -73,6 +74,8 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk-vali
 - 不可见、锁屏、屏保或没有可用显示器时暂停不必要的渲染与行为计算。
 - 每次里程碑在目标 MacBook 上记录九只同时活动与全部隐藏时的 CPU、GPU、内存和电量表现。
 - 功耗结果写入 `CHANGELOG.md`，运行时事故写入 `MEMORY.md`。
+
+2026-07-28 占位角色基线：用户活跃约 4.1% CPU / 21 MB，闲置自由活动约 5.5% / 20 至 21 MB，全员隐藏约 0.35% / 18 MB。`top` 相对 `POWER` 短采样约为 3.5、5.9 和隐藏中位数 0.1。正式动画接入后重跑，不能把占位结果外推为最终版本功耗。
 
 ## 凭证
 

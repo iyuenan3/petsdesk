@@ -24,6 +24,7 @@ final class PetStagePanel: NSPanel {
 @MainActor
 final class PetStageView: NSView {
   private var propView: PropMarkerView?
+  private var lastProp: WorldProp?
 
   override var isFlipped: Bool { false }
 
@@ -39,6 +40,10 @@ final class PetStageView: NSView {
   }
 
   func render(prop: WorldProp?) {
+    guard prop != lastProp else {
+      return
+    }
+    lastProp = prop
     if let prop {
       let view: PropMarkerView
       if let existing = propView {
@@ -167,6 +172,13 @@ final class PlaceholderPetView: NSView {
     action: BehaviorAction,
     presentation: PetPresentation
   ) {
+    guard
+      self.species != species
+        || self.action != action
+        || self.presentation != presentation
+    else {
+      return
+    }
     self.species = species
     self.action = action
     self.presentation = presentation
@@ -192,7 +204,8 @@ final class PlaceholderPetView: NSView {
       y: mouseInScreen.y - centerInScreen.y
     )
     pointerGesture = PointerGestureClassifier(
-      start: WorldPoint(x: mouseInScreen.x, y: mouseInScreen.y)
+      start: WorldPoint(x: mouseInScreen.x, y: mouseInScreen.y),
+      startedAt: event.timestamp
     )
   }
 
@@ -208,7 +221,8 @@ final class PlaceholderPetView: NSView {
       return
     }
     let update = gesture.move(
-      to: WorldPoint(x: mouse.x, y: mouse.y)
+      to: WorldPoint(x: mouse.x, y: mouse.y),
+      at: event.timestamp
     )
     pointerGesture = gesture
     if update.beganDragging {
@@ -267,9 +281,17 @@ final class PlaceholderPetView: NSView {
   }
 
   private func emitPettingFeedback() {
-    pettingFlashUntil = ProcessInfo.processInfo.systemUptime + 0.45
+    let flashUntil = ProcessInfo.processInfo.systemUptime + 0.45
+    pettingFlashUntil = flashUntil
     interactionDelegate?.didPet(petID: petID)
     needsDisplay = true
+    DispatchQueue.main.asyncAfter(deadline: .now() + 0.46) {
+      [weak self] in
+      guard let self, self.pettingFlashUntil == flashUntil else {
+        return
+      }
+      self.needsDisplay = true
+    }
   }
 
   override func draw(_ dirtyRect: NSRect) {

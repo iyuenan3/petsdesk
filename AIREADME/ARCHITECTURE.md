@@ -1,7 +1,7 @@
 # ARCHITECTURE · petsdesk
 
 > 当前结构结论。产品要求见 `PRD.md`，家庭包契约见 `SPEC.md`，取舍理由见 `DECISIONS.md`。
-> Swift/AppKit 技术底座已落地。窗口与输入机制可以启动；Computer Use 的最终人工点击验收仍需在 Mac 解锁并授予系统权限后完成。
+> Swift/AppKit 技术底座已落地。目标机基础输入、跨应用焦点保持和边缘收纳已经验收；Space、显示器热插拔与功耗仍待补。
 
 ## 实现状态
 
@@ -17,7 +17,7 @@
 - 正式 PNG 动画、分层素材和逐帧 alpha 命中。
 - 单屏全屏视频保护与多屏空闲屏迁移，已移到 Next。
 - 当前家庭选择、图形化导入和设置窗口。
-- 跨应用点击、不抢焦点、Space 热切换与功耗的最终人工验收。
+- 跨应用滚轮、Space 热切换、显示器热插拔与功耗的最终人工验收。
 
 ## 总体结构
 
@@ -91,6 +91,12 @@ MenuBarController + Shortcuts + Settings
 3. `becomesKeyOnlyIfNeeded` 与宠物 view 的 `needsPanelToBecomeKey = false` 用于避免抢走当前工作 app 的键盘焦点。
 4. 单击、直线拖动与按住往返抚摸由独立的 `PointerGestureClassifier` 分类。
 5. 同一显示器内按模拟世界顺序重排窗口，后画的宠物处于上层。
+
+目标机证据：
+
+- Maxwell 使用真实鼠标完成独立探针四步验收：未覆盖区域可点；宠物覆盖同一点时宠物优先；移开后底层按钮恢复；点击或拖动宠物后，文本仍输入原工作窗口。
+- Computer Use 直接点击探针底层按钮，计数从 13 增加到 14。
+- 进程内真实 `NSWindow.sendEvent` 自检记录到单击 1 次回应、一次按住往返 5 次连续抚摸反馈，以及完整的开始拖拽、拖动和结束拖拽链。
 
 MVP 保留的是紧贴素材画布的最小矩形区域，不宣称做到跨进程的逐像素 alpha 穿透。素材需要裁掉多余透明边距。未来若要让矩形内的透明边角也穿透，必须先在目标 macOS 上验证可行机制，不能把 `NSView.hitTest(nil)` 当作跨进程转发。
 

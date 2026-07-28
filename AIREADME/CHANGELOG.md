@@ -2,6 +2,24 @@
 
 > 版本块 = 版本 + 日期 + Added / Changed / Fixed / Removed / Deprecated。理由链 DECISIONS。
 
+## v0.1.4 · 2026-07-28 · 目标机基础交互验收
+
+### Added
+- 为 `PetsDeskInteractionProbe` 临时组装本地 `.app` 验收包，使 Computer Use 可以按 bundle id 读取窗口状态并执行直接点击；该包位于忽略提交的 `.build/`，不进入产品或仓库
+- 目标机验收证据回写到 ARCHITECTURE、DECISIONS、ROADMAP、MEMORY、README 和交接文档
+
+### Verification
+- Computer Use 读取到探针按钮、焦点文本框与状态标签，并直接把底层按钮计数从 13 增加到 14
+- Maxwell 使用真实鼠标完成探针验收，确认宠物覆盖处由宠物优先接收点击，移开后底层按钮恢复，点击或拖动宠物后文本仍输入原工作窗口
+- 真实 petsdesk 窗口日志记录到宠物单击回应、开始拖拽、连续拖动与结束拖拽
+- 进程内 `NSWindow.sendEvent` 复验记录到单击 1 次回应、一次按住往返 5 次连续抚摸反馈，以及完整拖拽链
+- WindowServer 解锁后再连续采样 582 次，每次均观察到 9 个宠物小窗口，隐藏全过程零相交
+- 41 项 Swift 测试、Release 构建与格式检查通过
+
+### Still pending
+- 跨 app 滚轮穿透、不同 Space、显示器热插拔和功耗
+- 正式宠物素材、真实家庭包和 PNG 动画渲染
+
 ## v0.1.3 · 2026-07-28 · 隐藏全过程防重叠
 
 ### Added

@@ -54,3 +54,10 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 ```
 
 输出中的 `min-windows` 和 `max-windows` 都应为 9，`overlap` 应为 `false`。全屏被动舞台会被尺寸过滤，不参与重叠判断。
+
+2026-07-28 目标机验收结果：
+
+- Computer Use 直接点击探针底层按钮，计数从 13 增加到 14。
+- Maxwell 完成上述 1 至 6 步并确认通过。
+- 进程内真实窗口事件自检记录到 1 次单击回应、一次按住往返的 5 次连续反馈，以及完整拖拽链。
+- `overlap-check petsdesk 15` 解锁后复验采样 582 次，`min-windows=9`、`max-windows=9`、`overlap=false`。

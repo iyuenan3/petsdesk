@@ -51,12 +51,12 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 - `Application Support/petsdesk/overrides.json` 本地覆盖。
 - 锁屏与系统睡眠暂停舞台和专注计时。
 - 41 项自动化测试、进程内 AppKit 输入自检和目标机 WindowServer 全过程窗口采样。
+- 目标机真实鼠标已验证宠物单击、拖拽和往返抚摸；独立探针已验证宠物覆盖处优先、移开后底层按钮恢复点击，以及文本焦点仍留在工作窗口。
 
 ## 不能宣称已经完成
 
-- Computer Use 的真实鼠标验收尚未完成。当前 Mac 已锁定，且首次辅助功能与屏幕录制权限需要 Maxwell 本人确认。
-- 宠物窗口之外的跨 app 点击、滚轮穿透与宠物窗口不抢焦点尚未最终人工验证。
-- panel 不抢焦点、Space 与显示器热插拔尚未人工验证。
+- 宠物窗口之外的跨 app 滚轮穿透尚未最终人工验证。
+- 不同 Space 与显示器热插拔尚未人工验证。
 - 单屏全屏视频保护和多屏空闲屏迁移已移到 Next，不是当前 MVP。
 - 正式 PNG 动画、分层渲染和逐帧 alpha 命中尚未实现。
 - 九只占位角色尚未跑 `powermetrics`，没有功耗结论。
@@ -64,22 +64,18 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 
 ## 下一步顺序
 
-### 1. 目标机窗口验收
+### 1. 补齐剩余平台场景
 
-Maxwell 解锁 Mac 并完成一次 ChatGPT Computer Use 的辅助功能与屏幕录制授权后，用当前占位宠物完成：
+目标机基础输入已在 2026-07-28 通过。后续只补尚未覆盖的系统场景：
 
-- 先按 `tools/README.md` 启动 `PetsDeskInteractionProbe` 和固定世界的 petsdesk。
-- Finder、浏览器和编辑器下，宠物小窗口之外的点击与滚轮穿透。
-- 单击出现轻回应，直线拖动能移动，按住往返移动能连续抚摸。
-- 点宠物不切走当前工作 app。探针的 active、key 和 first responder 状态必须保持。
+- Finder、浏览器和编辑器下的滚轮穿透。
 - 两只占位宠物重叠时上层优先。
-- 拖到三类边缘后仍能从露出的部分拎回来。
-- 隐藏全部与全部放出的逐只过渡没有视觉重叠。
+- 不同 Space 切换。
 - 内屏加外接屏、分辨率变化和热插拔。
 
 结果写入 `AIREADME/CHANGELOG.md`。遇到系统版本回归先按 `AIREADME/MEMORY.md` 做最小 panel 复现。
 
-隐藏重叠已有自动证据：`PetsDeskEventDriver overlap-check petsdesk 15` 在目标机连续 515 次采样中保持 9 个窗口且零相交。解锁后只需补视觉节奏确认，不重复证明窗口几何。
+当前证据：Computer Use 直接把探针底层按钮计数从 13 增加到 14；Maxwell 完成探针四步人工验收；进程内真实窗口事件覆盖单击、连续抚摸与完整拖拽；`PetsDeskEventDriver overlap-check petsdesk 15` 的最新复验连续 582 次采样保持 9 个窗口且零相交。
 
 ### 2. 功耗与可见性
 

@@ -49,3 +49,19 @@
 **根因**：为了保证 macOS 26 上可点击，宠物 panel 使用 titled + full-size 样式。AppKit 默认会约束这种窗口留在可见区域，`setFrame` 给出的负 y 内容坐标被系统改写。模型坐标正确，实际窗口坐标错误。
 
 **结论**：宠物专用 `PetStagePanel` 必须覆盖 `constrainFrameRect` 并原样返回目标 frame。边缘隐藏不能只测模型；至少要用 Core Graphics 或 Computer Use 检查 WindowServer 的最终矩形和过渡过程。修复后连续 515 次实际窗口采样零相交，底部窗口恢复到 y=1302/1304。
+
+## 2026-07-28 · 命令行 AppKit 程序需要 bundle 才能被 Computer Use 定位
+
+**现象**：直接运行 `/private/tmp/petsdesk-interaction-probe` 时，Computer Use 的 `list_apps` 与 `get_app_state` 无法按路径或进程名定位它。相同二进制放入带 `CFBundleIdentifier` 的临时 `.app` 后，工具立即列出 `com.petsdesk.interaction-probe`，并能读取按钮、文本框、焦点状态和截图。
+
+**根因**：Computer Use 按 macOS 应用注册与 bundle 标识建立控制会话，普通命令行进程即使创建了 AppKit 窗口，也不等于可定位的应用目标。
+
+**结论**：目标机 UI 工具若需要 Computer Use 直接控制，应以最小 `.app` 验收包启动。验收包可以放在被忽略的 `.build/`，不必把辅助应用打进正式产品。不要因 `CGWindowList` 能看到窗口，就推断 Computer Use 一定能按可执行文件路径找到它。
+
+## 2026-07-28 · 目标机基础输入证据需要分层记录
+
+**现象**：单一工具无法一次证明所有跨进程行为。Computer Use 可以直接点击探针并读取计数变化；真实鼠标最适合确认宠物覆盖优先与手感；进程内窗口事件可以稳定重放按住往返；WindowServer 采样适合证明隐藏全过程窗口几何。
+
+**根因**：跨应用点击、手势分类、焦点保持和窗口相交分别发生在 WindowServer、AppKit responder、业务状态机与人眼感知的不同层。
+
+**结论**：以后目标机输入回归继续使用四层证据：Computer Use 或真人鼠标验证跨应用结果，`PETSDESK_DEBUG_INPUT` 记录 responder 与业务动作，`NSWindow.sendEvent` 重放精确手势，`overlap-check` 采样实际窗口矩形。不得用其中一层代替全部层，也不得把工具连接成功写成行为通过。

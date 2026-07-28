@@ -55,8 +55,9 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 6. 按住宠物身体约 0.18 秒后小范围左右往返，宠物连续出现抚摸反馈，但位置不随指针移动。
 7. 重新快速直线拎动，确认越过约 24 点时直接开始拖拽，不先闪爱心。
 8. 拖宠物到左侧、右侧和 Dock 两侧，确认半个头可见且能重新拎出。
-9. 分别执行“隐藏全部”和“全部放出”，确认逐只跑动且完整窗口没有视觉重叠。
+9. 分别执行“隐藏全部”和“全部放出”，确认逐只跑动；隐藏后宠物可局部贴贴，但身体和头部核心不能大面积覆盖。
 10. 在滚轮区域滚动，确认计数增加，文本框焦点保持不变。
+11. 把至少三只宠物逐一拖到同一侧边位置，确认后来者就近寻找紧凑槽位；已经藏好的宠物不跳动，彼此可贴贴但不能大面积覆盖。
 
 ## Event driver
 
@@ -79,7 +80,7 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
 
 输出中的 `min-windows` 和 `max-windows` 都应为 9，`overlap` 应为 `false`。全屏被动舞台会被尺寸过滤，不参与重叠判断。
 
-`overlap-check` 适合收纳过程，因为收纳要求完整窗口零相交。自由活动允许耳朵、尾巴、四肢和贴贴部分重叠，应改用更保守的身体核心检查：
+`overlap-check` 是 ADR-023 阶段的严格完整窗口历史诊断。当前自由活动和边缘收纳都允许耳朵、尾巴、四肢和贴贴部分重叠，应使用身体核心检查：
 
 ```bash
 /private/tmp/petsdesk-event-driver body-overlap-check petsdesk 30

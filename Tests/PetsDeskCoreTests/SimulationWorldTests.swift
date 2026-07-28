@@ -46,6 +46,150 @@ final class SimulationWorldTests: XCTestCase {
     XCTAssertGreaterThan(world.pet(petID)?.position.x ?? 0, 0)
   }
 
+  func testManuallyDraggedPetsUseDistinctSlotsOnSameEdge() {
+    let targetDisplay = DisplaySpace(
+      id: "target",
+      size: WorldSize(width: 2_056, height: 1_329)
+    )
+
+    for edge in HiddenEdge.allCases {
+      let pets = PlaceholderHouseholdFactory.makeNinePets(
+        displays: [targetDisplay]
+      )
+      var world = SimulationWorld(
+        pets: pets,
+        displays: [targetDisplay]
+      )
+      let dropPoint =
+        switch edge {
+        case .left:
+          WorldPoint(x: 0, y: 560)
+        case .right:
+          WorldPoint(x: targetDisplay.size.width, y: 560)
+        case .bottom:
+          WorldPoint(x: 220, y: 0)
+        }
+      let petIDs = Array(pets.prefix(3).map(\.id))
+      var firstHiddenPosition: WorldPoint?
+
+      for (ordinal, petID) in petIDs.enumerated() {
+        world.beginDragging(petID: petID)
+        world.finishDragging(
+          petID: petID,
+          at: dropPoint,
+          displayID: targetDisplay.id,
+          hiddenAt: edge,
+          now: Double(ordinal)
+        )
+        if ordinal == 0 {
+          firstHiddenPosition = world.pet(petID)?.position
+        }
+      }
+
+      let hiddenPets = world.pets.filter {
+        petIDs.contains($0.id)
+      }
+      XCTAssertEqual(
+        world.pet(petIDs[0])?.position,
+        firstHiddenPosition,
+        "\(edge) 上后来加入的宠物不应挪动先到者"
+      )
+      XCTAssertTrue(
+        hiddenPets.allSatisfy {
+          $0.presentation == .hidden(edge)
+        }
+      )
+      XCTAssertEqual(
+        Set(hiddenPets.map { "\($0.position.x),\($0.position.y)" }).count,
+        hiddenPets.count
+      )
+      var partialOverlapFound = false
+      for firstIndex in hiddenPets.indices {
+        for secondIndex in hiddenPets.indices
+        where secondIndex > firstIndex {
+          partialOverlapFound =
+            partialOverlapFound
+            || visibleHeadBoundsOverlap(
+              hiddenPets[firstIndex],
+              hiddenPets[secondIndex],
+              edge: edge
+            )
+          XCTAssertFalse(
+            coresOverlap(
+              hiddenPets[firstIndex],
+              hiddenPets[secondIndex]
+            ),
+            "\(edge) 上手动隐藏的宠物发生核心深度重叠"
+          )
+        }
+      }
+      XCTAssertTrue(
+        partialOverlapFound,
+        "\(edge) 上手动隐藏的宠物应允许贴贴"
+      )
+    }
+  }
+
+  func testManualBottomHidingPacksNinePetsWithoutCoreOverlap() {
+    let targetDisplay = DisplaySpace(
+      id: "target",
+      size: WorldSize(width: 2_056, height: 1_329)
+    )
+    let pets = PlaceholderHouseholdFactory.makeNinePets(
+      displays: [targetDisplay]
+    )
+    var world = SimulationWorld(
+      pets: pets,
+      displays: [targetDisplay]
+    )
+
+    for (ordinal, pet) in pets.enumerated() {
+      world.beginDragging(petID: pet.id)
+      world.finishDragging(
+        petID: pet.id,
+        at: WorldPoint(x: 220, y: 0),
+        displayID: targetDisplay.id,
+        hiddenAt: .bottom,
+        now: Double(ordinal)
+      )
+    }
+
+    XCTAssertTrue(
+      world.pets.allSatisfy {
+        if case .hidden = $0.presentation {
+          return true
+        }
+        return false
+      }
+    )
+    XCTAssertTrue(
+      world.pets.allSatisfy {
+        $0.presentation == .hidden(.bottom)
+      }
+    )
+    var partialOverlapFound = false
+    for firstIndex in world.pets.indices {
+      for secondIndex in world.pets.indices
+      where secondIndex > firstIndex {
+        partialOverlapFound =
+          partialOverlapFound
+          || visibleHeadBoundsOverlap(
+            world.pets[firstIndex],
+            world.pets[secondIndex],
+            edge: .bottom
+          )
+        XCTAssertFalse(
+          coresOverlap(
+            world.pets[firstIndex],
+            world.pets[secondIndex]
+          ),
+          "Dock 两侧紧凑收纳后宠物发生核心深度重叠"
+        )
+      }
+    }
+    XCTAssertTrue(partialOverlapFound)
+  }
+
   func testDisplayRemovalMovesPetsToRemainingDisplay() {
     let second = DisplaySpace(
       id: "second",
@@ -158,6 +302,71 @@ final class SimulationWorldTests: XCTestCase {
     }
   }
 
+  func testDisplayResizeReflowsHiddenPetsWithoutOverlap() {
+    let largeDisplay = DisplaySpace(
+      id: "resizable",
+      size: WorldSize(width: 2_056, height: 1_329)
+    )
+    let pets = PlaceholderHouseholdFactory.makeNinePets(
+      displays: [largeDisplay]
+    )
+    var world = SimulationWorld(
+      pets: pets,
+      displays: [largeDisplay]
+    )
+    for (ordinal, pet) in pets.enumerated() {
+      world.beginDragging(petID: pet.id)
+      world.finishDragging(
+        petID: pet.id,
+        at: WorldPoint(x: 0, y: 560),
+        displayID: largeDisplay.id,
+        hiddenAt: .left,
+        now: Double(ordinal)
+      )
+    }
+    let resized = DisplaySpace(
+      id: largeDisplay.id,
+      size: WorldSize(width: 1_000, height: 700)
+    )
+
+    world.updateDisplays([resized])
+
+    XCTAssertTrue(
+      world.pets.allSatisfy {
+        if case .hidden = $0.presentation {
+          return true
+        }
+        return false
+      }
+    )
+    var partialOverlapFound = false
+    for firstIndex in world.pets.indices {
+      for secondIndex in world.pets.indices
+      where secondIndex > firstIndex {
+        if case .hidden(let edge) =
+          world.pets[firstIndex].presentation,
+          world.pets[secondIndex].presentation == .hidden(edge)
+        {
+          partialOverlapFound =
+            partialOverlapFound
+            || visibleHeadBoundsOverlap(
+              world.pets[firstIndex],
+              world.pets[secondIndex],
+              edge: edge
+            )
+        }
+        XCTAssertFalse(
+          coresOverlap(
+            world.pets[firstIndex],
+            world.pets[secondIndex]
+          ),
+          "显示器缩小时隐藏宠物发生核心深度重叠"
+        )
+      }
+    }
+    XCTAssertTrue(partialOverlapFound)
+  }
+
   func testFocusReminderReleasesOnlySelectedPets() {
     let pets = PlaceholderHouseholdFactory.makeNinePets(displays: [display])
     var world = SimulationWorld(pets: pets, displays: [display])
@@ -186,25 +395,38 @@ final class SimulationWorldTests: XCTestCase {
     }
   }
 
-  func testHideAllKeepsFullPetBoundsSeparatedOnEachEdge() {
+  func testHideAllAllowsEdgeContactWithoutCoreOverlap() {
     let pets = PlaceholderHouseholdFactory.makeNinePets(displays: [display])
     var world = SimulationWorld(pets: pets, displays: [display])
 
     world.hideAll()
 
+    var partialOverlapFound = false
     for edge in HiddenEdge.allCases {
       let edgePets = world.pets.filter {
         $0.presentation == .hidden(edge)
       }
       for firstIndex in edgePets.indices {
         for secondIndex in edgePets.indices where secondIndex > firstIndex {
+          partialOverlapFound =
+            partialOverlapFound
+            || visibleHeadBoundsOverlap(
+              edgePets[firstIndex],
+              edgePets[secondIndex],
+              edge: edge
+            )
           XCTAssertFalse(
-            framesOverlap(edgePets[firstIndex], edgePets[secondIndex]),
-            "\(edge) 上的 \(edgePets[firstIndex].id) 与 \(edgePets[secondIndex].id) 发生重叠"
+            coresOverlap(
+              edgePets[firstIndex],
+              edgePets[secondIndex]
+            ),
+            "\(edge) 上的 \(edgePets[firstIndex].id) 与 "
+              + "\(edgePets[secondIndex].id) 发生核心深度重叠"
           )
         }
       }
     }
+    XCTAssertTrue(partialOverlapFound)
   }
 
   func testAnimatedHideAllRunsPetsToEdgesWithStagger() {
@@ -239,7 +461,7 @@ final class SimulationWorldTests: XCTestCase {
     )
   }
 
-  func testAnimatedHideAllKeepsPetBoundsSeparatedDuringTransition() {
+  func testAnimatedHideAllKeepsPetCoresSeparatedDuringTransition() {
     let pets = PlaceholderHouseholdFactory.makeNinePets(displays: [display])
     var world = SimulationWorld(pets: pets, displays: [display])
 
@@ -256,19 +478,23 @@ final class SimulationWorldTests: XCTestCase {
         for secondIndex in world.pets.indices
         where secondIndex > firstIndex {
           XCTAssertFalse(
-            framesOverlap(
+            coresOverlap(
               world.pets[firstIndex],
               world.pets[secondIndex]
             ),
             "t=\(now) 时 \(world.pets[firstIndex].id) 与 "
-              + "\(world.pets[secondIndex].id) 发生重叠"
+              + "\(world.pets[secondIndex].id) 发生核心深度重叠；"
+              + "first=\(world.pets[firstIndex].position), "
+              + "second=\(world.pets[secondIndex].position), "
+              + "presentations=\(world.pets[firstIndex].presentation),"
+              + "\(world.pets[secondIndex].presentation)"
           )
         }
       }
     }
   }
 
-  func testAnimatedHideAllKeepsPetBoundsSeparatedAtTargetResolution() {
+  func testAnimatedHideAllKeepsPetCoresSeparatedAtTargetResolution() {
     let targetDisplay = DisplaySpace(
       id: "target",
       size: WorldSize(width: 2_056, height: 1_329)
@@ -294,12 +520,16 @@ final class SimulationWorldTests: XCTestCase {
         for secondIndex in world.pets.indices
         where secondIndex > firstIndex {
           XCTAssertFalse(
-            framesOverlap(
+            coresOverlap(
               world.pets[firstIndex],
               world.pets[secondIndex]
             ),
             "t=\(now) 时 \(world.pets[firstIndex].id) 与 "
-              + "\(world.pets[secondIndex].id) 发生重叠"
+              + "\(world.pets[secondIndex].id) 发生核心深度重叠；"
+              + "first=\(world.pets[firstIndex].position), "
+              + "second=\(world.pets[secondIndex].position), "
+              + "presentations=\(world.pets[firstIndex].presentation),"
+              + "\(world.pets[secondIndex].presentation)"
           )
         }
       }
@@ -449,5 +679,43 @@ final class SimulationWorldTests: XCTestCase {
       < (first.size.width + second.size.width) / 2
       && abs(first.position.y - second.position.y)
         < (first.size.height + second.size.height) / 2
+  }
+
+  private func coresOverlap(
+    _ first: SimulatedPet,
+    _ second: SimulatedPet,
+    scale: Double = 0.21
+  ) -> Bool {
+    let distance = hypot(
+      second.position.x - first.position.x,
+      second.position.y - first.position.y
+    )
+    let minimumDistance =
+      min(first.size.width, first.size.height) * scale
+      + min(second.size.width, second.size.height) * scale
+    return distance + 0.001 < minimumDistance
+  }
+
+  private func visibleHeadBoundsOverlap(
+    _ first: SimulatedPet,
+    _ second: SimulatedPet,
+    edge: HiddenEdge
+  ) -> Bool {
+    switch edge {
+    case .left, .right:
+      let firstHeight =
+        first.size.height
+        * (first.manifest.species == .cat ? 0.56 : 0.48)
+      let secondHeight =
+        second.size.height
+        * (second.manifest.species == .cat ? 0.56 : 0.48)
+      return abs(first.position.y - second.position.y)
+        < (firstHeight + secondHeight) / 2
+    case .bottom:
+      let firstWidth = first.size.width * 0.56
+      let secondWidth = second.size.width * 0.56
+      return abs(first.position.x - second.position.x)
+        < (firstWidth + secondWidth) / 2
+    }
   }
 }

@@ -133,6 +133,9 @@ public struct SimulatedPet: Equatable, Sendable {
 }
 
 public struct SimulationWorld: Sendable {
+  private static let hiddenVisibleCoreRadiusScale = 0.21
+  private static let hiddenPackedCenterScale = 0.23
+
   public private(set) var pets: [SimulatedPet]
   public private(set) var displays: [DisplaySpace]
   public private(set) var activeProp: WorldProp?
@@ -261,7 +264,12 @@ public struct SimulationWorld: Sendable {
     }
 
     if let edge {
-      hidePet(at: index, edge: edge, display: display)
+      hidePetAvoidingHiddenPeers(
+        at: index,
+        preferredEdge: edge,
+        preferredPosition: pets[index].position,
+        display: display
+      )
     } else {
       pets[index].presentation = .active
       pets[index].decisionEndsAt = now
@@ -277,7 +285,12 @@ public struct SimulationWorld: Sendable {
     else {
       return
     }
-    hidePet(at: index, edge: edge, display: display)
+    hidePetAvoidingHiddenPeers(
+      at: index,
+      preferredEdge: edge,
+      preferredPosition: pets[index].position,
+      display: display
+    )
   }
 
   public mutating func hideAll() {
@@ -343,13 +356,18 @@ public struct SimulationWorld: Sendable {
           }
           return PetRouteObstacle(
             position: plannedPositions[obstacleIndex],
-            size: pets[obstacleIndex].size
+            size: hiddenCoreCollisionSize(
+              pets[obstacleIndex]
+            )
           )
         }
-        let planner = PetRoutePlanner(
+        var planner = PetRoutePlanner(
           display: display,
-          movingSize: pets[index].size
+          movingSize: hiddenCoreCollisionSize(
+            pets[index]
+          )
         )
+        planner.clearance = 0
         let exitRoutes = transitionExitRoutes(
           for: pets[index],
           edge: edge,
@@ -847,6 +865,42 @@ public struct SimulationWorld: Sendable {
         hidePet(at: index, edge: edge, display: display)
       }
     }
+    for display in newDisplays {
+      reflowHiddenPets(on: display)
+    }
+  }
+
+  private mutating func reflowHiddenPets(
+    on display: DisplaySpace
+  ) {
+    let hiddenIndices = pets.indices.filter {
+      guard pets[$0].displayID == display.id else {
+        return false
+      }
+      if case .hidden = pets[$0].presentation {
+        return true
+      }
+      return false
+    }
+    let assignments = hiddenAssignments(for: hiddenIndices)
+    for edge in HiddenEdge.allCases {
+      let edgeIndices = assignments[edge, default: []]
+      for (slot, index) in edgeIndices.enumerated() {
+        hidePet(
+          at: index,
+          edge: edge,
+          display: display
+        )
+        arrangeHiddenPet(
+          at: index,
+          edge: edge,
+          slot: slot,
+          count: edgeIndices.count,
+          groupIndices: edgeIndices,
+          display: display
+        )
+      }
+    }
   }
 
   private func activeLayoutTargets() -> [String: WorldPoint] {
@@ -991,12 +1045,11 @@ public struct SimulationWorld: Sendable {
         )
         let isClear = pets.indices.allSatisfy { other in
           other == index
-            || !petFramesOverlap(
+            || !petCoresOverlap(
               position: position,
               size: pets[index].size,
               otherPosition: plannedPositions[other],
-              otherSize: pets[other].size,
-              clearance: 2
+              otherSize: pets[other].size
             )
         }
         if !isClear {
@@ -1044,17 +1097,32 @@ public struct SimulationWorld: Sendable {
     return total
   }
 
-  private func petFramesOverlap(
+  private func petCoresOverlap(
     position: WorldPoint,
     size: WorldSize,
     otherPosition: WorldPoint,
     otherSize: WorldSize,
-    clearance: Double = 0
+    scale: Double = Self.hiddenVisibleCoreRadiusScale
   ) -> Bool {
-    abs(position.x - otherPosition.x)
-      < (size.width + otherSize.width) / 2 + clearance
-      && abs(position.y - otherPosition.y)
-        < (size.height + otherSize.height) / 2 + clearance
+    let minimumDistance =
+      min(size.width, size.height) * scale
+      + min(otherSize.width, otherSize.height) * scale
+    return squaredDistance(
+      from: position,
+      to: otherPosition
+    ) < minimumDistance * minimumDistance
+  }
+
+  private func hiddenCoreCollisionSize(
+    _ pet: SimulatedPet
+  ) -> WorldSize {
+    let diameter =
+      min(pet.size.width, pet.size.height)
+      * Self.hiddenVisibleCoreRadiusScale * 2
+    return WorldSize(
+      width: diameter,
+      height: diameter
+    )
   }
 
   private mutating func hidePet(
@@ -1097,6 +1165,197 @@ public struct SimulationWorld: Sendable {
     }
   }
 
+  private mutating func hidePetAvoidingHiddenPeers(
+    at index: Int,
+    preferredEdge: HiddenEdge,
+    preferredPosition: WorldPoint,
+    display: DisplaySpace
+  ) {
+    let obstacles = pets.indices.compactMap {
+      obstacleIndex -> (position: WorldPoint, size: WorldSize)? in
+      guard obstacleIndex != index,
+        pets[obstacleIndex].displayID == display.id
+      else {
+        return nil
+      }
+      if case .hidden = pets[obstacleIndex].presentation {
+        return (
+          pets[obstacleIndex].position,
+          pets[obstacleIndex].size
+        )
+      }
+      if let transition = pets[obstacleIndex].movementTransition,
+        case .hidden = transition.completion
+      {
+        return (
+          transition.target,
+          pets[obstacleIndex].size
+        )
+      }
+      return nil
+    }
+    let candidates = manualHiddenPlacementCandidates(
+      for: pets[index],
+      preferredEdge: preferredEdge,
+      preferredPosition: preferredPosition,
+      display: display
+    )
+    guard
+      let placement = candidates.first(where: { candidate in
+        obstacles.allSatisfy { obstacle in
+          !petCoresOverlap(
+            position: candidate.position,
+            size: pets[index].size,
+            otherPosition: obstacle.position,
+            otherSize: obstacle.size
+          )
+        }
+      })
+    else {
+      hidePet(
+        at: index,
+        edge: preferredEdge,
+        display: display
+      )
+      return
+    }
+
+    hidePet(
+      at: index,
+      edge: placement.edge,
+      display: display
+    )
+    pets[index].position = placement.position
+  }
+
+  private func manualHiddenPlacementCandidates(
+    for pet: SimulatedPet,
+    preferredEdge: HiddenEdge,
+    preferredPosition: WorldPoint,
+    display: DisplaySpace
+  ) -> [(edge: HiddenEdge, position: WorldPoint)] {
+    let orderedEdges =
+      [preferredEdge]
+      + HiddenEdge.allCases.filter { $0 != preferredEdge }
+    return orderedEdges.flatMap { edge in
+      hiddenAxisCandidates(
+        for: pet,
+        edge: edge,
+        preferredPosition: preferredPosition,
+        display: display
+      ).map { axis in
+        (
+          edge,
+          hiddenPosition(
+            for: pet,
+            edge: edge,
+            axis: axis,
+            display: display
+          )
+        )
+      }
+    }
+  }
+
+  private func hiddenAxisCandidates(
+    for pet: SimulatedPet,
+    edge: HiddenEdge,
+    preferredPosition: WorldPoint,
+    display: DisplaySpace
+  ) -> [Double] {
+    switch edge {
+    case .left, .right:
+      let halfHeight = pet.size.height / 2
+      let absoluteUpper = max(halfHeight, display.size.height - halfHeight)
+      let lower = min(absoluteUpper, halfHeight + 72)
+      let upper = max(
+        lower,
+        absoluteUpper - 140
+      )
+      return sampledValues(
+        in: [lower...upper],
+        nearest: preferredPosition.y
+      )
+    case .bottom:
+      let halfWidth = pet.size.width / 2
+      let minimum = min(
+        display.size.width / 2,
+        halfWidth + 28
+      )
+      let maximum = max(
+        minimum,
+        display.size.width - halfWidth - 28
+      )
+      let leftUpper = min(
+        maximum,
+        max(minimum, display.size.width * 0.24 - halfWidth)
+      )
+      let rightLower = max(
+        minimum,
+        min(maximum, display.size.width * 0.76 + halfWidth)
+      )
+      return sampledValues(
+        in: [
+          minimum...leftUpper,
+          rightLower...maximum,
+        ],
+        nearest: preferredPosition.x
+      )
+    }
+  }
+
+  private func sampledValues(
+    in ranges: [ClosedRange<Double>],
+    nearest preferred: Double,
+    step: Double = 4
+  ) -> [Double] {
+    var values: [Double] = []
+    for range in ranges {
+      values.append(
+        min(range.upperBound, max(range.lowerBound, preferred))
+      )
+      var value = range.lowerBound
+      while value <= range.upperBound {
+        values.append(value)
+        value += step
+      }
+      values.append(range.upperBound)
+    }
+    var unique: [Double] = []
+    for value in values
+    where !unique.contains(where: { abs($0 - value) < 0.001 }) {
+      unique.append(value)
+    }
+    return unique.sorted {
+      let firstDistance = abs($0 - preferred)
+      let secondDistance = abs($1 - preferred)
+      if firstDistance == secondDistance {
+        return $0 < $1
+      }
+      return firstDistance < secondDistance
+    }
+  }
+
+  private func hiddenPosition(
+    for pet: SimulatedPet,
+    edge: HiddenEdge,
+    axis: Double,
+    display: DisplaySpace
+  ) -> WorldPoint {
+    switch edge {
+    case .left:
+      return WorldPoint(x: 0, y: axis)
+    case .right:
+      return WorldPoint(x: display.size.width, y: axis)
+    case .bottom:
+      let visibleAmount = min(28, pet.size.height * 0.24)
+      return WorldPoint(
+        x: axis,
+        y: -pet.size.height / 2 + visibleAmount
+      )
+    }
+  }
+
   private mutating func arrangeHiddenPet(
     at index: Int,
     edge: HiddenEdge,
@@ -1116,29 +1375,75 @@ public struct SimulationWorld: Sendable {
         lower,
         display.size.height - largestHeight / 2 - 140
       )
-      let progress =
-        count <= 1
-        ? 0.5
-        : Double(slot) / Double(count - 1)
-      pets[index].position.y = lower + (upper - lower) * progress
+      let offsets = compactHiddenOffsets(
+        for: groupIndices,
+        dimension: { $0.height }
+      )
+      let totalSpan = offsets.last ?? 0
+      let availableSpan = max(0, upper - lower)
+      let compression =
+        totalSpan > 0
+        ? min(1, availableSpan / totalSpan)
+        : 1
+      let usedSpan = totalSpan * compression
+      let start = lower + (availableSpan - usedSpan) / 2
+      pets[index].position.y =
+        start + offsets[slot] * compression
     case .bottom:
-      let largestWidth =
-        groupIndices.map { pets[$0].size.width }.max()
-        ?? pet.size.width
-      let spacing = largestWidth + 28
       let leftCount = (count + 1) / 2
       if slot < leftCount {
+        let leftIndices = Array(groupIndices.prefix(leftCount))
+        let offsets = compactHiddenOffsets(
+          for: leftIndices,
+          dimension: { $0.width }
+        )
+        let firstHalfWidth =
+          leftIndices.first.map {
+            pets[$0].size.width / 2
+          } ?? pet.size.width / 2
         pets[index].position.x =
-          largestWidth / 2 + 28 + Double(slot) * spacing
+          firstHalfWidth + 28 + offsets[slot]
       } else {
         let rightSlot = slot - leftCount
+        let rightIndices = Array(groupIndices.dropFirst(leftCount))
+        let offsets = compactHiddenOffsets(
+          for: rightIndices,
+          dimension: { $0.width }
+        )
+        let firstHalfWidth =
+          rightIndices.first.map {
+            pets[$0].size.width / 2
+          } ?? pet.size.width / 2
         pets[index].position.x =
           display.size.width
-          - largestWidth / 2
+          - firstHalfWidth
           - 28
-          - Double(rightSlot) * spacing
+          - offsets[rightSlot]
       }
     }
+  }
+
+  private func compactHiddenOffsets(
+    for indices: [Int],
+    dimension: (WorldSize) -> Double
+  ) -> [Double] {
+    guard !indices.isEmpty else {
+      return []
+    }
+    var offsets = [0.0]
+    for slot in 1..<indices.count {
+      let previous = dimension(
+        pets[indices[slot - 1]].size
+      )
+      let current = dimension(
+        pets[indices[slot]].size
+      )
+      offsets.append(
+        offsets[slot - 1]
+          + (previous + current) * Self.hiddenPackedCenterScale
+      )
+    }
+    return offsets
   }
 
   private func hiddenAssignments(

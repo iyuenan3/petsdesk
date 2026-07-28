@@ -9,3 +9,8 @@ DerivedData/
 *.xcuserdatad/
 xcuserdata/
 .swiftpm/
+
+# Generated development caches and Blender autosave backups
+__pycache__/
+*.py[cod]
+*.blend1

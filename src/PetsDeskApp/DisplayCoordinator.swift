@@ -11,12 +11,13 @@ final class DisplayCoordinator {
 
   private struct PetWindow {
     var panel: PetStagePanel
-    var view: PlaceholderPetView
+    var view: InteractivePetView
   }
 
   private weak var interactionDelegate: PetInteractionDelegate?
   private var stages: [String: Stage] = [:]
   private var petWindows: [String: PetWindow] = [:]
+  private var imageAssetsByPetID: [String: PetRenderAssets] = [:]
   private var lastPetOrder: [String] = []
   private var lastLoggedOverlaps: Set<String> = []
   private let debugLayout =
@@ -24,6 +25,14 @@ final class DisplayCoordinator {
 
   init(interactionDelegate: PetInteractionDelegate) {
     self.interactionDelegate = interactionDelegate
+  }
+
+  func configureImageAssets(from pets: [LoadedPet]) {
+    imageAssetsByPetID = Dictionary(
+      uniqueKeysWithValues: pets.map {
+        ($0.manifest.id, PetRenderAssets(pet: $0))
+      }
+    )
   }
 
   func reconcileScreens() -> [DisplaySpace] {
@@ -116,7 +125,12 @@ final class DisplayCoordinator {
       petWindow.view.update(
         species: pet.manifest.species,
         action: pet.action,
-        presentation: pet.presentation
+        presentation: pet.presentation,
+        velocityX: pet.velocity.x,
+        movementSpeed: hypot(pet.velocity.x, pet.velocity.y)
+      )
+      petWindow.view.advanceAnimation(
+        at: ProcessInfo.processInfo.systemUptime
       )
     }
     reorderPetWindowsIfNeeded(pets.map(\.id))
@@ -309,12 +323,24 @@ final class DisplayCoordinator {
     panel.ignoresMouseEvents = false
     panel.becomesKeyOnlyIfNeeded = true
 
-    let view = PlaceholderPetView(
-      petID: pet.id,
-      species: pet.manifest.species,
-      paletteIndex: paletteIndex,
-      interactionDelegate: interactionDelegate
-    )
+    let view: InteractivePetView
+    if let assets = imageAssetsByPetID[pet.id],
+      let imageView = ImagePetView(
+        petID: pet.id,
+        species: pet.manifest.species,
+        assets: assets,
+        interactionDelegate: interactionDelegate
+      )
+    {
+      view = imageView
+    } else {
+      view = PlaceholderPetView(
+        petID: pet.id,
+        species: pet.manifest.species,
+        paletteIndex: paletteIndex,
+        interactionDelegate: interactionDelegate
+      )
+    }
     view.frame = NSRect(origin: .zero, size: contentFrame.size)
     view.autoresizingMask = [.width, .height]
     panel.contentView = view

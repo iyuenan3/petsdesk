@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "petId": "wubai",
+  "lifeStage": "adult",
+  "personality": {},
+  "preferences": {
+    "toys": {},
+    "actions": {},
+    "zones": []
+  },
+  "signatureActions": []
+}

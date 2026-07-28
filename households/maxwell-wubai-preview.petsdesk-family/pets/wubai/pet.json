@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "wubai",
+  "name": "五百",
+  "species": "cat",
+  "art": {
+    "style": "maxwell-c1-soft-tactile-preview",
+    "canvas": [720, 614],
+    "baseHeight": 120,
+    "feetAnchor": [360, 593],
+    "defaultFacing": "left"
+  },
+  "capabilities": [
+    "walk",
+    "sleep",
+    "held",
+    "fall",
+    "land",
+    "edge-peek",
+    "petting-response"
+  ],
+  "animations": {
+    "idle": {
+      "frames": ["idle_00"],
+      "loop": true
+    },
+    "walk": {
+      "frames": [
+        "walk_00",
+        "walk_01",
+        "walk_02",
+        "walk_03",
+        "walk_04",
+        "walk_05",
+        "walk_06",
+        "walk_07",
+        "walk_08",
+        "walk_09",
+        "walk_10",
+        "walk_11"
+      ],
+      "fps": 12,
+      "loop": true,
+      "speed": 40
+    },
+    "sleep": {
+      "frames": ["sit_00"],
+      "loop": true
+    },
+    "held": {
+      "frames": ["idle_00"],
+      "loop": true
+    },
+    "fall": {
+      "frames": ["idle_00"],
+      "loop": true
+    },
+    "land": {
+      "frames": ["idle_00"],
+      "loop": false
+    },
+    "edge-peek": {
+      "frames": ["sit_00"],
+      "loop": true
+    },
+    "petting-response": {
+      "frames": ["sit_00"],
+      "loop": false
+    }
+  }
+}

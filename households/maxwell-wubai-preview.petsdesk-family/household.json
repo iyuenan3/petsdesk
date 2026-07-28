@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "maxwell-wubai-preview",
+  "name": "五百单宠渲染预览",
+  "pets": [
+    {
+      "id": "wubai",
+      "path": "pets/wubai"
+    }
+  ],
+  "defaults": {
+    "userInactiveDelaySeconds": 300
+  }
+}

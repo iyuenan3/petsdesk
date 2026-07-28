@@ -2,6 +2,48 @@
 
 这些工具只用于开发和验收，不进入正式 app。
 
+## 五百预览帧归一化
+
+`prepare_wubai_preview.py` 只处理已经由 Maxwell 批准的 C1 站姿和坐姿，统一缩放、公共画布与脚底基线，不调用图片生成。
+
+```bash
+/path/to/python3 tools/prepare_wubai_preview.py \
+  --standing assets/trials/wubai/shortlist/c1-tactile-primary.png \
+  --sitting assets/trials/wubai/consistency/c1-sit-correction-01.png \
+  --output \
+    households/maxwell-wubai-preview.petsdesk-family/pets/wubai/frames
+```
+
+## 五百二维骨骼慢走
+
+这一管线已经停止，只保留用于复现 ADR-030 的失败试验；不得把输出当成获批素材。当前脚本对应 v26 的 C1 四肢重拆，PetsDesk 运行时仍只加载输出的 PNG。
+
+```bash
+/path/to/bundled/python3 tools/prepare_wubai_bone_rig.py \
+  --source assets/trials/wubai/bone-rig-source/wubai-rig-source-v1.png \
+  --c1 assets/trials/wubai/shortlist/c1-tactile-primary.png \
+  --output assets/trials/wubai/bone-rig-source/components
+
+blender --background \
+  --python tools/wubai_layered_bone_walk.py -- \
+  --components assets/trials/wubai/bone-rig-source/components \
+  --output assets/trials/wubai/bone-walk-v26 \
+  --debug-limbs
+
+/path/to/bundled/python3 tools/build_animation_review.py \
+  --frames assets/trials/wubai/bone-walk-v26/frames \
+  --output assets/trials/wubai/bone-walk-v26 \
+  --name wubai-layered-bone-walk-v26
+
+# v25 的机械检查保留为历史证据；通过不代表真人观感通过。
+/path/to/bundled/python3 tools/verify_wubai_bone_walk.py \
+  --frames assets/trials/wubai/bone-walk-v25/frames \
+  --manifest \
+    households/maxwell-wubai-preview.petsdesk-family/pets/wubai/pet.json
+```
+
+`--debug-limbs` 会把四条腿分别输出到 `limb-debug/`，用于检查腕、跗、脚掌和腿宽变化。检查器负责统一画布、脚底基线、显著 alpha 连通体、猫科侧序、左右腿前后互换、轮廓面积与 `speed`/步幅换算；它不能判断材质连续、内部切片或真实动作。完整结论见 ADR-030。
+
 ## Desktop interaction probe
 
 `PetsDeskInteractionProbe.swift` 提供一个受控的底层窗口，显示：

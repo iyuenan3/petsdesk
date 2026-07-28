@@ -1,0 +1,145 @@
+{
+  "source": "assets/trials/wubai/bone-rig-source/wubai-rig-source-v1.png",
+  "c1_source": "assets/trials/wubai/shortlist/c1-tactile-primary.png",
+  "source_size": [
+    1536,
+    1024
+  ],
+  "components": {
+    "head": {
+      "sheet_bounds": [
+        44,
+        192,
+        365,
+        497
+      ],
+      "size": [
+        321,
+        305
+      ],
+      "file": "head.png"
+    },
+    "body": {
+      "sheet_bounds": [
+        370,
+        91,
+        1190,
+        537
+      ],
+      "size": [
+        820,
+        446
+      ],
+      "file": "body.png"
+    },
+    "tail": {
+      "sheet_bounds": [
+        1190,
+        31,
+        1471,
+        526
+      ],
+      "size": [
+        281,
+        495
+      ],
+      "file": "tail.png"
+    },
+    "near_fore": {
+      "sheet_bounds": [
+        205,
+        566,
+        441,
+        953
+      ],
+      "size": [
+        236,
+        387
+      ],
+      "file": "near_fore.png"
+    },
+    "far_fore": {
+      "sheet_bounds": [
+        484,
+        571,
+        654,
+        939
+      ],
+      "size": [
+        170,
+        368
+      ],
+      "file": "far_fore.png"
+    },
+    "far_hind": {
+      "sheet_bounds": [
+        779,
+        582,
+        1006,
+        950
+      ],
+      "size": [
+        227,
+        368
+      ],
+      "file": "far_hind.png"
+    },
+    "near_hind": {
+      "sheet_bounds": [
+        1082,
+        572,
+        1370,
+        949
+      ],
+      "size": [
+        288,
+        377
+      ],
+      "file": "near_hind.png"
+    }
+  },
+  "c1_layers": {
+    "c1_core": {
+      "size": [
+        1448,
+        1086
+      ],
+      "file": "c1_core.png"
+    },
+    "c1_near_fore": {
+      "size": [
+        1448,
+        1086
+      ],
+      "file": "c1_near_fore.png"
+    },
+    "c1_far_fore": {
+      "size": [
+        1448,
+        1086
+      ],
+      "file": "c1_far_fore.png"
+    },
+    "c1_far_hind": {
+      "size": [
+        1448,
+        1086
+      ],
+      "file": "c1_far_hind.png"
+    },
+    "c1_near_hind": {
+      "size": [
+        1448,
+        1086
+      ],
+      "file": "c1_near_hind.png"
+    },
+    "c1_tail": {
+      "size": [
+        1448,
+        1086
+      ],
+      "file": "c1_tail.png"
+    }
+  }
+}

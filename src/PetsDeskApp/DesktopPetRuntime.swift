@@ -40,6 +40,8 @@ final class DesktopPetRuntime: NSObject {
     ProcessInfo.processInfo.environment["PETSDESK_DEBUG_PERFORMANCE"] == "1"
   private let startHiddenForPerformanceTest =
     ProcessInfo.processInfo.environment["PETSDESK_TEST_START_HIDDEN"] == "1"
+  private let usePNGRenderer =
+    ProcessInfo.processInfo.environment["PETSDESK_PNG_RENDERER"] == "1"
   private let forcedUserActivity: UserActivityLevel? = {
     switch ProcessInfo.processInfo.environment["PETSDESK_TEST_ACTIVITY"] {
     case "active":
@@ -87,6 +89,9 @@ final class DesktopPetRuntime: NSObject {
     let relations: [PetRelation]
 
     if let household {
+      if usePNGRenderer {
+        displayCoordinator.configureImageAssets(from: household.pets)
+      }
       pets = HouseholdSimulationFactory.makePets(
         from: household,
         displays: displays

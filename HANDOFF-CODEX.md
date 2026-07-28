@@ -12,7 +12,7 @@
 2. `AIREADME/PRD.md`
 3. `AIREADME/SPEC.md`
 4. `AIREADME/ARCHITECTURE.md`
-5. `AIREADME/DECISIONS.md` 的 ADR-014..025
+5. `AIREADME/DECISIONS.md` 的 ADR-014..030
 6. `AIREADME/ROADMAP.md`
 
 ## 当前代码
@@ -49,6 +49,10 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 - 猫狗模板、个体性格、能力过滤、偏好、短期动作和定向关系。
 - 激光笔、逗猫棒、飞盘和零食接口。
 - 家庭包加载、坏宠物隔离、路径、schema、PNG alpha、尺寸、能力和关系校验。
+- 显式预览开关下的数据驱动 PNG/CALayer 渲染：帧序列、水平翻转、当前帧 alpha 命中、缓存和程序化轻微呼吸。
+- 五百单宠内部预览包：C1 站姿与已批准坐姿共用 720 × 614 画布和脚底基线，默认显示高度 120pt。
+- 五百慢走 v1...v26 试验链已归档。v25 虽通过机械闸门，但因躯体—四肢割裂未获批；v26 的 C1 四肢重拆仍出现内部切片，照片式完整慢走骨骼路线已按 ADR-030 停止。
+- 位移动画按实际窗口速度相对 manifest `speed` 连续调整播放速率；v25 换算为 39.70pt/s，预览声明 `speed=40`。
 - `Application Support/petsdesk/overrides.json` 本地覆盖。
 - 锁屏与系统睡眠暂停舞台和专注计时。
 - 55 项自动化测试、进程内 AppKit 输入自检和目标机 WindowServer 全过程窗口采样。
@@ -60,7 +64,8 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 
 - 当前没有外接显示器，热插拔未做实机验收，只完成显示器新增、移除和尺寸变化模型测试。
 - 单屏全屏视频保护和多屏空闲屏迁移已移到 Next，不是当前 MVP。
-- 正式 PNG 动画、分层渲染和逐帧 alpha 命中尚未实现。
+- 五百没有已验收的走路动作。不得把 v25 的机械闸门或预览包中的历史帧称为正式素材，也不要未经 Maxwell 重新选路就继续迭代 v27。
+- 正式九宠动画包和分层眨眼、耳朵、尾巴尚未实现。
 - `top` 资源与相对 `POWER` 基线已完成，正式动画的 GPU、瓦特和真实电量仍需重跑。
 - 没有任何正式宠物图片、名字、性格或关系数据。
 
@@ -96,15 +101,33 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 
 画风定稿前不要批量生成九只。不得编造宠物名字、花色、性格或关系。
 
-### 4. PNG 动画渲染
+五百已于 2026-07-28 完成首只试片闸门：
 
-画风定稿后，把 `PetStage` 的矢量占位 view 替换为家庭包图像渲染：
+- 已检查 52 张真实照片并建立视觉特征基线。
+- 第一轮 C 锁为 Maxwell 家庭包唯一 C1 画风母版，第二轮 A 仅作 120pt 可读性参考。
+- 首张正面坐姿一致性由 Maxwell 确认通过。
+- 后续采用少量完整姿势锚点与分层二次动画，一次只制作并验收一张，不批量生成。
+- 证据与提示词位于 `assets/trials/wubai/`，正式决策见 ADR-027。
 
-- `baseHeight` 与脚底锚点
-- 帧动画与水平翻转
-- 图层动画
-- 当前帧 alpha 命中
-- 帧与掩码缓存
+### 4. 重新选择完整动画制作路线
+
+当前不要继续制作 v27，也不要批量制作其他完整动作：
+
+1. 先和 Maxwell 在专业逐帧动画、由角色美术师制作可绑定 2D 分层源、完整 3D 建模三条路线中重新选择。
+2. 在选路前，只继续已经批准的完整姿势锚点，以及呼吸、眨眼、耳朵和尾巴等小幅局部动画。
+3. 若恢复完整走跑，必须重新建立相应的素材规格、成本和单动作人工闸门；v25/v26 只能作为反例。
+4. 有多个获批真实帧后再重跑 GPU、CPU、内存和电量。
+
+当前预览启动：
+
+```bash
+PETSDESK_HOUSEHOLD=households/maxwell-wubai-preview.petsdesk-family \
+PETSDESK_PNG_RENDERER=1 \
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+  swift run petsdesk
+```
+
+不设置 `PETSDESK_PNG_RENDERER=1` 时仍显示原九只矢量占位。
 
 ## 文档纪律
 

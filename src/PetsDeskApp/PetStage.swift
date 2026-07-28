@@ -113,13 +113,14 @@ final class PropMarkerView: NSView {
 }
 
 @MainActor
-final class PlaceholderPetView: NSView {
+class InteractivePetView: NSView {
   let petID: String
   private weak var interactionDelegate: PetInteractionDelegate?
-  private var species: PetSpecies
-  private var action: BehaviorAction = .idle
-  private var presentation: PetPresentation = .active
-  private let paletteIndex: Int
+  private(set) var species: PetSpecies
+  private(set) var action: BehaviorAction = .idle
+  private(set) var presentation: PetPresentation = .active
+  private(set) var velocityX: Double = 0
+  private(set) var movementSpeed: Double = 0
   private var centerOffsetInScreen: NSPoint = .zero
   private var pointerGesture: PointerGestureClassifier?
   private var pettingFlashUntil: TimeInterval = 0
@@ -132,12 +133,10 @@ final class PlaceholderPetView: NSView {
   init(
     petID: String,
     species: PetSpecies,
-    paletteIndex: Int,
     interactionDelegate: PetInteractionDelegate?
   ) {
     self.petID = petID
     self.species = species
-    self.paletteIndex = paletteIndex
     self.interactionDelegate = interactionDelegate
     super.init(frame: .zero)
     wantsLayer = true
@@ -158,32 +157,47 @@ final class PlaceholderPetView: NSView {
   }
 
   func containsVisiblePixel(_ point: NSPoint) -> Bool {
-    guard bounds.contains(point) else {
-      return false
-    }
-    return bodyPath().contains(point)
-      || headPath().contains(point)
-      || leftEarPath().contains(point)
-      || rightEarPath().contains(point)
+    bounds.contains(point)
   }
 
   func update(
     species: PetSpecies,
     action: BehaviorAction,
-    presentation: PetPresentation
+    presentation: PetPresentation,
+    velocityX: Double,
+    movementSpeed: Double
   ) {
-    guard
+    let appearanceChanged =
       self.species != species
-        || self.action != action
-        || self.presentation != presentation
-    else {
-      return
-    }
+      || self.action != action
+      || self.presentation != presentation
+    let velocityChanged =
+      self.velocityX != velocityX
+      || self.movementSpeed != movementSpeed
     self.species = species
     self.action = action
     self.presentation = presentation
+    self.velocityX = velocityX
+    self.movementSpeed = movementSpeed
+    if appearanceChanged {
+      appearanceDidChange()
+    }
+    if velocityChanged {
+      velocityDidChange()
+    }
+  }
+
+  var isPettingFeedbackActive: Bool {
+    ProcessInfo.processInfo.systemUptime < pettingFlashUntil
+  }
+
+  func appearanceDidChange() {
     needsDisplay = true
   }
+
+  func velocityDidChange() {}
+
+  func advanceAnimation(at time: TimeInterval) {}
 
   override func mouseDown(with event: NSEvent) {
     if debugInput {
@@ -284,14 +298,48 @@ final class PlaceholderPetView: NSView {
     let flashUntil = ProcessInfo.processInfo.systemUptime + 0.45
     pettingFlashUntil = flashUntil
     interactionDelegate?.didPet(petID: petID)
-    needsDisplay = true
+    appearanceDidChange()
     DispatchQueue.main.asyncAfter(deadline: .now() + 0.46) {
       [weak self] in
       guard let self, self.pettingFlashUntil == flashUntil else {
         return
       }
-      self.needsDisplay = true
+      self.appearanceDidChange()
     }
+  }
+}
+
+@MainActor
+final class PlaceholderPetView: InteractivePetView {
+  private let paletteIndex: Int
+
+  init(
+    petID: String,
+    species: PetSpecies,
+    paletteIndex: Int,
+    interactionDelegate: PetInteractionDelegate?
+  ) {
+    self.paletteIndex = paletteIndex
+    super.init(
+      petID: petID,
+      species: species,
+      interactionDelegate: interactionDelegate
+    )
+  }
+
+  @available(*, unavailable)
+  required init?(coder: NSCoder) {
+    fatalError("init(coder:) is not supported")
+  }
+
+  override func containsVisiblePixel(_ point: NSPoint) -> Bool {
+    guard bounds.contains(point) else {
+      return false
+    }
+    return bodyPath().contains(point)
+      || headPath().contains(point)
+      || leftEarPath().contains(point)
+      || rightEarPath().contains(point)
   }
 
   override func draw(_ dirtyRect: NSRect) {
@@ -299,7 +347,7 @@ final class PlaceholderPetView: NSView {
     NSGraphicsContext.current?.imageInterpolation = .none
 
     let palette = Self.palettes[paletteIndex % Self.palettes.count]
-    let isPetting = ProcessInfo.processInfo.systemUptime < pettingFlashUntil
+    let isPetting = isPettingFeedbackActive
     let bodyColor = isPetting ? palette.highlight : palette.body
 
     bodyColor.setFill()

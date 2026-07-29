@@ -33,20 +33,28 @@ def union_bounds(frames: list[Image.Image]) -> tuple[int, int, int, int]:
     )
 
 
-def build_full_size_gif(frames: list[Image.Image], output: Path) -> None:
+def build_full_size_gif(
+    frames: list[Image.Image],
+    output: Path,
+    duration_ms: int | list[int],
+) -> None:
     composited = [composite(frame, frame.size) for frame in frames]
     composited[0].save(
         output,
         save_all=True,
         append_images=composited[1:],
-        duration=83,
+        duration=duration_ms,
         loop=0,
         disposal=2,
         optimize=False,
     )
 
 
-def build_runtime_gif(frames: list[Image.Image], output: Path) -> None:
+def build_runtime_gif(
+    frames: list[Image.Image],
+    output: Path,
+    duration_ms: int | list[int],
+) -> None:
     bounds = union_bounds(frames)
     content_width = bounds[2] - bounds[0]
     content_height = bounds[3] - bounds[1]
@@ -70,7 +78,7 @@ def build_runtime_gif(frames: list[Image.Image], output: Path) -> None:
         output,
         save_all=True,
         append_images=rendered[1:],
-        duration=83,
+        duration=duration_ms,
         loop=0,
         disposal=2,
         optimize=False,
@@ -99,6 +107,7 @@ def build_contact_sheet(frames: list[Image.Image], output: Path) -> None:
 def build_limb_closeup_gif(
     frames: list[Image.Image],
     output: Path,
+    duration_ms: int | list[int],
 ) -> None:
     """Slow two-times crop for catching joint melting hidden at 120 pt."""
     crop_bounds = (70, 245, 680, 614)
@@ -111,11 +120,16 @@ def build_limb_closeup_gif(
                 Image.Resampling.LANCZOS,
             )
         )
+    slow_duration = (
+        [duration * 2 for duration in duration_ms]
+        if isinstance(duration_ms, list)
+        else duration_ms * 2
+    )
     rendered[0].save(
         output,
         save_all=True,
         append_images=rendered[1:],
-        duration=166,
+        duration=slow_duration,
         loop=0,
         disposal=2,
         optimize=False,
@@ -127,6 +141,9 @@ def main() -> None:
     parser.add_argument("--frames", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--name", required=True)
+    timing = parser.add_mutually_exclusive_group()
+    timing.add_argument("--duration-ms", type=int)
+    timing.add_argument("--fps", type=float)
     args = parser.parse_args()
 
     args.output.mkdir(parents=True, exist_ok=True)
@@ -134,11 +151,34 @@ def main() -> None:
     if not frame_paths:
         raise FileNotFoundError(f"No walk frames in {args.frames}")
     frames = [Image.open(path).convert("RGBA") for path in frame_paths]
+    if args.fps is not None:
+        if args.fps <= 0:
+            raise ValueError("--fps must be positive")
+        total_centiseconds = round(len(frames) * 100.0 / args.fps)
+        base, remainder = divmod(total_centiseconds, len(frames))
+        if base <= 0:
+            raise ValueError("GIF timing cannot represent the requested fps")
+        duration_ms: int | list[int] = [
+            (
+                base
+                + ((index + 1) * remainder // len(frames))
+                - (index * remainder // len(frames))
+            )
+            * 10
+            for index in range(len(frames))
+        ]
+    else:
+        duration_ms = args.duration_ms or 83
 
-    build_full_size_gif(frames, args.output / f"{args.name}.gif")
+    build_full_size_gif(
+        frames,
+        args.output / f"{args.name}.gif",
+        duration_ms,
+    )
     build_runtime_gif(
         frames,
         args.output / f"{args.name}-120pt-retina.gif",
+        duration_ms,
     )
     build_contact_sheet(
         frames,
@@ -147,6 +187,7 @@ def main() -> None:
     build_limb_closeup_gif(
         frames,
         args.output / f"{args.name}-limbs-2x-slow.gif",
+        duration_ms,
     )
 
 

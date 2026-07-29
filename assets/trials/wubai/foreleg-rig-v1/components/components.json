@@ -1,0 +1,154 @@
+{
+  "source": "wubai-foreleg-rig-source-v1-transparent-ec1.png",
+  "canvas": [
+    1536,
+    1024
+  ],
+  "alphaThreshold": 16,
+  "componentPadding": 8,
+  "forelegHeightDrift": 0.009302325581395349,
+  "components": {
+    "body_plate": {
+      "sheetBounds": [
+        301,
+        27,
+        1241,
+        724
+      ],
+      "cropBounds": [
+        293,
+        19,
+        1249,
+        732
+      ],
+      "size": [
+        956,
+        713
+      ],
+      "alphaArea": 188855.76862745098,
+      "significantPixels": 253533,
+      "visibleBounds": [
+        8,
+        8,
+        948,
+        713
+      ]
+    },
+    "near_foreleg": {
+      "sheetBounds": [
+        458,
+        642,
+        624,
+        966
+      ],
+      "cropBounds": [
+        450,
+        634,
+        632,
+        974
+      ],
+      "size": [
+        182,
+        340
+      ],
+      "alphaArea": 21542.827450980392,
+      "significantPixels": 29034,
+      "visibleBounds": [
+        8,
+        7,
+        174,
+        332
+      ],
+      "controls": [
+        {
+          "name": "root",
+          "x": 96.0,
+          "y": 16.72
+        },
+        {
+          "name": "shoulder",
+          "x": 113.0,
+          "y": 55.6
+        },
+        {
+          "name": "elbow",
+          "x": 111.5,
+          "y": 130.12
+        },
+        {
+          "name": "wrist",
+          "x": 88.0,
+          "y": 240.28
+        },
+        {
+          "name": "paw_base",
+          "x": 63.0,
+          "y": 288.88
+        },
+        {
+          "name": "toe",
+          "x": 51.0,
+          "y": 324.52
+        }
+      ]
+    },
+    "far_foreleg": {
+      "sheetBounds": [
+        784,
+        640,
+        903,
+        961
+      ],
+      "cropBounds": [
+        776,
+        632,
+        911,
+        969
+      ],
+      "size": [
+        135,
+        337
+      ],
+      "alphaArea": 15069.345098039215,
+      "significantPixels": 27478,
+      "visibleBounds": [
+        8,
+        8,
+        127,
+        329
+      ],
+      "controls": [
+        {
+          "name": "root",
+          "x": 82.0,
+          "y": 17.6
+        },
+        {
+          "name": "shoulder",
+          "x": 67.0,
+          "y": 56.0
+        },
+        {
+          "name": "elbow",
+          "x": 73.0,
+          "y": 129.6
+        },
+        {
+          "name": "wrist",
+          "x": 82.0,
+          "y": 238.39999999999998
+        },
+        {
+          "name": "paw_base",
+          "x": 71.0,
+          "y": 286.4
+        },
+        {
+          "name": "toe",
+          "x": 59.0,
+          "y": 321.6
+        }
+      ]
+    }
+  }
+}

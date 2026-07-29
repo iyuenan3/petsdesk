@@ -1,0 +1,170 @@
+{
+  "source": "wubai-foreleg-rig-source-v1-transparent-hard.png",
+  "canvas": [
+    1536,
+    1024
+  ],
+  "alphaThreshold": 16,
+  "componentPadding": 8,
+  "componentEdgeBleed": 6,
+  "forelegHeightDrift": 0.015360983102918587,
+  "components": {
+    "body_plate": {
+      "sheetBounds": [
+        299,
+        26,
+        1243,
+        725
+      ],
+      "cropBounds": [
+        291,
+        18,
+        1251,
+        733
+      ],
+      "size": [
+        960,
+        715
+      ],
+      "alphaArea": 256487.01176470588,
+      "significantPixels": 259423,
+      "visibleBounds": [
+        7,
+        7,
+        953,
+        708
+      ]
+    },
+    "near_foreleg": {
+      "sheetBounds": [
+        457,
+        640,
+        626,
+        968
+      ],
+      "cropBounds": [
+        449,
+        632,
+        634,
+        976
+      ],
+      "size": [
+        185,
+        344
+      ],
+      "alphaArea": 30273.011764705883,
+      "significantPixels": 31068,
+      "visibleBounds": [
+        7,
+        7,
+        178,
+        337
+      ],
+      "controls": [
+        {
+          "name": "root",
+          "x": 96.0,
+          "y": 16.869999999999997
+        },
+        {
+          "name": "shoulder",
+          "x": 113.0,
+          "y": 56.35
+        },
+        {
+          "name": "elbow",
+          "x": 112.0,
+          "y": 132.01999999999998
+        },
+        {
+          "name": "wrist",
+          "x": 88.0,
+          "y": 243.88
+        },
+        {
+          "name": "paw_base",
+          "x": 63.0,
+          "y": 293.23
+        },
+        {
+          "name": "toe",
+          "x": 52.0,
+          "y": 329.42
+        }
+      ]
+    },
+    "far_foreleg": {
+      "sheetBounds": [
+        782,
+        639,
+        905,
+        962
+      ],
+      "cropBounds": [
+        774,
+        631,
+        913,
+        970
+      ],
+      "size": [
+        139,
+        339
+      ],
+      "alphaArea": 28395.0,
+      "significantPixels": 29171,
+      "visibleBounds": [
+        7,
+        7,
+        132,
+        332
+      ],
+      "controls": [
+        {
+          "name": "root",
+          "x": 84.0,
+          "y": 16.72
+        },
+        {
+          "name": "shoulder",
+          "x": 69.0,
+          "y": 55.6
+        },
+        {
+          "name": "elbow",
+          "x": 75.0,
+          "y": 130.12
+        },
+        {
+          "name": "wrist",
+          "x": 84.0,
+          "y": 240.28
+        },
+        {
+          "name": "paw_base",
+          "x": 70.0,
+          "y": 288.88
+        },
+        {
+          "name": "toe",
+          "x": 61.0,
+          "y": 324.52
+        }
+      ]
+    },
+    "near_shoulder_overlay": {
+      "derived": true,
+      "sourceComponent": "body_plate",
+      "size": [
+        960,
+        715
+      ],
+      "alphaArea": 39318.49411764706,
+      "visibleBounds": [
+        151,
+        257,
+        379,
+        520
+      ]
+    }
+  }
+}

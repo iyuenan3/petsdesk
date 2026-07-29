@@ -1,0 +1,174 @@
+{
+  "frameCount": 9,
+  "canvas": [
+    720,
+    614
+  ],
+  "feetBaselineY": 593,
+  "scale": 0.5554585152838428,
+  "alphaAreaVariation": 0.0412980300656026,
+  "frames": [
+    {
+      "frame": "walk_00.png",
+      "source": "c1-walk-contact-01.png",
+      "sourceVisible": [
+        1145,
+        848
+      ],
+      "widthDrift": 0.0,
+      "heightDrift": 0.0,
+      "normalizedBounds": [
+        42,
+        122,
+        678,
+        593
+      ],
+      "significantComponents": 1,
+      "alphaArea": 126222.56470588235
+    },
+    {
+      "frame": "walk_01.png",
+      "source": "c1-walk-pass-02.png",
+      "sourceVisible": [
+        1129,
+        848
+      ],
+      "widthDrift": 0.013973799126637555,
+      "heightDrift": 0.0,
+      "normalizedBounds": [
+        46,
+        122,
+        673,
+        593
+      ],
+      "significantComponents": 1,
+      "alphaArea": 124099.03137254903
+    },
+    {
+      "frame": "walk_02.png",
+      "source": "c1-walk-inbetween-02-03.png",
+      "sourceVisible": [
+        1134,
+        833
+      ],
+      "widthDrift": 0.00960698689956332,
+      "heightDrift": 0.01768867924528302,
+      "normalizedBounds": [
+        45,
+        130,
+        675,
+        593
+      ],
+      "significantComponents": 1,
+      "alphaArea": 122433.56078431373
+    },
+    {
+      "frame": "walk_03.png",
+      "source": "c1-walk-swing-03.png",
+      "sourceVisible": [
+        1133,
+        836
+      ],
+      "widthDrift": 0.010480349344978166,
+      "heightDrift": 0.014150943396226415,
+      "normalizedBounds": [
+        45,
+        129,
+        674,
+        593
+      ],
+      "significantComponents": 1,
+      "alphaArea": 121298.13725490196
+    },
+    {
+      "frame": "walk_04.png",
+      "source": "c1-walk-inbetween-03-04.png",
+      "sourceVisible": [
+        1132,
+        830
+      ],
+      "widthDrift": 0.011353711790393014,
+      "heightDrift": 0.02122641509433962,
+      "normalizedBounds": [
+        45,
+        132,
+        674,
+        593
+      ],
+      "significantComponents": 1,
+      "alphaArea": 121263.83137254902
+    },
+    {
+      "frame": "walk_05.png",
+      "source": "c1-walk-contact-04.png",
+      "sourceVisible": [
+        1145,
+        847
+      ],
+      "widthDrift": 0.0,
+      "heightDrift": 0.0011792452830188679,
+      "normalizedBounds": [
+        42,
+        123,
+        678,
+        593
+      ],
+      "significantComponents": 1,
+      "alphaArea": 125688.41568627451
+    },
+    {
+      "frame": "walk_06.png",
+      "source": "c1-walk-inbetween-04-05.png",
+      "sourceVisible": [
+        1141,
+        841
+      ],
+      "widthDrift": 0.0034934497816593887,
+      "heightDrift": 0.008254716981132075,
+      "normalizedBounds": [
+        43,
+        126,
+        677,
+        593
+      ],
+      "significantComponents": 1,
+      "alphaArea": 125212.4862745098
+    },
+    {
+      "frame": "walk_07.png",
+      "source": "c1-walk-pass-05.png",
+      "sourceVisible": [
+        1160,
+        846
+      ],
+      "widthDrift": 0.013100436681222707,
+      "heightDrift": 0.0023584905660377358,
+      "normalizedBounds": [
+        38,
+        123,
+        682,
+        593
+      ],
+      "significantComponents": 1,
+      "alphaArea": 126397.49411764706
+    },
+    {
+      "frame": "walk_08.png",
+      "source": "c1-walk-precontact-06.png",
+      "sourceVisible": [
+        1142,
+        832
+      ],
+      "widthDrift": 0.0026200873362445414,
+      "heightDrift": 0.018867924528301886,
+      "normalizedBounds": [
+        43,
+        131,
+        677,
+        593
+      ],
+      "significantComponents": 1,
+      "alphaArea": 126153.69411764706
+    }
+  ]
+}

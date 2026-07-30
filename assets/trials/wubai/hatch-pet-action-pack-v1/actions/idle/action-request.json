@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "wubai-idle-v1",
+  "hatchState": "idle",
+  "petsdeskAction": "idle",
+  "frameCount": 8,
+  "targetFps": 4,
+  "loop": true,
+  "status": "approved",
+  "references": [
+    {"path": "../../../codex-pet-v0/references/canonical-base.png", "role": "canonical identity"},
+    {"path": "../../../codex-pet-v0/decoded/idle.png", "role": "approved Hatch Pet action semantics and six-pose baseline"},
+    {"path": "references/layout-guide-8.png", "role": "eight-slot layout only"},
+    {"path": "<local-pet-references>/IMG_0317.jpeg", "role": "real full-body seated posture"},
+    {"path": "<local-pet-references>/IMG_0392.jpeg", "role": "real seated face, folded ears and upper-body proportions"}
+  ],
+  "output": "generated/idle-master-v1-source.png",
+  "qa": {
+    "required": [
+      "same-pet identity",
+      "eight separated complete poses",
+      "planted baseline",
+      "visible but low-distraction micro-motion",
+      "equal time-step progression",
+      "first-last loop continuity",
+      "no action-semantic drift",
+      "120pt readability"
+    ]
+  },
+  "selectedSource": "generated/idle-master-v1-source.png",
+  "generationQaNote": "图中恰有 8 个完整分离且未裁切的五百坐姿，身份、比例和支撑基线稳定，呼吸、完整眨眼与微小侧视构成安静连续循环，背景为可抠图的纯青色。",
+  "extractionMethod": "components",
+  "review": "qa/wubai-idle-v1-review.json",
+  "userAcceptance": "qa/user-acceptance.json"
+}

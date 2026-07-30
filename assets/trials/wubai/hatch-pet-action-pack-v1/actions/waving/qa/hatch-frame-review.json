@@ -1,0 +1,142 @@
+{
+  "ok": true,
+  "frames_root": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/qa/hatch-profile/frames",
+  "states": [
+    "running-right"
+  ],
+  "errors": [],
+  "warnings": [],
+  "rows": [
+    {
+      "state": "running-right",
+      "expected_frames": 8,
+      "actual_frames": 8,
+      "extraction_method": null,
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "frames": [
+        {
+          "index": 0,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/qa/hatch-profile/frames/running-right/00.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 17814,
+          "bbox": [
+            28,
+            6,
+            164,
+            201
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 1,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/qa/hatch-profile/frames/running-right/01.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 17297,
+          "bbox": [
+            27,
+            7,
+            164,
+            201
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 2,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/qa/hatch-profile/frames/running-right/02.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 19026,
+          "bbox": [
+            25,
+            8,
+            166,
+            202
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 3,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/qa/hatch-profile/frames/running-right/03.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 19274,
+          "bbox": [
+            28,
+            5,
+            164,
+            202
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 4,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/qa/hatch-profile/frames/running-right/04.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 18324,
+          "bbox": [
+            29,
+            8,
+            162,
+            202
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 5,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/qa/hatch-profile/frames/running-right/05.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 16747,
+          "bbox": [
+            31,
+            5,
+            161,
+            203
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 6,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/qa/hatch-profile/frames/running-right/06.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 17710,
+          "bbox": [
+            25,
+            9,
+            167,
+            202
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        },
+        {
+          "index": 7,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/qa/hatch-profile/frames/running-right/07.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 17383,
+          "bbox": [
+            30,
+            8,
+            162,
+            201
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 0
+        }
+      ]
+    }
+  ]
+}

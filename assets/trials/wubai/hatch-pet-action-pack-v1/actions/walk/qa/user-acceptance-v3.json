@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "wubai-walk-v3-user-acceptance",
+  "status": "rejected",
+  "reviewedBy": "Maxwell",
+  "feedback": [
+    "整体仍然不太连贯"
+  ],
+  "parentReview": {
+    "bodyStability": "pass",
+    "playbackSpeed": "pass",
+    "temporalContinuity": "fail",
+    "evidence": {
+      "adjacentDifferenceMin": 19.66,
+      "adjacentDifferenceMax": 46.04,
+      "maxToMinRatio": 2.34,
+      "largestJump": "frame 1 to frame 2",
+      "nearHolds": [
+        "frame 2 to frame 3",
+        "frame 13 to frame 14"
+      ]
+    },
+    "rootCause": "单张 16 姿势生成虽然锁住了躯干，但没有产生均匀时间相位。部分相邻帧接近停顿，部分相邻帧跨步过大。"
+  },
+  "resolution": {
+    "strategy": "先比较两组 6 个真实关键姿势，再生成每段 1/3 与 2/3 的完整身体中间相位",
+    "finalFrameCount": 18,
+    "finalFps": 9,
+    "finalCycleDurationMs": 2000
+  }
+}

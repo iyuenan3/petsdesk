@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "id": "wubai-walk-v4-inbetween-generation-collision",
+  "status": "invalid",
+  "source": "../generated/walk-v4-inbetween-collision-source.png",
+  "sha256": "f053b5baa215d726b5ee07b5e26ed097b3fb0e0b3ab1684f356494b823e52d7a",
+  "evidence": {
+    "oneThirdWorkerPath": "<local-generated-images>/019fb333-efcc-7100-943f-9723f5c5e209/exec-d0ed2bf3-a3b4-41a8-a259-30faf13696f9.png",
+    "twoThirdsWorkerPath": "<local-generated-images>/019fb333-efcc-7100-943f-9723f5c5e209/exec-d0ed2bf3-a3b4-41a8-a259-30faf13696f9.png",
+    "samePath": true,
+    "conflictingRoles": [
+      "one-third in-between family",
+      "two-thirds in-between family"
+    ]
+  },
+  "decision": "不进入最终动画，改为串行生成两组中间相位。"
+}

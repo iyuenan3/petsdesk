@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "auditedAt": "2026-07-30",
+  "goal": "把 Codex 宠物动作包中的全部动作精细化，逐项完成内部视觉审核，最后一次性交给 Maxwell 审核；当前先完成五百 walk 慢走动作。",
+  "overallStatus": "walk-motion-proof-needs-user-review",
+  "requirements": [
+    {
+      "requirement": "原十项动作保持已批准状态",
+      "status": "proven",
+      "evidence": [
+        "../action-map.json",
+        "manifest.json"
+      ],
+      "note": "除 walk 外的十项动作没有发生变更。"
+    },
+    {
+      "requirement": "walk 使用真实四拍步态并自然回环",
+      "status": "provisional-pass",
+      "evidence": [
+        "../actions/walk/qa/video-reference-analysis-v5.json",
+        "../actions/walk/qa/self-review-v5-video-proof.json"
+      ],
+      "note": "13 帧真实视频前景在 12 FPS 下自然慢走，首尾差异位于普通相邻帧波动范围，等待 Maxwell 审核动作。"
+    },
+    {
+      "requirement": "walk 达到最终 Hatch Pet 统一画风",
+      "status": "pending",
+      "evidence": [
+        "../actions/walk/qa/self-review-v5-video-proof.json"
+      ],
+      "note": "当前是动作原型，边缘、运动模糊和视角尚未做最终统一。"
+    },
+    {
+      "requirement": "Maxwell 完成最终联合审核",
+      "status": "pending",
+      "evidence": [
+        "../actions/walk/action-request.json"
+      ],
+      "note": "先确认 v5 真实动作路线，再制作和审核最终画风。"
+    }
+  ],
+  "remainingDecision": {
+    "action": "walk",
+    "candidate": "11-walk-video-motion-proof.gif",
+    "question": "只判断动作是否自然、节奏是否合适，暂时不要判断最终画风。"
+  },
+  "goalMayBeCompleted": false
+}

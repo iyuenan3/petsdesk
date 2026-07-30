@@ -1,0 +1,336 @@
+{
+  "ok": true,
+  "source": "<repo>/assets/trials/wubai/petsdesk-run-16f-v4-motion-template-transfer/generated/full-cycle-transparent.png",
+  "source_size": [
+    1942,
+    809
+  ],
+  "foreground_components": 16,
+  "extraction_method": "2x8 occupancy-valley grid",
+  "pose_groups": 16,
+  "frame_size": [
+    192,
+    208
+  ],
+  "frame_duration_ms": 60,
+  "cycle_duration_ms": 960,
+  "edge_frames": [],
+  "registration": {
+    "shared_scale": 0.7368421052631579,
+    "placements": [
+      {
+        "index": 0,
+        "source_bbox": [
+          15,
+          204,
+          256,
+          314
+        ],
+        "source_center_y_offset": -4.5,
+        "target_position": [
+          7,
+          60
+        ],
+        "target_size": [
+          178,
+          81
+        ]
+      },
+      {
+        "index": 1,
+        "source_bbox": [
+          266,
+          206,
+          500,
+          320
+        ],
+        "source_center_y_offset": -0.5,
+        "target_position": [
+          10,
+          62
+        ],
+        "target_size": [
+          172,
+          84
+        ]
+      },
+      {
+        "index": 2,
+        "source_bbox": [
+          513,
+          208,
+          756,
+          324
+        ],
+        "source_center_y_offset": 2.5,
+        "target_position": [
+          6,
+          63
+        ],
+        "target_size": [
+          179,
+          85
+        ]
+      },
+      {
+        "index": 3,
+        "source_bbox": [
+          761,
+          214,
+          986,
+          308
+        ],
+        "source_center_y_offset": -2.5,
+        "target_position": [
+          13,
+          68
+        ],
+        "target_size": [
+          166,
+          69
+        ]
+      },
+      {
+        "index": 4,
+        "source_bbox": [
+          1010,
+          216,
+          1239,
+          323
+        ],
+        "source_center_y_offset": 6.0,
+        "target_position": [
+          12,
+          69
+        ],
+        "target_size": [
+          169,
+          79
+        ]
+      },
+      {
+        "index": 5,
+        "source_bbox": [
+          1249,
+          213,
+          1476,
+          324
+        ],
+        "source_center_y_offset": 5.0,
+        "target_position": [
+          12,
+          67
+        ],
+        "target_size": [
+          167,
+          82
+        ]
+      },
+      {
+        "index": 6,
+        "source_bbox": [
+          1480,
+          204,
+          1678,
+          324
+        ],
+        "source_center_y_offset": 0.5,
+        "target_position": [
+          23,
+          60
+        ],
+        "target_size": [
+          146,
+          88
+        ]
+      },
+      {
+        "index": 7,
+        "source_bbox": [
+          1685,
+          213,
+          1932,
+          303
+        ],
+        "source_center_y_offset": -5.5,
+        "target_position": [
+          5,
+          67
+        ],
+        "target_size": [
+          182,
+          66
+        ]
+      },
+      {
+        "index": 8,
+        "source_bbox": [
+          27,
+          480,
+          245,
+          588
+        ],
+        "source_center_y_offset": -14.75,
+        "target_position": [
+          16,
+          53
+        ],
+        "target_size": [
+          161,
+          80
+        ]
+      },
+      {
+        "index": 9,
+        "source_bbox": [
+          254,
+          485,
+          492,
+          592
+        ],
+        "source_center_y_offset": -10.25,
+        "target_position": [
+          8,
+          57
+        ],
+        "target_size": [
+          175,
+          79
+        ]
+      },
+      {
+        "index": 10,
+        "source_bbox": [
+          500,
+          486,
+          736,
+          594
+        ],
+        "source_center_y_offset": -8.75,
+        "target_position": [
+          9,
+          58
+        ],
+        "target_size": [
+          174,
+          80
+        ]
+      },
+      {
+        "index": 11,
+        "source_bbox": [
+          743,
+          491,
+          967,
+          604
+        ],
+        "source_center_y_offset": -1.25,
+        "target_position": [
+          14,
+          62
+        ],
+        "target_size": [
+          165,
+          83
+        ]
+      },
+      {
+        "index": 12,
+        "source_bbox": [
+          997,
+          500,
+          1223,
+          604
+        ],
+        "source_center_y_offset": 3.25,
+        "target_position": [
+          12,
+          68
+        ],
+        "target_size": [
+          167,
+          77
+        ]
+      },
+      {
+        "index": 13,
+        "source_bbox": [
+          1227,
+          505,
+          1458,
+          603
+        ],
+        "source_center_y_offset": 5.25,
+        "target_position": [
+          11,
+          72
+        ],
+        "target_size": [
+          170,
+          72
+        ]
+      },
+      {
+        "index": 14,
+        "source_bbox": [
+          1458,
+          500,
+          1682,
+          600
+        ],
+        "source_center_y_offset": 1.25,
+        "target_position": [
+          14,
+          68
+        ],
+        "target_size": [
+          165,
+          74
+        ]
+      },
+      {
+        "index": 15,
+        "source_bbox": [
+          1691,
+          510,
+          1922,
+          603
+        ],
+        "source_center_y_offset": 7.75,
+        "target_position": [
+          11,
+          75
+        ],
+        "target_size": [
+          170,
+          69
+        ]
+      }
+    ]
+  },
+  "continuity": {
+    "adjacent_pixel_difference_mean": 17.47,
+    "adjacent_pixel_difference_max": 24.78,
+    "adjacent_pixel_differences": [
+      13.41,
+      15.42,
+      16.75,
+      18.92,
+      13.62,
+      18.36,
+      19.6,
+      24.78,
+      15.87,
+      16.8,
+      17.15,
+      14.71,
+      18.2,
+      18.61,
+      15.67,
+      21.61
+    ],
+    "loop_seam_difference": 21.61,
+    "adjacent_area_ratio_mean": 1.06,
+    "adjacent_area_ratio_max": 1.224
+  }
+}

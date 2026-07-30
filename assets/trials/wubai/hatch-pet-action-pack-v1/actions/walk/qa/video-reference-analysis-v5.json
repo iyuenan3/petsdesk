@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "reviewedAt": "2026-07-30",
+  "source": "../inputs/wubai-real-slow-walk-2026-07-30.mp4",
+  "sourceMetadata": {
+    "codec": "HEVC",
+    "size": [1280, 720],
+    "fps": 30,
+    "frames": 125,
+    "durationSeconds": 4.166667
+  },
+  "biomechanics": {
+    "gait": "calm feline four-beat walk",
+    "tail": "mostly upright",
+    "torso": "nearly level with small shoulder and pelvis oscillation",
+    "head": "more stable than the limbs",
+    "forelegStride": "short",
+    "hindPawPath": "lands close to the preceding forepaw track",
+    "airbornePhase": false
+  },
+  "selectedCycle": {
+    "sampleFps": 15,
+    "sourceStartSeconds": 1.733333,
+    "sourceLastIncludedSeconds": 2.533333,
+    "sourceReturnReferenceSeconds": 2.6,
+    "frameCount": 13,
+    "sourceCycleDurationSeconds": 0.866667,
+    "reviewPlaybackFps": 12,
+    "reviewPlaybackDurationSeconds": 1.083333
+  },
+  "reason": "在已分割并归一化的候选中，1.733333 秒与 2.6 秒的合成背景帧差异最低，首尾差异进入普通相邻帧波动范围。",
+  "decision": "真实视频负责全部动作相位，生图不再负责发明 walk 步态。"
+}

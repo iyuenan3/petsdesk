@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "source": "../generated/review-master-v1-source.png",
+  "actionState": "review",
+  "extractionProfile": "hatch-pet-components-8-frame-with-whole-frame-selection",
+  "hatchStateAliasUsedForFrameCount": "running-right",
+  "chromaKey": {
+    "hex": "#00FFFF",
+    "threshold": 96
+  },
+  "method": "components",
+  "sourceFrameSelection": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    6,
+    5,
+    7
+  ],
+  "frames": [
+    "../frames/review/00.png",
+    "../frames/review/01.png",
+    "../frames/review/02.png",
+    "../frames/review/03.png",
+    "../frames/review/04.png",
+    "../frames/review/05.png",
+    "../frames/review/06.png",
+    "../frames/review/07.png"
+  ],
+  "note": "v2 与 v3 都在左看阶段发生尾巴换侧，不能通过局部修图解决。最终改用 v1 中尾巴始终位于画面右侧的完整身体帧，以完整帧选择和重复形成右看、回中、左看、回中的时间顺序。没有插值、切肢体或局部形变。"
+}

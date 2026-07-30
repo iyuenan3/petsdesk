@@ -2,6 +2,114 @@
 
 > 版本块 = 版本 + 日期 + Added / Changed / Fixed / Removed / Deprecated。理由链 DECISIONS。
 
+## v0.1.15 · 2026-07-30 · 五百获批动作接入桌面预览
+
+### Added
+- 将 `idle`、`greet`、`jump`、`disappointed`、`beg`、`groom`、`inspect` 和 16 方向 `look-at` 确定性归一化到五百预览家庭包的 720 × 614 公共画布
+- `prepare_wubai_hatch_actions.py`：只读取已通过的完整身体帧与原始方向图集，统一尺度、注册点和文件命名
+- `PETSDESK_PREVIEW_ACTIONS` 与 `PETSDESK_PREVIEW_ACTION_SECONDS`：在不改变正式行为评分的前提下轮播任意家庭包动画
+- `look-at` 桌面预览根据鼠标相对宠物窗口的位置选择顺时针 16 方向帧
+
+### Changed
+- 五百预览包的 `idle` 和 `groom` 已进入正常行为解析，连同既有 `run`、`sleep` 可由当前行为系统自然调用
+- 已否决的 v25 骨骼 `walk` 不再被家庭包清单引用，`walk` 暂用获批 `idle` 首帧作为静态安全回退
+- 程序化呼吸只用于单帧 `idle`、`sleep` 或抚摸回应，不再叠加到已有逐帧动画
+
+### Verification
+- 五百预览家庭包校验通过，十项动作共 89 张运行帧均可解析
+- 55 项 Swift 测试通过，Release 构建通过
+- 十动作桌面轮播已启动，等待 Maxwell 完成实际比例、切换节奏、视线跟随和交互打断验收
+
+## v0.1.14 · 2026-07-30 · 五百首轮动作包全部通过
+
+### Changed
+- Maxwell 已确认单爪舔舐版 `groom` v2 通过
+- `groom` 从待复核进入 `approved-master`，五百首轮十项动作全部通过并锁定
+- 下一阶段从动作候选制作转为把获批母版接入五百预览家庭包
+
+### Verification
+- `groom` v2 的用户验收记录写入 `qa/user-acceptance-v2.json`
+- 动作请求、自审、动作映射和联合审核清单均已更新为 `approved`
+- `groom` v1 的换爪反馈、v2 源图后半段失败和最终完整帧选择策略继续保留
+
+## v0.1.13 · 2026-07-30 · 联合审核结果与 groom 单爪返工
+
+### Changed
+- Maxwell 已通过 `idle`、`disappointed`、`beg`、`inspect` 和 16 方向 `look-at`，加上此前定稿的 `run`、`sleep`、`greet` 与 `jump`，九项动作进入锁定状态
+- `groom` 从舔爪洗脸改为只反复舔同一只前爪，不再包含擦脸或交换爪子的语义
+- `groom` v2 只选择源图第 0 至 3 张完整身体帧，并按 `0,1,2,3,3,2,1,0` 往返播放
+
+### Fixed
+- 拒绝 `groom` v1 的前爪交换问题
+- v2 生成源后半段仍在擦脸时换爪，因此没有把整行误标为通过；最终候选删除后半段并保留同一活动前爪
+
+### Verification
+- `groom` v2 共 8 张 192 × 208 RGBA 帧，非空、边缘裁切和组件检查通过
+- 逐帧视觉检查确认画面左侧前爪始终活动，另一只前爪始终支撑，没有擦脸动作
+- 相邻帧 RMS 为 49.6575、69.9692、64.5367、0、64.5367、69.9692、49.6575、0，首尾接缝 RMS 为 0
+- 最终帧只做完整身体帧选择与重排，没有插值、切肢体、局部形变或骨骼
+
+## v0.1.12 · 2026-07-30 · 五百 Codex Pet 动作联合审核包
+
+### Added
+- 五条 8 帧完整身体动作候选：`idle`、`disappointed`、`beg`、`groom` 和 `inspect`
+- 统一联合审核包：120pt 动图、逐帧接触表、16 方向注视表、机械检查结果与动作级自审
+- `inspect` 三轮源图修复记录，保留中央过渡缺失、尾巴换侧和双侧尾巴等失败证据
+
+### Changed
+- `idle`、`failed→disappointed`、`waiting→beg`、`running→groom`、`review→inspect` 与 `look-at` 从制作中进入待 Maxwell 联合审核
+- `inspect` 在两次尾巴锁定重试失败后改用完整身体帧选择，按右看、回中、左看、回中的顺序重排，不使用插值、切肢体或局部修图
+
+### Verification
+- 五条时间动作均为 8 张 192 × 208 RGBA 帧，完成非空、边缘裁切、组件提取与 120pt 预览检查
+- `idle`、`beg`、`groom` 和 `inspect` 的首尾连续性完成复核；`disappointed` 按单次播放验收，不把 GIF 回环接缝作为产品闸门
+- 16 方向注视复用 Hatch Pet v2 已通过图集校验、色键去边、方向盲测、连续性和独立视觉检查的现有结果
+- `run`、`sleep`、`greet` 和 `jump` 保持已通过并锁定，本轮没有重新生成
+
+## v0.1.11 · 2026-07-30 · Hatch Pet 统一动作生产路线
+
+### Added
+- ADR-036：以 Hatch Pet v2 包作为五百 canonical 身份、固定动作关键姿势和 16 方向视线基线
+- `hatch-pet-action-pack-v1`：Codex 固定图集与 PetsDesk 可变帧母版的双层动作计划
+- Codex 状态到 PetsDesk 陪伴行为的映射：`greet`、`jump`、`disappointed`、`beg`、`groom`、`inspect` 与 `look-at`
+
+### Changed
+- 后续每次只完善一条完整身体动作行，PetsDesk 母版不受 Codex 固定行帧数限制
+- 骨骼、切腿、局部肢体绑定、光流和自动补间不再进入 Maxwell 家庭包候选
+- 原 `codex-pet-v0` 保留为不可覆盖基线，新版本和高帧母版在独立目录演进
+
+### Removed
+- 从当前开发机卸载 Blender 5.2.0，并清除只用于 ADR-033 诊断的 `rife-ncnn-vulkan` 临时目录和 Blender 安装缓存
+- 仓库内 `.blend`、失败帧、工具脚本和 ADR 证据继续保留，不从项目历史删除
+
+### Verification
+- 原 Hatch Pet v2 包的九个标准动作行、16 方向视线、图集校验和最终视觉 QA 均已存在
+- `action-map.json` 明确记录每个固定状态的 PetsDesk 语义、目标帧数、播放方式和当前状态
+- Maxwell 明确同意重新解释 agent 状态，并要求后续统一使用 Hatch Pet 方案
+- Maxwell 已查看 120pt 桌面预览并通过五百 8 帧 `greet` 动作，原 4 帧抬爪行完成首个高帧母版升级
+- Maxwell 已查看 120pt 桌面预览并通过五百 8 帧 `jump` 动作，完整保留蓄力、腾空、下降和落地轨迹
+- 卸载后已确认 `blender` 命令、Blender.app、Homebrew Cask 目录和项目专用 RIFE 临时目录均不存在；`ffmpeg` 与 Python 等通用依赖保留
+
+## v0.1.10 · 2026-07-30 · 五百首个正式奔跑动作与睡觉姿势
+
+### Added
+- 将 Maxwell 选定的 16 帧首尾修复版定稿为五百 `run`，并以统一变换归一化到 720 × 614 公共画布
+- `prepare_wubai_selected_run.py`：保留源相位、顺序和空间偏移，只做公共画布与显示尺度接入
+- 将 Maxwell 通过的睡觉姿势锚点定稿为 `sleep_00.png`，并由 `prepare_wubai_selected_sleep.py` 确定性接入公共画布
+- ADR-035：记录用户视觉选择优先于单一时间均匀性指标的有界例外
+
+### Changed
+- 五百预览包增加 `run` 能力与 16 帧动画，约 16.67 FPS、960 毫秒循环、115pt/s 基准速度
+- `sleep` 不再回退到坐姿，改用完整睡觉姿势锚点并保留运行时轻微呼吸
+- v2 的相位跨度不均从淘汰条件改为已接受警告；v4 连续运动模板保留为研究资产，不再等待验收
+- 完整慢走路线仍未获批，正式 `run` 不替代 `walk`
+
+### Verification
+- 16 张正式帧均为 720 × 614 RGBA，未触碰画布边缘
+- 正式帧保留选定源的完整顺序，没有生成、插值、删帧或重排
+- Maxwell 在并排比较后明确选择 v2 首尾修复版并同意定稿
+- Maxwell 查看 120pt 桌面预览后明确通过睡觉姿势锚点
+
 ## v0.1.9 · 2026-07-29 · 停止五百照片式骨骼慢走路线
 
 ### Changed

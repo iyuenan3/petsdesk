@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "asset": "wubai-greet-v1",
+  "verdict": "approved",
+  "deterministicChecks": {
+    "frameCount": "pass",
+    "canvas": "pass",
+    "nonEmptyFrames": "pass",
+    "edgeClipping": "pass",
+    "componentInspection": "pass",
+    "stableScaleExtraction": "pass-with-stable-slots"
+  },
+  "visualChecks": {
+    "identity": "pass",
+    "completeBodies": "pass",
+    "greetingSemantics": "pass",
+    "firstLastContinuity": "pass",
+    "phaseUniformity": "warning"
+  },
+  "metrics": {
+    "fps": 10,
+    "frames": 8,
+    "adjacentRms": [
+      114.3634,
+      131.6222,
+      75.2293,
+      91.8623,
+      119.0346,
+      118.8668,
+      110.3582,
+      62.7646
+    ],
+    "seamRms": 62.7646
+  },
+  "warning": "中段相邻变化不完全均匀，已由 Maxwell 在 120pt GIF 中复核并接受。",
+  "reviewMedia": {
+    "runtimeGif": "wubai-greet-v1-120pt-retina.gif",
+    "contactSheet": "wubai-greet-v1-contact-sheet.png"
+  }
+}

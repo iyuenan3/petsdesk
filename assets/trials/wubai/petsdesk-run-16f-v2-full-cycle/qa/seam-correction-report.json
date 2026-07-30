@@ -1,0 +1,220 @@
+{
+  "ok": true,
+  "method": "distributed cyclic anchor correction without duplicated or blended phases",
+  "edge_frames": [],
+  "target_anchor": {
+    "center_x": 96.5,
+    "baseline": 157
+  },
+  "corrections": {
+    "14": {
+      "scale_multiplier": 1.01759,
+      "baseline": 157
+    },
+    "15": {
+      "scale_multiplier": 1.03518,
+      "baseline": 157
+    },
+    "01": {
+      "translation": [
+        0,
+        1
+      ],
+      "baseline": 157
+    }
+  },
+  "before": {
+    "frames": {
+      "14": {
+        "bbox": [
+          22,
+          70,
+          170,
+          155
+        ],
+        "size": [
+          148,
+          85
+        ],
+        "center": [
+          96.0,
+          112.5
+        ],
+        "baseline": 155
+      },
+      "15": {
+        "bbox": [
+          22,
+          72,
+          170,
+          154
+        ],
+        "size": [
+          148,
+          82
+        ],
+        "center": [
+          96.0,
+          113.0
+        ],
+        "baseline": 154
+      },
+      "0": {
+        "bbox": [
+          20,
+          72,
+          173,
+          157
+        ],
+        "size": [
+          153,
+          85
+        ],
+        "center": [
+          96.5,
+          114.5
+        ],
+        "baseline": 157
+      },
+      "1": {
+        "bbox": [
+          19,
+          53,
+          173,
+          156
+        ],
+        "size": [
+          154,
+          103
+        ],
+        "center": [
+          96.0,
+          104.5
+        ],
+        "baseline": 156
+      }
+    },
+    "continuity": {
+      "adjacent_pixel_difference_mean": 21.64,
+      "adjacent_pixel_difference_max": 35.02,
+      "adjacent_pixel_differences": [
+        19.95,
+        19.66,
+        17.79,
+        27.87,
+        20.27,
+        35.02,
+        14.18,
+        28.81,
+        26.94,
+        19.98,
+        16.75,
+        30.03,
+        17.79,
+        27.05,
+        12.07,
+        12.14
+      ],
+      "loop_seam_difference": 12.14,
+      "adjacent_area_ratio_mean": 1.057,
+      "adjacent_area_ratio_max": 1.199
+    }
+  },
+  "after": {
+    "frames": {
+      "14": {
+        "bbox": [
+          21,
+          71,
+          172,
+          157
+        ],
+        "size": [
+          151,
+          86
+        ],
+        "center": [
+          96.5,
+          114.0
+        ],
+        "baseline": 157
+      },
+      "15": {
+        "bbox": [
+          20,
+          72,
+          173,
+          157
+        ],
+        "size": [
+          153,
+          85
+        ],
+        "center": [
+          96.5,
+          114.5
+        ],
+        "baseline": 157
+      },
+      "0": {
+        "bbox": [
+          20,
+          72,
+          173,
+          157
+        ],
+        "size": [
+          153,
+          85
+        ],
+        "center": [
+          96.5,
+          114.5
+        ],
+        "baseline": 157
+      },
+      "1": {
+        "bbox": [
+          19,
+          54,
+          173,
+          157
+        ],
+        "size": [
+          154,
+          103
+        ],
+        "center": [
+          96.0,
+          105.5
+        ],
+        "baseline": 157
+      }
+    },
+    "continuity": {
+      "adjacent_pixel_difference_mean": 21.62,
+      "adjacent_pixel_difference_max": 35.02,
+      "adjacent_pixel_differences": [
+        19.32,
+        19.85,
+        17.79,
+        27.87,
+        20.27,
+        35.02,
+        14.18,
+        28.81,
+        26.94,
+        19.98,
+        16.75,
+        30.03,
+        17.79,
+        27.66,
+        12.63,
+        11.1
+      ],
+      "loop_seam_difference": 11.1,
+      "adjacent_area_ratio_mean": 1.06,
+      "adjacent_area_ratio_max": 1.161
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "chroma_key": {
+    "hex": "#00FFFF",
+    "rgb": [
+      0,
+      255,
+      255
+    ],
+    "threshold": 96.0
+  },
+  "rows": [
+    {
+      "state": "failed",
+      "frames": [
+        "<repo>/assets/trials/wubai/codex-pet-v0/qa/rows/failed/frames/failed/00.png",
+        "<repo>/assets/trials/wubai/codex-pet-v0/qa/rows/failed/frames/failed/01.png",
+        "<repo>/assets/trials/wubai/codex-pet-v0/qa/rows/failed/frames/failed/02.png",
+        "<repo>/assets/trials/wubai/codex-pet-v0/qa/rows/failed/frames/failed/03.png",
+        "<repo>/assets/trials/wubai/codex-pet-v0/qa/rows/failed/frames/failed/04.png",
+        "<repo>/assets/trials/wubai/codex-pet-v0/qa/rows/failed/frames/failed/05.png",
+        "<repo>/assets/trials/wubai/codex-pet-v0/qa/rows/failed/frames/failed/06.png",
+        "<repo>/assets/trials/wubai/codex-pet-v0/qa/rows/failed/frames/failed/07.png"
+      ],
+      "method": "components"
+    }
+  ]
+}

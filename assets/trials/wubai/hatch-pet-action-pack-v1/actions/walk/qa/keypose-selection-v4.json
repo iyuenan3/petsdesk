@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "wubai-walk-v4-keypose-selection",
+  "status": "selected",
+  "candidates": {
+    "A": {
+      "source": "../generated/walk-v4-keyposes-a-source.png",
+      "contactSheet": "v4-key-a/wubai-walk-v4-key-a-contact-sheet.png",
+      "adjacentRms": [
+        127.9419,
+        105.6007,
+        132.5638,
+        148.4475,
+        132.2079,
+        121.3747
+      ],
+      "visual": "腿序更清楚，水平尾巴和慢走姿态更自然，K5 到 K0 可连续。",
+      "warning": "生成 worker 认为 K5 靠近右侧边缘，确定性完整轮廓提取后未发现最终裁切。"
+    },
+    "B": {
+      "source": "../generated/walk-v4-keyposes-b-source.png",
+      "contactSheet": "v4-key-b/wubai-walk-v4-key-b-contact-sheet.png",
+      "adjacentRms": [
+        146.0567,
+        120.618,
+        126.8505,
+        136.1705,
+        124.5697,
+        136.5969
+      ],
+      "visual": "体型稳定，但竖尾突兀，多组腿部姿势过于接近，相位辨识度不足。"
+    }
+  },
+  "selected": "A",
+  "selectedSource": "../generated/walk-v4-keyposes-a-source.png",
+  "reason": "A 的六个关键相位和腿序更可读，适合作为两组完整身体中间相位的端点。独立视觉 QA 同样选择 A。"
+}

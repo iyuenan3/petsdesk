@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "pet": "wubai",
+  "sourceHatchPack": "../codex-pet-v0",
+  "strategy": "hatch-pet-whole-body-rows-with-variable-frame-petsdesk-masters",
+  "rules": {
+    "preserveSourcePack": true,
+    "oneActionAtATime": true,
+    "wholeBodyFramesOnly": true,
+    "allowSkeletonRigging": false,
+    "allowLimbCompositing": false,
+    "allowOpticalFlowFinalFrames": false,
+    "allowProgrammaticMicroMotion": true
+  },
+  "actions": [
+    {
+      "hatchStates": ["idle"],
+      "petsdeskAction": "idle",
+      "meaning": "安静呼吸、眨眼和轻微观察",
+      "codexFrames": 6,
+      "masterFrames": 8,
+      "masterFps": 4,
+      "loop": true,
+      "status": "approved-master",
+      "masterSource": "actions/idle/frames/idle"
+    },
+    {
+      "hatchStates": ["running-right", "running-left"],
+      "petsdeskAction": "run",
+      "meaning": "有方向的桌面奔跑",
+      "codexFrames": 8,
+      "masterFrames": 16,
+      "masterFps": 16.6666666667,
+      "loop": true,
+      "status": "approved-master",
+      "masterSource": "../petsdesk-run-16f-v2-full-cycle/frames-seam-fixed"
+    },
+    {
+      "hatchStates": [],
+      "petsdeskAction": "walk",
+      "meaning": "有方向的慢速桌面行走",
+      "masterFrames": 13,
+      "masterFps": 12,
+      "loop": true,
+      "status": "motion-approved-style-rework-in-progress",
+      "assetStage": "motion-locked-final-style-pending",
+      "masterSource": "actions/walk/frames/walk-v5-video-cycle-refined"
+    },
+    {
+      "hatchStates": ["waving"],
+      "petsdeskAction": "greet",
+      "meaning": "抬爪打招呼或主动吸引注意",
+      "codexFrames": 4,
+      "masterFrames": 8,
+      "masterFps": 10,
+      "loop": false,
+      "status": "approved-master",
+      "masterSource": "actions/waving/frames/waving"
+    },
+    {
+      "hatchStates": ["jumping"],
+      "petsdeskAction": "jump",
+      "meaning": "原地或小范围纵向跳跃",
+      "codexFrames": 5,
+      "masterFrames": 8,
+      "masterFps": 10,
+      "loop": false,
+      "status": "approved-master",
+      "masterSource": "actions/jumping/frames/jumping"
+    },
+    {
+      "hatchStates": ["failed"],
+      "petsdeskAction": "disappointed",
+      "meaning": "扑空或没有得到零食后的短暂失落",
+      "codexFrames": 8,
+      "masterFrames": 8,
+      "masterFps": 8,
+      "loop": false,
+      "status": "approved-master",
+      "masterSource": "actions/failed/frames/failed"
+    },
+    {
+      "hatchStates": ["waiting"],
+      "petsdeskAction": "beg",
+      "meaning": "讨零食、求摸或邀请玩耍",
+      "codexFrames": 6,
+      "masterFrames": 8,
+      "masterFps": 8,
+      "loop": true,
+      "status": "approved-master",
+      "masterSource": "actions/waiting/frames/waiting"
+    },
+    {
+      "hatchStates": ["running"],
+      "petsdeskAction": "groom",
+      "meaning": "专注反复舔同一只前爪，不交换爪子",
+      "codexFrames": 6,
+      "masterFrames": 8,
+      "masterFps": 8,
+      "loop": true,
+      "status": "approved-master",
+      "masterSource": "actions/running/frames/running-v2"
+    },
+    {
+      "hatchStates": ["review"],
+      "petsdeskAction": "inspect",
+      "meaning": "观察鼠标、歪头或巡视桌面",
+      "codexFrames": 6,
+      "masterFrames": 8,
+      "masterFps": 8,
+      "loop": true,
+      "status": "approved-master",
+      "masterSource": "actions/review/frames/review"
+    },
+    {
+      "hatchStates": ["look-row-9", "look-row-10"],
+      "petsdeskAction": "look-at",
+      "meaning": "根据鼠标、道具或窗口目标转动视线",
+      "codexFrames": 16,
+      "masterFrames": 16,
+      "playback": "target-driven",
+      "status": "approved-master",
+      "masterSource": "actions/look-at/qa/wubai-look-at-v1.png"
+    },
+    {
+      "hatchStates": [],
+      "petsdeskAction": "sleep",
+      "meaning": "蜷睡并由程序驱动轻微呼吸",
+      "masterFrames": 1,
+      "loop": true,
+      "status": "approved-master",
+      "masterSource": "../sleep-anchor-v1/sleep-anchor-v1.png"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "auditedAt": "2026-07-30",
+  "goal": "把 Codex 宠物动作包中的全部动作精细化，逐项完成内部视觉审核，最后一次性交给 Maxwell 审核；当前先完成五百 walk 慢走动作。",
+  "overallStatus": "awaiting-user-review",
+  "requirements": [
+    {
+      "requirement": "全部动作均有精细化母版或已批准锚点",
+      "status": "proven",
+      "evidence": [
+        "../action-map.json",
+        "manifest.json"
+      ],
+      "note": "动作映射包含 11 项，原 10 项已批准，walk v4 为 18 帧内部通过候选。"
+    },
+    {
+      "requirement": "每项动作完成内部视觉审核",
+      "status": "proven",
+      "evidence": [
+        "final-visual-qa.json",
+        "../actions/walk/qa/self-review-v4.json"
+      ],
+      "note": "独立视觉总审对 11 项全部给出 pass，没有返修动作。"
+    },
+    {
+      "requirement": "最终一次性联合审核材料完整",
+      "status": "proven",
+      "evidence": [
+        "README.md",
+        "manifest.json",
+        "verify_bundle.py"
+      ],
+      "note": "11 项审核媒体、帧表、哈希、播放信息和审核来源已汇总，验证器返回 ok。"
+    },
+    {
+      "requirement": "Maxwell 完成最终联合审核",
+      "status": "pending",
+      "evidence": [
+        "../actions/walk/action-request.json"
+      ],
+      "note": "原 10 项已有 Maxwell 通过记录，新增 walk 尚未收到通过或返修结论。"
+    }
+  ],
+  "remainingDecision": {
+    "action": "walk",
+    "candidate": "11-walk.gif",
+    "question": "通过，或指出需要返修的具体动作区间。"
+  },
+  "goalMayBeCompleted": false,
+  "supersededAt": "2026-07-30",
+  "supersededReason": "Maxwell rejected walk v4; current audit is completion-audit-v5-motion-proof.json"
+}

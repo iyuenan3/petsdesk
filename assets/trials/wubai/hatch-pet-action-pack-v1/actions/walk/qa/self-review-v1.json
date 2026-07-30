@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "wubai-walk-v1-internal-review",
+  "status": "rejected",
+  "source": "../generated/walk-master-v1-source.png",
+  "outputs": {
+    "runtimeGif": "walk-v1/wubai-walk-v1-120pt-retina.gif",
+    "contactSheet": "walk-v1/wubai-walk-v1-contact-sheet.png",
+    "extractionReport": "extraction/extraction-report.json"
+  },
+  "mechanicalChecks": {
+    "foregroundComponents": 16,
+    "poseGroups": 16,
+    "edgeFrames": [],
+    "adjacentAreaRatioMax": 1.22,
+    "loopSeamDifference": 41.0
+  },
+  "visualChecks": {
+    "completeBodies": "pass",
+    "cropping": "pass after complete-component extraction",
+    "obviousAnatomyDefect": "pass",
+    "fourBeatGaitContinuity": "fail",
+    "nearFarLimbOcclusion": "fail",
+    "uniformTemporalSpacing": "fail",
+    "loopContinuity": "fail"
+  },
+  "reason": "16 个姿势完整，但四肢相位更像独立走路姿势集合。近远腿遮挡和肩胯带动不连续，第 15 帧到第 0 帧的变化为整圈最大，且相邻面积比达到 1.22。",
+  "nextPrompt": "../prompts/walk-master-v2.md"
+}

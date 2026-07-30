@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "source": "generated/walk-v4-inbetweens-one-third-v1-rejected.png",
+  "status": "rejected-internal-review",
+  "passed": [
+    "six distinct one-third-phase poses",
+    "stable full-body identity and torso proportions",
+    "right-facing walk direction",
+    "flat cyan background"
+  ],
+  "failed": [
+    "A5 extended front paw is too close to the right canvas edge",
+    "outer canvas padding is insufficient for reliable extraction"
+  ],
+  "retryStrategy": [
+    "render the entire six-pose family approximately 15 percent smaller",
+    "reserve at least 10 percent empty cyan padding at both outer canvas edges",
+    "require visible cyan clearance after the complete A5 front paw"
+  ]
+}

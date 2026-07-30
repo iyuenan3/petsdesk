@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "name": "wubai-greet-v1",
+  "frameCount": 8,
+  "fps": 10.0,
+  "durationMs": 100,
+  "canvas": [
+    192,
+    208
+  ],
+  "unionBounds": [
+    25,
+    5,
+    167,
+    203
+  ],
+  "adjacentRms": [
+    114.3634,
+    131.6222,
+    75.2293,
+    91.8623,
+    119.0346,
+    118.8668,
+    110.3582,
+    62.7646
+  ],
+  "seamRms": 62.7646,
+  "outputs": {
+    "fullGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/qa/wubai-greet-v1.gif",
+    "runtimeGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/qa/wubai-greet-v1-120pt-retina.gif",
+    "contactSheet": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/qa/wubai-greet-v1-contact-sheet.png"
+  }
+}

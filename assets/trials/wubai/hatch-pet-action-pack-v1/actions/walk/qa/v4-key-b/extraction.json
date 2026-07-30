@@ -1,0 +1,125 @@
+{
+  "ok": true,
+  "sources": [
+    "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v4-keyposes-b-source.png"
+  ],
+  "families": 1,
+  "frameCount": 6,
+  "order": [
+    "K0",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+  ],
+  "frameSize": [
+    192,
+    208
+  ],
+  "edgeFrames": [],
+  "registration": {
+    "familyScaleFactors": [
+      1.0
+    ],
+    "sharedScale": 0.546547,
+    "placements": [
+      {
+        "family": 0,
+        "pose": 0,
+        "sourceSize": [
+          333,
+          258
+        ],
+        "targetSize": [
+          182,
+          141
+        ],
+        "targetPosition": [
+          5,
+          57
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 1,
+        "sourceSize": [
+          300,
+          249
+        ],
+        "targetSize": [
+          164,
+          136
+        ],
+        "targetPosition": [
+          14,
+          62
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 2,
+        "sourceSize": [
+          307,
+          244
+        ],
+        "targetSize": [
+          168,
+          133
+        ],
+        "targetPosition": [
+          12,
+          65
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 3,
+        "sourceSize": [
+          309,
+          244
+        ],
+        "targetSize": [
+          169,
+          133
+        ],
+        "targetPosition": [
+          12,
+          65
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 4,
+        "sourceSize": [
+          284,
+          246
+        ],
+        "targetSize": [
+          155,
+          134
+        ],
+        "targetPosition": [
+          18,
+          64
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 5,
+        "sourceSize": [
+          309,
+          259
+        ],
+        "targetSize": [
+          169,
+          142
+        ],
+        "targetPosition": [
+          12,
+          56
+        ]
+      }
+    ]
+  }
+}

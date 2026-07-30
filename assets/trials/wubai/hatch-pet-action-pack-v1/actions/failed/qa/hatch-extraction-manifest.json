@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "source": "../generated/failed-master-v1-source.png",
+  "actionState": "failed",
+  "extractionProfile": "hatch-pet-stable-slots-8-frame",
+  "hatchStateAliasUsedForFrameCount": "running-right",
+  "chromaKey": {
+    "hex": "#00FFFF",
+    "threshold": 96
+  },
+  "method": "stable-slots",
+  "frames": [
+    "../frames/failed/00.png",
+    "../frames/failed/01.png",
+    "../frames/failed/02.png",
+    "../frames/failed/03.png",
+    "../frames/failed/04.png",
+    "../frames/failed/05.png",
+    "../frames/failed/06.png",
+    "../frames/failed/07.png"
+  ],
+  "note": "自动组件拟合会把后半段低伏姿势单独放大，最终改用共享视口 stable-slots 保留原图中的统一体型、支撑关系和身体下沉轨迹。"
+}

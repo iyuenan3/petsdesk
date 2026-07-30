@@ -1,0 +1,142 @@
+{
+  "ok": true,
+  "frames_root": "<repo>/assets/trials/wubai/petsdesk-run-16f-v1/frames/midpoints-extracted",
+  "states": [
+    "running-right"
+  ],
+  "errors": [],
+  "warnings": [],
+  "rows": [
+    {
+      "state": "running-right",
+      "expected_frames": 8,
+      "actual_frames": 8,
+      "extraction_method": "components",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "frames": [
+        {
+          "index": 0,
+          "file": "<repo>/assets/trials/wubai/petsdesk-run-16f-v1/frames/midpoints-extracted/running-right/00.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 12263,
+          "bbox": [
+            5,
+            40,
+            187,
+            167
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 257
+        },
+        {
+          "index": 1,
+          "file": "<repo>/assets/trials/wubai/petsdesk-run-16f-v1/frames/midpoints-extracted/running-right/01.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 13674,
+          "bbox": [
+            5,
+            33,
+            187,
+            175
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 292
+        },
+        {
+          "index": 2,
+          "file": "<repo>/assets/trials/wubai/petsdesk-run-16f-v1/frames/midpoints-extracted/running-right/02.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 12591,
+          "bbox": [
+            5,
+            37,
+            187,
+            171
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 270
+        },
+        {
+          "index": 3,
+          "file": "<repo>/assets/trials/wubai/petsdesk-run-16f-v1/frames/midpoints-extracted/running-right/03.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 10561,
+          "bbox": [
+            5,
+            48,
+            187,
+            159
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 246
+        },
+        {
+          "index": 4,
+          "file": "<repo>/assets/trials/wubai/petsdesk-run-16f-v1/frames/midpoints-extracted/running-right/04.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 16173,
+          "bbox": [
+            5,
+            13,
+            187,
+            194
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 321
+        },
+        {
+          "index": 5,
+          "file": "<repo>/assets/trials/wubai/petsdesk-run-16f-v1/frames/midpoints-extracted/running-right/05.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 14914,
+          "bbox": [
+            5,
+            21,
+            187,
+            186
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 329
+        },
+        {
+          "index": 6,
+          "file": "<repo>/assets/trials/wubai/petsdesk-run-16f-v1/frames/midpoints-extracted/running-right/06.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 14469,
+          "bbox": [
+            5,
+            26,
+            187,
+            182
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 348
+        },
+        {
+          "index": 7,
+          "file": "<repo>/assets/trials/wubai/petsdesk-run-16f-v1/frames/midpoints-extracted/running-right/07.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 17651,
+          "bbox": [
+            5,
+            5,
+            187,
+            202
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 378
+        }
+      ]
+    }
+  ]
+}

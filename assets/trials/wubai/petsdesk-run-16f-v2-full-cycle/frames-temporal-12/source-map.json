@@ -1,0 +1,18 @@
+{
+  "source_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "frame_duration_ms": 80,
+  "cycle_duration_ms": 960
+}

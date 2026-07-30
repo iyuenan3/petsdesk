@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "asset": "wubai-idle-v1",
+  "verdict": "approved",
+  "deterministicChecks": {
+    "frameCount": "pass",
+    "canvas": "pass",
+    "nonEmptyFrames": "pass",
+    "edgeClipping": "pass",
+    "componentInspection": "pass",
+    "baselineStability": "pass"
+  },
+  "visualChecks": {
+    "identity": "pass",
+    "completeBodies": "pass",
+    "idleSemantics": "pass",
+    "fullBlink": "pass",
+    "lowDistractionMotion": "pass-with-warning",
+    "firstLastContinuity": "pass",
+    "phaseUniformity": "pass"
+  },
+  "metrics": {
+    "fps": 4,
+    "frames": 8,
+    "adjacentRms": [
+      48.3949,
+      44.4553,
+      43.8937,
+      54.3524,
+      76.9151,
+      74.4038,
+      52.8361,
+      59.0659
+    ],
+    "seamRms": 59.0659
+  },
+  "warning": "第 6 帧的侧向观察比纯呼吸和眨眼更明显，但支撑点、尺度和整体坐姿保持稳定，仍未漂移到 inspect 语义。留给 Maxwell 在联合审核中判断注意力强度是否合适。",
+  "reviewMedia": {
+    "runtimeGif": "wubai-idle-v1-120pt-retina.gif",
+    "contactSheet": "wubai-idle-v1-contact-sheet.png"
+  }
+}

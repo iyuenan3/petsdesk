@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "action": "inspect",
+  "attempts": [
+    {
+      "source": "../generated/review-master-v1-source.png",
+      "verdict": "usable-after-whole-frame-selection",
+      "issue": "原始顺序在画面右视和左视之间缺少回中姿势",
+      "retainedProperty": "尾巴全程位于画面右侧"
+    },
+    {
+      "source": "../generated/review-master-v2-source.png",
+      "verdict": "rejected",
+      "issue": "回中过渡已经出现，但尾巴在左视阶段换到画面左侧"
+    },
+    {
+      "source": "../generated/review-master-v3-failed-source.png",
+      "verdict": "rejected",
+      "issue": "明确要求尾巴锁在画面右侧后仍然换侧，末帧还出现双侧尾巴"
+    }
+  ],
+  "finalStrategy": "从 v1 只选择完整身体帧，并重复回中姿势形成连续时间顺序",
+  "forbiddenRepairsNotUsed": [
+    "interpolation",
+    "limb compositing",
+    "local deformation",
+    "tail repainting"
+  ]
+}

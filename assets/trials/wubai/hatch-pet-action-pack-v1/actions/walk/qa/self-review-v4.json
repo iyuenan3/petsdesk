@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "wubai-walk-v4-internal-review",
+  "status": "pass-needs-user-review",
+  "outputs": {
+    "selectedRuntimeGif": "walk-v4-targeted/wubai-walk-v4-targeted-120pt-retina.gif",
+    "selectedFullGif": "walk-v4-targeted/wubai-walk-v4-targeted.gif",
+    "selectedContactSheet": "walk-v4-targeted/wubai-walk-v4-targeted-contact-sheet.png",
+    "selectedAssemblyReport": "walk-v4-targeted/assembly.json",
+    "comparisonRuntimeGif": "walk-v4/wubai-walk-v4-120pt-retina.gif",
+    "comparisonFullGif": "walk-v4/wubai-walk-v4.gif",
+    "comparisonContactSheet": "walk-v4/wubai-walk-v4-contact-sheet.png"
+  },
+  "playback": {
+    "frameCount": 18,
+    "fps": 9,
+    "frameDurationMs": 111,
+    "cycleDurationMs": 2000
+  },
+  "mechanicalChecks": {
+    "poseFamilies": 4,
+    "completeFrames": 18,
+    "edgeFrames": [],
+    "adjacentRmsMin": 94.7261,
+    "adjacentRmsMax": 128.9198,
+    "adjacentRmsMean": 113.0038,
+    "adjacentRmsSpread": 34.1937,
+    "adjacentRmsMaxMinRatio": 1.361,
+    "loopSeamRms": 125.8737
+  },
+  "comparisonToUntargetedV4": {
+    "adjacentRmsSpread": {
+      "untargeted": 54.9348,
+      "selected": 34.1937
+    },
+    "adjacentRmsMaxMinRatio": {
+      "untargeted": 1.744,
+      "selected": 1.361
+    }
+  },
+  "visualChecks": {
+    "completeBodies": "pass",
+    "cropping": "pass",
+    "torsoLengthStability": "pass",
+    "chestAndBellyVolumeStability": "pass",
+    "slowWalkRead": "pass",
+    "limbPhaseContinuity": "pass",
+    "uniformTemporalSpacing": "pass",
+    "loopContinuity": "pass",
+    "textureConsistency": "minor-variation"
+  },
+  "visualQa": {
+    "verdict": "pass",
+    "note": "The selected targeted version has more even foreleg progression around F1-F3 and F4-F6. F10-F12 retains a stable torso and center of mass. No visible pause, pose pop or loop rebound remained in independent visual review."
+  }
+}

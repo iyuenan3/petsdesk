@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "asset": "sleep-anchor-v1",
+  "reviewedPreview": "120pt-review.png",
+  "reviewedAt": "2026-07-30",
+  "reviewer": "Maxwell",
+  "decision": "approved",
+  "scope": [
+    "identity",
+    "sleeping-pose",
+    "body-proportions",
+    "120pt-desktop-readability"
+  ],
+  "note": "这张通过"
+}

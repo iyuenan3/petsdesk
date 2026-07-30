@@ -1,0 +1,336 @@
+{
+  "ok": true,
+  "source": "<repo>/assets/trials/wubai/petsdesk-run-16f-v3-uniform-phase/generated/full-cycle-source.png",
+  "source_size": [
+    1774,
+    887
+  ],
+  "foreground_components": 14,
+  "extraction_method": "2x8 occupancy-valley grid",
+  "pose_groups": 16,
+  "frame_size": [
+    192,
+    208
+  ],
+  "frame_duration_ms": 60,
+  "cycle_duration_ms": 960,
+  "edge_frames": [],
+  "registration": {
+    "shared_scale": 0.6691176470588235,
+    "placements": [
+      {
+        "index": 0,
+        "source_bbox": [
+          1,
+          182,
+          228,
+          321
+        ],
+        "source_center_y_offset": -17.5,
+        "target_position": [
+          20,
+          46
+        ],
+        "target_size": [
+          152,
+          93
+        ]
+      },
+      {
+        "index": 1,
+        "source_bbox": [
+          229,
+          195,
+          441,
+          340
+        ],
+        "source_center_y_offset": -1.5,
+        "target_position": [
+          25,
+          54
+        ],
+        "target_size": [
+          142,
+          97
+        ]
+      },
+      {
+        "index": 2,
+        "source_bbox": [
+          441,
+          195,
+          657,
+          340
+        ],
+        "source_center_y_offset": -1.5,
+        "target_position": [
+          24,
+          54
+        ],
+        "target_size": [
+          145,
+          97
+        ]
+      },
+      {
+        "index": 3,
+        "source_bbox": [
+          658,
+          203,
+          871,
+          341
+        ],
+        "source_center_y_offset": 3.0,
+        "target_position": [
+          24,
+          60
+        ],
+        "target_size": [
+          143,
+          92
+        ]
+      },
+      {
+        "index": 4,
+        "source_bbox": [
+          894,
+          199,
+          1127,
+          342
+        ],
+        "source_center_y_offset": 1.5,
+        "target_position": [
+          18,
+          57
+        ],
+        "target_size": [
+          156,
+          96
+        ]
+      },
+      {
+        "index": 5,
+        "source_bbox": [
+          1132,
+          196,
+          1384,
+          317
+        ],
+        "source_center_y_offset": -12.5,
+        "target_position": [
+          12,
+          55
+        ],
+        "target_size": [
+          169,
+          81
+        ]
+      },
+      {
+        "index": 6,
+        "source_bbox": [
+          1384,
+          209,
+          1564,
+          341
+        ],
+        "source_center_y_offset": 6.0,
+        "target_position": [
+          36,
+          64
+        ],
+        "target_size": [
+          120,
+          88
+        ]
+      },
+      {
+        "index": 7,
+        "source_bbox": [
+          1576,
+          225,
+          1774,
+          336
+        ],
+        "source_center_y_offset": 11.5,
+        "target_position": [
+          30,
+          75
+        ],
+        "target_size": [
+          132,
+          74
+        ]
+      },
+      {
+        "index": 8,
+        "source_bbox": [
+          5,
+          565,
+          246,
+          693
+        ],
+        "source_center_y_offset": -1.75,
+        "target_position": [
+          16,
+          60
+        ],
+        "target_size": [
+          161,
+          86
+        ]
+      },
+      {
+        "index": 9,
+        "source_bbox": [
+          246,
+          553,
+          518,
+          699
+        ],
+        "source_center_y_offset": -4.75,
+        "target_position": [
+          5,
+          52
+        ],
+        "target_size": [
+          182,
+          98
+        ]
+      },
+      {
+        "index": 10,
+        "source_bbox": [
+          518,
+          551,
+          695,
+          699
+        ],
+        "source_center_y_offset": -5.75,
+        "target_position": [
+          37,
+          51
+        ],
+        "target_size": [
+          118,
+          99
+        ]
+      },
+      {
+        "index": 11,
+        "source_bbox": [
+          695,
+          551,
+          894,
+          699
+        ],
+        "source_center_y_offset": -5.75,
+        "target_position": [
+          30,
+          51
+        ],
+        "target_size": [
+          133,
+          99
+        ]
+      },
+      {
+        "index": 12,
+        "source_bbox": [
+          894,
+          557,
+          1089,
+          708
+        ],
+        "source_center_y_offset": 1.75,
+        "target_position": [
+          31,
+          55
+        ],
+        "target_size": [
+          130,
+          101
+        ]
+      },
+      {
+        "index": 13,
+        "source_bbox": [
+          1091,
+          558,
+          1311,
+          708
+        ],
+        "source_center_y_offset": 2.25,
+        "target_position": [
+          22,
+          56
+        ],
+        "target_size": [
+          147,
+          100
+        ]
+      },
+      {
+        "index": 14,
+        "source_bbox": [
+          1314,
+          575,
+          1539,
+          709
+        ],
+        "source_center_y_offset": 11.25,
+        "target_position": [
+          20,
+          67
+        ],
+        "target_size": [
+          151,
+          90
+        ]
+      },
+      {
+        "index": 15,
+        "source_bbox": [
+          1541,
+          574,
+          1761,
+          708
+        ],
+        "source_center_y_offset": 10.25,
+        "target_position": [
+          22,
+          66
+        ],
+        "target_size": [
+          147,
+          90
+        ]
+      }
+    ]
+  },
+  "continuity": {
+    "adjacent_pixel_difference_mean": 21.14,
+    "adjacent_pixel_difference_max": 32.08,
+    "adjacent_pixel_differences": [
+      17.65,
+      13.0,
+      18.16,
+      27.27,
+      18.39,
+      25.57,
+      23.95,
+      30.55,
+      25.59,
+      32.08,
+      16.91,
+      15.36,
+      15.4,
+      18.03,
+      13.53,
+      26.85
+    ],
+    "loop_seam_difference": 26.85,
+    "adjacent_area_ratio_mean": 1.108,
+    "adjacent_area_ratio_max": 1.318
+  }
+}

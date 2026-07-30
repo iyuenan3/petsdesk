@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "name": "wubai-groom-v2-single-paw",
+  "frameCount": 8,
+  "fps": 8.0,
+  "durationMs": 125,
+  "canvas": [
+    192,
+    208
+  ],
+  "unionBounds": [
+    27,
+    5,
+    164,
+    203
+  ],
+  "adjacentRms": [
+    49.6575,
+    69.9692,
+    64.5367,
+    0.0,
+    64.5367,
+    69.9692,
+    49.6575,
+    0.0
+  ],
+  "seamRms": 0.0,
+  "outputs": {
+    "fullGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/running/qa/groom-v2-single-paw-selection/wubai-groom-v2-single-paw.gif",
+    "runtimeGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/running/qa/groom-v2-single-paw-selection/wubai-groom-v2-single-paw-120pt-retina.gif",
+    "contactSheet": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/running/qa/groom-v2-single-paw-selection/wubai-groom-v2-single-paw-contact-sheet.png"
+  }
+}

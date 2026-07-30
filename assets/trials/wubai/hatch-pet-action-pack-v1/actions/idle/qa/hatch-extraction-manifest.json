@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "source": "../generated/idle-master-v1-source.png",
+  "actionState": "idle",
+  "extractionProfile": "hatch-pet-components-8-frame",
+  "hatchStateAliasUsedForFrameCount": "running-right",
+  "chromaKey": {
+    "hex": "#00FFFF",
+    "threshold": 96
+  },
+  "method": "components",
+  "frames": [
+    "../frames/idle/00.png",
+    "../frames/idle/01.png",
+    "../frames/idle/02.png",
+    "../frames/idle/03.png",
+    "../frames/idle/04.png",
+    "../frames/idle/05.png",
+    "../frames/idle/06.png",
+    "../frames/idle/07.png"
+  ],
+  "note": "Hatch Pet 标准 idle 固定为 6 帧，因此变量帧母版复用同一 8 槽帧数配置。组件提取后各帧边界和基线稳定，不需要 stable-slots 修正；动作语义仍是 idle。"
+}

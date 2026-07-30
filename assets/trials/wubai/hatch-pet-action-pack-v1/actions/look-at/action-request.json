@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "wubai-look-at-v1",
+  "hatchStates": ["look-row-9", "look-row-10"],
+  "petsdeskAction": "look-at",
+  "directionCount": 16,
+  "playback": "target-driven",
+  "loop": false,
+  "status": "approved",
+  "source": "../../../codex-pet-v0/final/spritesheet-extended.webp",
+  "review": {
+    "directionSheet": "qa/wubai-look-at-v1.png",
+    "directionSemantics": "qa/direction-semantics.json",
+    "blindValidation": "qa/direction-blind-validation.json",
+    "continuity": "qa/look-continuity.json",
+    "finalVisualQa": "qa/final-visual-qa.json"
+  },
+  "qa": {
+    "required": [
+      "all four cardinal directions unmistakable",
+      "all sixteen labeled directions pass",
+      "clockwise target progression",
+      "stable seated base and identity",
+      "no whole-sprite rotation",
+      "no clipping or chroma residue",
+      "120pt readability"
+    ]
+  },
+  "userAcceptance": "qa/user-acceptance.json"
+}

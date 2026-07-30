@@ -1,0 +1,58 @@
+{
+  "row": 9,
+  "registered_source": "qa/look-row-9-registered.png",
+  "continuity": {
+    "verdict": "pass",
+    "reason": "All eight poses keep the paws, lower chest, hips, tail base, body scale, and baseline stable while the whole eyes and head advance clockwise without a visible reversal or snap."
+  },
+  "directions": [
+    {
+      "direction": "000",
+      "expected": "up",
+      "verdict": "pass",
+      "reason": "Both whole eyes aim upward and the chin lifts while the face remains frontal."
+    },
+    {
+      "direction": "022.5",
+      "expected": "up-right",
+      "verdict": "pass",
+      "reason": "The eyes and nose begin moving toward screen-right while retaining a strong upward head angle."
+    },
+    {
+      "direction": "045",
+      "expected": "up-right",
+      "verdict": "pass",
+      "reason": "The upward and screen-right cues are both visible in the eyes, muzzle, and head yaw."
+    },
+    {
+      "direction": "067.5",
+      "expected": "up-right",
+      "verdict": "pass",
+      "reason": "The face approaches the right cardinal with a smaller but still visible upward cue."
+    },
+    {
+      "direction": "090",
+      "expected": "right",
+      "verdict": "pass",
+      "reason": "The nose tip and both whole eyes sit unmistakably on the screen-right side of the head center."
+    },
+    {
+      "direction": "112.5",
+      "expected": "down-right",
+      "verdict": "pass",
+      "reason": "The head remains turned screen-right while the eyes and muzzle start descending."
+    },
+    {
+      "direction": "135",
+      "expected": "down-right",
+      "verdict": "pass",
+      "reason": "The screen-right yaw remains visible and the lowered crown, eyes, and muzzle provide a clear downward axis."
+    },
+    {
+      "direction": "157.5",
+      "expected": "down-right",
+      "verdict": "pass",
+      "reason": "The pose is one even step before down, with a subtle remaining screen-right cue and a strong downward gaze."
+    }
+  ]
+}

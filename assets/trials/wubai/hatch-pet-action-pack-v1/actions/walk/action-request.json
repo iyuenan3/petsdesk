@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "id": "wubai-walk-v5-video-motion-proof",
+  "hatchState": null,
+  "petsdeskAction": "walk",
+  "meaning": "有方向的慢速桌面行走",
+  "frameCount": 13,
+  "targetFps": 12,
+  "targetSpeedPointsPerSecond": 28,
+  "loop": true,
+  "status": "motion-approved-style-rework-in-progress",
+  "references": [
+    {
+      "path": "inputs/canonical-base.png",
+      "role": "authoritative computer-pet identity and rendering style"
+    },
+    {
+      "path": "inputs/wubai-real-standing-body-lock.jpeg",
+      "role": "authoritative standing torso length, chest depth, pelvis width and short-legged proportions"
+    },
+    {
+      "path": "inputs/wubai-real-walking.jpeg",
+      "role": "real walking posture, short stride and tail balance"
+    },
+    {
+      "path": "inputs/wubai-real-slow-walk-2026-07-30.mp4",
+      "role": "authoritative real walk timing, limb phases, weight transfer, torso stability and upright tail"
+    },
+    {
+      "path": "inputs/wubai-real-slow-walk-2026-07-30-6phase.jpg",
+      "role": "six labeled source-video phases for visual inspection"
+    },
+    {
+      "path": "inputs/muybridge-cat-walk-only.jpg",
+      "role": "public-domain feline walking biomechanics only"
+    },
+    {
+      "path": "inputs/layout-guide-2x8.png",
+      "role": "two-row sixteen-slot layout only"
+    }
+  ],
+  "strategy": {
+    "kind": "real-video-foreground-motion-proof",
+    "sourceSampleFps": 15,
+    "selectedSourceStartSeconds": 1.733333,
+    "selectedSourceReturnSeconds": 2.6,
+    "selectedFrameCount": 13,
+    "reviewPlaybackFps": 12,
+    "finalCycleDurationMs": 1079,
+    "finalArtStatus": "not-final-style"
+  },
+  "prompts": [
+    "prompts/walk-keyposes-v4-a.md",
+    "prompts/walk-keyposes-v4-b.md",
+    "prompts/walk-inbetweens-v4-one-third.md",
+    "prompts/walk-inbetweens-v4-one-third-retry.md",
+    "prompts/walk-inbetweens-v4-two-thirds.md",
+    "prompts/walk-inbetweens-v4-two-thirds-candidate-b.md",
+    "prompts/walk-inbetweens-v4-two-thirds-targeted.md"
+  ],
+  "selectedAnimation": {
+    "frames": "frames/walk-v5-video-cycle-refined",
+    "runtimeGif": "qa/walk-v5-video-cycle-refined-12fps/wubai-walk-v5-video-cycle-refined-12fps-120pt-retina.gif",
+    "fullGif": "qa/walk-v5-video-cycle-refined-12fps/wubai-walk-v5-video-cycle-refined-12fps.gif",
+    "contactSheet": "qa/walk-v5-video-cycle-refined-12fps/wubai-walk-v5-video-cycle-refined-12fps-contact-sheet.png",
+    "selfReview": "qa/self-review-v5-video-proof.json",
+    "sourceAnalysis": "qa/video-reference-analysis-v5.json",
+    "userAcceptance": "qa/user-acceptance-v5-motion.json"
+  },
+  "frames": "frames/walk-v5-video-cycle-refined",
+  "previousAttempts": [
+    {
+      "source": "generated/walk-master-v1-source.png",
+      "review": "qa/self-review-v1.json",
+      "status": "rejected-internal-review"
+    },
+    {
+      "source": "generated/walk-master-v2-source.png",
+      "review": "qa/self-review-v2.json",
+      "userAcceptance": "qa/user-acceptance-v2.json",
+      "status": "rejected-by-user"
+    },
+    {
+      "source": "generated/walk-master-v3-source.png",
+      "review": "qa/self-review-v3.json",
+      "userAcceptance": "qa/user-acceptance-v3.json",
+      "status": "rejected-by-user"
+    },
+    {
+      "source": "generated/walk-v4-keyposes-a-source.png",
+      "review": "qa/self-review-v4.json",
+      "userAcceptance": "qa/user-acceptance-v4.json",
+      "status": "rejected-by-user"
+    },
+    {
+      "source": "generated/walk-v5-video-keyproof-source.png",
+      "review": "qa/video-keyproof-v5-rejection.json",
+      "status": "rejected-internal-review"
+    }
+  ],
+  "qa": {
+    "required": [
+      "same-pet identity",
+      "thirteen complete foreground frames",
+      "true feline four-beat walk",
+      "no running, trotting, galloping or airborne phase",
+      "natural shoulder and hip articulation",
+      "correct near-side and far-side limb occlusion",
+      "uniform temporal phase spacing",
+      "first-last loop continuity",
+      "motion approved before final style conversion",
+      "120pt readability"
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "asset": "wubai-groom-v1",
+  "verdict": "awaiting-user-review",
+  "deterministicChecks": {
+    "frameCount": "pass",
+    "canvas": "pass",
+    "nonEmptyFrames": "pass",
+    "edgeClipping": "pass",
+    "componentInspection": "pass",
+    "baselineStability": "pass"
+  },
+  "visualChecks": {
+    "identity": "pass",
+    "completeBodies": "pass",
+    "lickPawWashFaceSemantics": "pass",
+    "pawFaceOcclusion": "pass",
+    "tongueAttachment": "pass",
+    "firstLastContinuity": "pass",
+    "phaseUniformity": "pass-with-warning"
+  },
+  "metrics": {
+    "fps": 8,
+    "frames": 8,
+    "adjacentRms": [
+      163.2739,
+      88.7778,
+      76.3244,
+      79.6499,
+      105.8983,
+      130.679,
+      160.6535,
+      61.8949
+    ],
+    "seamRms": 61.8949
+  },
+  "warning": "开始抬爪和结束放回前爪的两段视觉变化高于中间舔爪阶段，但姿势顺序、遮挡和循环接缝连续，留给 Maxwell 在联合审核中判断节奏是否需要更慢。",
+  "reviewMedia": {
+    "runtimeGif": "wubai-groom-v1-120pt-retina.gif",
+    "contactSheet": "wubai-groom-v1-contact-sheet.png"
+  }
+}

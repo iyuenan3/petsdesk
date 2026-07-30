@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "candidates": {
+    "A": {
+      "source": "../generated/walk-v4-inbetweens-two-thirds-a-source.png",
+      "animation": "walk-v4/wubai-walk-v4.gif",
+      "status": "passed-but-not-selected",
+      "note": "Complete and anatomically usable, but three adjacent transitions remained visibly smaller than the rest."
+    },
+    "B": {
+      "source": "../generated/walk-v4-inbetweens-two-thirds-b-v1-rejected.png",
+      "status": "rejected-internal-review",
+      "note": "The generated family drifted toward a taller stance and placed the final pose too close to the source edge."
+    },
+    "targeted": {
+      "source": "../generated/walk-v4-inbetweens-two-thirds-targeted-source.png",
+      "replaces": [
+        "B0",
+        "B1",
+        "B3"
+      ],
+      "animation": "walk-v4-targeted/wubai-walk-v4-targeted.gif",
+      "status": "selected",
+      "note": "Whole-body uniform normalization corrected source scale without warping. The three replacements improved temporal spacing while preserving the approved body shape."
+    }
+  },
+  "selected": "targeted"
+}

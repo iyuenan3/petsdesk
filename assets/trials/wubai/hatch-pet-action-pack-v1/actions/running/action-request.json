@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "wubai-groom-v2",
+  "hatchState": "running",
+  "petsdeskAction": "groom",
+  "frameCount": 8,
+  "targetFps": 8,
+  "loop": true,
+  "status": "approved",
+  "references": [
+    {"path": "../../../codex-pet-v0/references/canonical-base.png", "role": "canonical identity"},
+    {"path": "../../../codex-pet-v0/decoded/running.png", "role": "approved Hatch Pet grooming-like six-pose baseline"},
+    {"path": "references/layout-guide-8.png", "role": "eight-slot layout only"},
+    {"path": "<local-pet-references>/IMG_0317.jpeg", "role": "real full-body seated posture"},
+    {"path": "<local-pet-references>/IMG_0392.jpeg", "role": "real seated face, folded ears and upper-body proportions"}
+  ],
+  "output": "generated/running-master-v2-source.png",
+  "qa": {
+    "required": [
+      "same-pet identity",
+      "eight separated complete poses",
+      "only the screen-left forepaw is active",
+      "screen-right forepaw stays planted and weight-bearing",
+      "clear single-paw licking cycle without face wiping",
+      "first-last loop continuity",
+      "120pt readability"
+    ]
+  },
+  "selectedSource": "generated/running-master-v2-source.png",
+  "generationQaNote": "v2 源图的第 0 至 3 帧保持同一只前爪舔舐，第 4 至 7 帧仍在擦脸阶段交换前爪，因此没有整行采用。最终候选只选择第 0 至 3 张完整身体帧，并按 0,1,2,3,3,2,1,0 往返排列，删除擦脸语义。",
+  "extractionMethod": "components-with-whole-frame-selection",
+  "sourceFrameSelection": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0
+  ],
+  "frames": "frames/running-v2",
+  "review": "qa/wubai-groom-v2-review.json",
+  "selfReview": "qa/self-review-v2.json",
+  "previousUserFeedback": "qa/user-acceptance-v1.json",
+  "userAcceptance": "qa/user-acceptance-v2.json"
+}

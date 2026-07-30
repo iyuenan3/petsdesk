@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "wubai-beg-v1",
+  "hatchState": "waiting",
+  "petsdeskAction": "beg",
+  "frameCount": 8,
+  "targetFps": 8,
+  "loop": true,
+  "status": "approved",
+  "references": [
+    {"path": "../../../codex-pet-v0/references/canonical-base.png", "role": "canonical identity"},
+    {"path": "../../../codex-pet-v0/decoded/waiting.png", "role": "approved Hatch Pet action semantics and six-pose baseline"},
+    {"path": "references/layout-guide-8.png", "role": "eight-slot layout only"},
+    {"path": "<local-pet-references>/IMG_0317.jpeg", "role": "real full-body seated posture"},
+    {"path": "<local-pet-references>/IMG_0392.jpeg", "role": "real seated face, folded ears and upper-body proportions"}
+  ],
+  "output": "generated/waiting-master-v1-source.png",
+  "qa": {
+    "required": [
+      "same-pet identity",
+      "eight separated complete poses",
+      "clear expectant asking semantics",
+      "stable seated base",
+      "equal time-step progression",
+      "first-last loop continuity",
+      "120pt readability"
+    ]
+  },
+  "selectedSource": "generated/waiting-master-v1-source.png",
+  "generationQaNote": "恰好 8 个完整分离姿势，同一只五百在稳定坐姿中以单侧前爪平顺前伸并收回，身份、画风、四肢、首尾连续性和纯色背景均通过目视检查。",
+  "extractionMethod": "components",
+  "review": "qa/wubai-beg-v1-review.json",
+  "userAcceptance": "qa/user-acceptance.json"
+}

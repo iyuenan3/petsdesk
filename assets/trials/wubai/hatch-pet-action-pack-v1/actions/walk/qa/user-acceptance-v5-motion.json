@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "recordedAt": "2026-07-30",
+  "status": "motion-approved-style-rework-requested",
+  "candidate": "walk-v5-video-cycle-refined-12fps/wubai-walk-v5-video-cycle-refined-12fps-120pt-retina.gif",
+  "feedback": "这个动作通过，但有点俯视，要改成平视，并且统一画风",
+  "locked": [
+    "真实四拍慢走相位",
+    "13 帧循环顺序",
+    "12 FPS 播放节奏",
+    "短步幅",
+    "竖直尾巴",
+    "首尾回环"
+  ],
+  "rework": [
+    "把轻微俯视视角改为平视侧面",
+    "统一为已批准的五百 Hatch Pet 画风"
+  ]
+}

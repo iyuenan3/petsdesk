@@ -1,0 +1,91 @@
+{
+  "metric": "mean per-channel RGBA absolute pixel difference",
+  "note": "Metric is supporting evidence; visual loop review remains authoritative.",
+  "trials": {
+    "v2_anchor_fixed": {
+      "mean": 21.62,
+      "standard_deviation": 6.7,
+      "coefficient_of_variation": 0.3099,
+      "minimum": 11.1,
+      "maximum": 35.02,
+      "max_to_min_ratio": 3.155,
+      "loop_seam": 11.1,
+      "adjacent_distances": [
+        19.32,
+        19.85,
+        17.79,
+        27.87,
+        20.27,
+        35.02,
+        14.18,
+        28.81,
+        26.94,
+        19.98,
+        16.75,
+        30.03,
+        17.79,
+        27.66,
+        12.63,
+        11.1
+      ]
+    },
+    "v3_text_requested_equal_phase": {
+      "mean": 21.14,
+      "standard_deviation": 5.98,
+      "coefficient_of_variation": 0.2829,
+      "minimum": 13.0,
+      "maximum": 32.08,
+      "max_to_min_ratio": 2.468,
+      "loop_seam": 26.85,
+      "adjacent_distances": [
+        17.65,
+        13.0,
+        18.16,
+        27.27,
+        18.39,
+        25.57,
+        23.95,
+        30.55,
+        25.59,
+        32.08,
+        16.91,
+        15.36,
+        15.4,
+        18.03,
+        13.53,
+        26.85
+      ]
+    },
+    "v4_motion_template_identity_transfer": {
+      "mean": 17.47,
+      "standard_deviation": 2.85,
+      "coefficient_of_variation": 0.1631,
+      "minimum": 13.41,
+      "maximum": 24.78,
+      "max_to_min_ratio": 1.848,
+      "loop_seam": 21.61,
+      "adjacent_distances": [
+        13.41,
+        15.42,
+        16.75,
+        18.92,
+        13.62,
+        18.36,
+        19.6,
+        24.78,
+        15.87,
+        16.8,
+        17.15,
+        14.71,
+        18.2,
+        18.61,
+        15.67,
+        21.61
+      ]
+    }
+  },
+  "v4_thresholds": {
+    "coefficient_of_variation_below_0_20": true,
+    "max_to_min_ratio_below_2_0": true
+  }
+}

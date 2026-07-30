@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "asset": "wubai-groom-v2",
+  "verdict": "approved",
+  "deterministicChecks": {
+    "frameCount": "pass",
+    "canvas": "pass",
+    "nonEmptyFrames": "pass",
+    "edgeClipping": "pass",
+    "componentInspection": "pass",
+    "wholeBodyFrameSelectionOnly": "pass",
+    "firstLastIdentity": "pass"
+  },
+  "visualChecks": {
+    "identity": "pass",
+    "completeBodies": "pass",
+    "singlePawLickingSemantics": "pass",
+    "sameActivePawAllFrames": "pass",
+    "oppositePawPlantedAllFrames": "pass",
+    "faceWipingAbsent": "pass",
+    "firstLastContinuity": "pass",
+    "phaseUniformity": "pass-with-intentional-holds"
+  },
+  "metrics": {
+    "fps": 8,
+    "frames": 8,
+    "adjacentRms": [
+      49.6575,
+      69.9692,
+      64.5367,
+      0.0,
+      64.5367,
+      69.9692,
+      49.6575,
+      0.0
+    ],
+    "seamRms": 0.0
+  },
+  "warning": "第 3 至 4 帧在舔舐最高点停一帧，第 7 帧与下一轮第 0 帧在静止点停一帧。这两处是有意的自然停顿，留给 Maxwell 判断桌面尺寸下的节奏。",
+  "reviewMedia": {
+    "runtimeGif": "wubai-groom-v2-120pt-retina.gif",
+    "contactSheet": "wubai-groom-v2-contact-sheet.png"
+  }
+}

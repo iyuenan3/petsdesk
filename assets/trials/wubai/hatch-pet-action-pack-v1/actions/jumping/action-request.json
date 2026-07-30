@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "wubai-jump-v1",
+  "hatchState": "jumping",
+  "petsdeskAction": "jump",
+  "frameCount": 8,
+  "targetFps": 10,
+  "loop": false,
+  "status": "approved",
+  "references": [
+    {
+      "path": "../../../codex-pet-v0/references/canonical-base.png",
+      "role": "canonical identity"
+    },
+    {
+      "path": "../../../codex-pet-v0/decoded/jumping.png",
+      "role": "approved Hatch Pet action semantics and five-pose baseline"
+    },
+    {
+      "path": "references/layout-guide-8.png",
+      "role": "eight-slot layout only"
+    }
+  ],
+  "output": "generated/jumping-master-v1-source.png",
+  "qa": {
+    "required": [
+      "same-pet identity",
+      "eight separated complete poses",
+      "stable horizontal registration and apparent scale",
+      "equal time-step progression",
+      "clear anticipation, takeoff, airborne, descent and landing",
+      "anatomically coherent paws and limbs",
+      "no detached effects",
+      "120pt readability"
+    ]
+  },
+  "selectedSource": "generated/jumping-master-v1-source.png",
+  "generationQaNote": "图中恰有 8 个完整分离的五百姿势，身份与画风稳定，原地跳跃相位从站立、蓄力、腾空到落地恢复连续可读，四肢完整自然且纯青色背景无阴影或脱离效果。",
+  "extractionMethod": "stable-slots",
+  "review": "qa/wubai-jump-v1-review.json",
+  "userAcceptance": "qa/user-acceptance.json"
+}

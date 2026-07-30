@@ -1,0 +1,336 @@
+{
+  "ok": true,
+  "source": "<repo>/assets/trials/wubai/petsdesk-run-16f-v2-full-cycle/generated/full-cycle-source.png",
+  "source_size": [
+    1774,
+    887
+  ],
+  "foreground_components": 15,
+  "extraction_method": "2x8 occupancy-valley grid",
+  "pose_groups": 16,
+  "frame_size": [
+    192,
+    208
+  ],
+  "frame_duration_ms": 60,
+  "cycle_duration_ms": 960,
+  "edge_frames": [],
+  "registration": {
+    "shared_scale": 0.7551867219917012,
+    "placements": [
+      {
+        "index": 0,
+        "source_bbox": [
+          9,
+          233,
+          211,
+          346
+        ],
+        "source_center_y_offset": 13.5,
+        "target_position": [
+          20,
+          72
+        ],
+        "target_size": [
+          153,
+          85
+        ]
+      },
+      {
+        "index": 1,
+        "source_bbox": [
+          230,
+          209,
+          434,
+          345
+        ],
+        "source_center_y_offset": 1.0,
+        "target_position": [
+          19,
+          53
+        ],
+        "target_size": [
+          154,
+          103
+        ]
+      },
+      {
+        "index": 2,
+        "source_bbox": [
+          445,
+          202,
+          653,
+          348
+        ],
+        "source_center_y_offset": -1.0,
+        "target_position": [
+          18,
+          48
+        ],
+        "target_size": [
+          157,
+          110
+        ]
+      },
+      {
+        "index": 3,
+        "source_bbox": [
+          667,
+          203,
+          875,
+          343
+        ],
+        "source_center_y_offset": -3.0,
+        "target_position": [
+          18,
+          49
+        ],
+        "target_size": [
+          157,
+          106
+        ]
+      },
+      {
+        "index": 4,
+        "source_bbox": [
+          894,
+          202,
+          1132,
+          324
+        ],
+        "source_center_y_offset": -13.0,
+        "target_position": [
+          6,
+          48
+        ],
+        "target_size": [
+          180,
+          92
+        ]
+      },
+      {
+        "index": 5,
+        "source_bbox": [
+          1143,
+          204,
+          1367,
+          303
+        ],
+        "source_center_y_offset": -22.5,
+        "target_position": [
+          12,
+          50
+        ],
+        "target_size": [
+          169,
+          75
+        ]
+      },
+      {
+        "index": 6,
+        "source_bbox": [
+          1368,
+          229,
+          1566,
+          351
+        ],
+        "source_center_y_offset": 14.0,
+        "target_position": [
+          21,
+          69
+        ],
+        "target_size": [
+          150,
+          92
+        ]
+      },
+      {
+        "index": 7,
+        "source_bbox": [
+          1566,
+          232,
+          1746,
+          351
+        ],
+        "source_center_y_offset": 15.5,
+        "target_position": [
+          28,
+          71
+        ],
+        "target_size": [
+          136,
+          90
+        ]
+      },
+      {
+        "index": 8,
+        "source_bbox": [
+          5,
+          548,
+          184,
+          675
+        ],
+        "source_center_y_offset": -3.75,
+        "target_position": [
+          28,
+          53
+        ],
+        "target_size": [
+          135,
+          96
+        ]
+      },
+      {
+        "index": 9,
+        "source_bbox": [
+          195,
+          542,
+          420,
+          667
+        ],
+        "source_center_y_offset": -10.75,
+        "target_position": [
+          11,
+          49
+        ],
+        "target_size": [
+          170,
+          94
+        ]
+      },
+      {
+        "index": 10,
+        "source_bbox": [
+          423,
+          546,
+          655,
+          653
+        ],
+        "source_center_y_offset": -15.75,
+        "target_position": [
+          8,
+          52
+        ],
+        "target_size": [
+          175,
+          81
+        ]
+      },
+      {
+        "index": 11,
+        "source_bbox": [
+          671,
+          544,
+          912,
+          641
+        ],
+        "source_center_y_offset": -22.75,
+        "target_position": [
+          5,
+          50
+        ],
+        "target_size": [
+          182,
+          73
+        ]
+      },
+      {
+        "index": 12,
+        "source_bbox": [
+          918,
+          556,
+          1129,
+          682
+        ],
+        "source_center_y_offset": 3.75,
+        "target_position": [
+          16,
+          59
+        ],
+        "target_size": [
+          159,
+          95
+        ]
+      },
+      {
+        "index": 13,
+        "source_bbox": [
+          1146,
+          558,
+          1363,
+          682
+        ],
+        "source_center_y_offset": 4.75,
+        "target_position": [
+          14,
+          61
+        ],
+        "target_size": [
+          164,
+          94
+        ]
+      },
+      {
+        "index": 14,
+        "source_bbox": [
+          1363,
+          570,
+          1559,
+          682
+        ],
+        "source_center_y_offset": 10.75,
+        "target_position": [
+          22,
+          70
+        ],
+        "target_size": [
+          148,
+          85
+        ]
+      },
+      {
+        "index": 15,
+        "source_bbox": [
+          1564,
+          573,
+          1760,
+          682
+        ],
+        "source_center_y_offset": 12.25,
+        "target_position": [
+          22,
+          72
+        ],
+        "target_size": [
+          148,
+          82
+        ]
+      }
+    ]
+  },
+  "continuity": {
+    "adjacent_pixel_difference_mean": 21.64,
+    "adjacent_pixel_difference_max": 35.02,
+    "adjacent_pixel_differences": [
+      19.95,
+      19.66,
+      17.79,
+      27.87,
+      20.27,
+      35.02,
+      14.18,
+      28.81,
+      26.94,
+      19.98,
+      16.75,
+      30.03,
+      17.79,
+      27.05,
+      12.07,
+      12.14
+    ],
+    "loop_seam_difference": 12.14,
+    "adjacent_area_ratio_mean": 1.057,
+    "adjacent_area_ratio_max": 1.199
+  }
+}

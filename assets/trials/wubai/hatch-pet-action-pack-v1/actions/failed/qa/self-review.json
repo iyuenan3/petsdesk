@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "asset": "wubai-disappointed-v1",
+  "verdict": "approved",
+  "deterministicChecks": {
+    "frameCount": "pass",
+    "canvas": "pass",
+    "nonEmptyFrames": "pass",
+    "edgeClipping": "pass",
+    "componentInspection": "pass",
+    "stableScaleExtraction": "pass-with-stable-slots"
+  },
+  "visualChecks": {
+    "identity": "pass",
+    "completeBodies": "pass",
+    "missToDisappointmentSemantics": "pass",
+    "healthyNonMedicalPortrayal": "pass",
+    "limbAnatomyAndOcclusion": "pass",
+    "apparentScale": "pass",
+    "phaseUniformity": "pass"
+  },
+  "metrics": {
+    "fps": 8,
+    "frames": 8,
+    "adjacentRms": [
+      125.7894,
+      96.9839,
+      95.9821,
+      90.3742,
+      99.8463,
+      105.6518,
+      79.3074,
+      198.2179
+    ],
+    "seamRms": 198.2179,
+    "loopMetricIsAcceptanceGate": false
+  },
+  "warning": "该动作按一次性非循环播放设计，最后一帧不会直接回到第一帧，预览 GIF 的循环接缝不属于产品播放语义。",
+  "reviewMedia": {
+    "runtimeGif": "wubai-disappointed-v1-120pt-retina.gif",
+    "contactSheet": "wubai-disappointed-v1-contact-sheet.png"
+  }
+}

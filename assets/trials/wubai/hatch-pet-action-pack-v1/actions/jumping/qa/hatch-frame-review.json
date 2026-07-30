@@ -1,0 +1,146 @@
+{
+  "ok": true,
+  "frames_root": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/jumping/frames",
+  "states": [
+    "jumping"
+  ],
+  "errors": [],
+  "warnings": [
+    "jumping used extraction method stable-slots; confirm motion playback remains stable and unclipped"
+  ],
+  "rows": [
+    {
+      "state": "jumping",
+      "expected_frames": 8,
+      "actual_frames": 8,
+      "extraction_method": "stable-slots",
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "jumping used extraction method stable-slots; confirm motion playback remains stable and unclipped"
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/jumping/frames/jumping/00.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 6040,
+          "bbox": [
+            53,
+            93,
+            138,
+            203
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 60
+        },
+        {
+          "index": 1,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/jumping/frames/jumping/01.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 5672,
+          "bbox": [
+            53,
+            97,
+            138,
+            201
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 67
+        },
+        {
+          "index": 2,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/jumping/frames/jumping/02.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 6199,
+          "bbox": [
+            59,
+            70,
+            132,
+            179
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 88
+        },
+        {
+          "index": 3,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/jumping/frames/jumping/03.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 5879,
+          "bbox": [
+            62,
+            26,
+            129,
+            147
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 87
+        },
+        {
+          "index": 4,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/jumping/frames/jumping/04.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 6188,
+          "bbox": [
+            57,
+            5,
+            133,
+            125
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 83
+        },
+        {
+          "index": 5,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/jumping/frames/jumping/05.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 6682,
+          "bbox": [
+            56,
+            55,
+            135,
+            176
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 111
+        },
+        {
+          "index": 6,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/jumping/frames/jumping/06.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 5209,
+          "bbox": [
+            54,
+            99,
+            137,
+            203
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 71
+        },
+        {
+          "index": 7,
+          "file": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/jumping/frames/jumping/07.png",
+          "width": 192,
+          "height": 208,
+          "nontransparent_pixels": 6032,
+          "bbox": [
+            53,
+            93,
+            138,
+            203
+          ],
+          "edge_pixels": 0,
+          "chroma_adjacent_pixels": 71
+        }
+      ]
+    }
+  ]
+}

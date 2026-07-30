@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "reviewedAt": "2026-07-30",
+  "status": "pass",
+  "scope": "all-eleven-actions",
+  "actionVerdicts": {
+    "idle": "pass",
+    "disappointed": "pass",
+    "beg": "pass",
+    "groom": "pass",
+    "inspect": "pass",
+    "look-at": "pass",
+    "greet": "pass",
+    "jump": "pass",
+    "run": "pass",
+    "sleep": "pass",
+    "walk": "pass"
+  },
+  "qaNote": "11 项均为同一只敦实体型的五百，动作语义、完整身体和循环衔接均正常，groom 始终舔同一只爪，walk 的 18 帧步幅均匀。",
+  "repairActions": [],
+  "reviewer": "independent-visual-worker",
+  "supersededAt": "2026-07-30",
+  "supersededReason": "Maxwell rejected walk v4; current review source is final-visual-qa-v5-motion-proof.json"
+}

@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "name": "wubai-walk-v5-video-keyproof",
+  "frameCount": 6,
+  "fps": 5.0,
+  "durationMs": 200,
+  "canvas": [
+    192,
+    208
+  ],
+  "unionBounds": [
+    5,
+    49,
+    187,
+    198
+  ],
+  "adjacentRms": [
+    111.6796,
+    117.8324,
+    110.8636,
+    107.1863,
+    134.7359,
+    147.7759
+  ],
+  "seamRms": 147.7759,
+  "outputs": {
+    "fullGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/qa/walk-v5-video-keyproof/wubai-walk-v5-video-keyproof.gif",
+    "runtimeGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/qa/walk-v5-video-keyproof/wubai-walk-v5-video-keyproof-120pt-retina.gif",
+    "contactSheet": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/qa/walk-v5-video-keyproof/wubai-walk-v5-video-keyproof-contact-sheet.png"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "wubai-walk-v2-user-acceptance",
+  "status": "rejected",
+  "reviewedBy": "Maxwell",
+  "feedback": [
+    "身体有扭曲和压缩",
+    "慢走的画面变化速度过快"
+  ],
+  "resolution": {
+    "visual": "v3 加入 IMG_2278 作为站立躯干体型锁，重新生成完整身体帧",
+    "timing": "从 12 FPS 降至 8 FPS，16 帧循环时长从约 1.33 秒增加到 2 秒"
+  }
+}

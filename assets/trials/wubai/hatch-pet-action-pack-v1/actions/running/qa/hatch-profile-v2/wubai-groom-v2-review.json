@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "name": "wubai-groom-v2",
+  "frameCount": 8,
+  "fps": 8.0,
+  "durationMs": 125,
+  "canvas": [
+    192,
+    208
+  ],
+  "unionBounds": [
+    27,
+    5,
+    164,
+    203
+  ],
+  "adjacentRms": [
+    49.6575,
+    69.9692,
+    64.5367,
+    100.3174,
+    76.4459,
+    100.5614,
+    65.5288,
+    63.4481
+  ],
+  "seamRms": 63.4481,
+  "outputs": {
+    "fullGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/running/qa/hatch-profile-v2/wubai-groom-v2.gif",
+    "runtimeGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/running/qa/hatch-profile-v2/wubai-groom-v2-120pt-retina.gif",
+    "contactSheet": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/running/qa/hatch-profile-v2/wubai-groom-v2-contact-sheet.png"
+  }
+}

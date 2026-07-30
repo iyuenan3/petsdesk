@@ -1,0 +1,336 @@
+{
+  "ok": true,
+  "source": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-master-v3-source.png",
+  "source_size": [
+    1536,
+    1024
+  ],
+  "foreground_components": 16,
+  "extraction_method": "2x8 occupancy-valley grid",
+  "pose_groups": 16,
+  "frame_size": [
+    192,
+    208
+  ],
+  "frame_duration_ms": 125,
+  "cycle_duration_ms": 2000,
+  "edge_frames": [],
+  "registration": {
+    "shared_scale": 0.9020501138952164,
+    "placements": [
+      {
+        "index": 0,
+        "source_bbox": [
+          11,
+          171,
+          201,
+          382
+        ],
+        "source_center_y_offset": 0.25,
+        "target_position": [
+          10,
+          9
+        ],
+        "target_size": [
+          171,
+          190
+        ]
+      },
+      {
+        "index": 1,
+        "source_bbox": [
+          198,
+          171,
+          391,
+          377
+        ],
+        "source_center_y_offset": -2.25,
+        "target_position": [
+          9,
+          9
+        ],
+        "target_size": [
+          174,
+          186
+        ]
+      },
+      {
+        "index": 2,
+        "source_bbox": [
+          401,
+          171,
+          575,
+          381
+        ],
+        "source_center_y_offset": -0.25,
+        "target_position": [
+          18,
+          9
+        ],
+        "target_size": [
+          157,
+          189
+        ]
+      },
+      {
+        "index": 3,
+        "source_bbox": [
+          589,
+          172,
+          762,
+          381
+        ],
+        "source_center_y_offset": 0.25,
+        "target_position": [
+          18,
+          10
+        ],
+        "target_size": [
+          156,
+          189
+        ]
+      },
+      {
+        "index": 4,
+        "source_bbox": [
+          770,
+          171,
+          954,
+          381
+        ],
+        "source_center_y_offset": -0.25,
+        "target_position": [
+          13,
+          9
+        ],
+        "target_size": [
+          166,
+          189
+        ]
+      },
+      {
+        "index": 5,
+        "source_bbox": [
+          976,
+          171,
+          1148,
+          380
+        ],
+        "source_center_y_offset": -0.75,
+        "target_position": [
+          18,
+          9
+        ],
+        "target_size": [
+          155,
+          189
+        ]
+      },
+      {
+        "index": 6,
+        "source_bbox": [
+          1163,
+          175,
+          1339,
+          382
+        ],
+        "source_center_y_offset": 2.25,
+        "target_position": [
+          16,
+          13
+        ],
+        "target_size": [
+          159,
+          187
+        ]
+      },
+      {
+        "index": 7,
+        "source_bbox": [
+          1340,
+          177,
+          1524,
+          383
+        ],
+        "source_center_y_offset": 3.75,
+        "target_position": [
+          13,
+          14
+        ],
+        "target_size": [
+          166,
+          186
+        ]
+      },
+      {
+        "index": 8,
+        "source_bbox": [
+          8,
+          566,
+          202,
+          777
+        ],
+        "source_center_y_offset": -2.0,
+        "target_position": [
+          8,
+          7
+        ],
+        "target_size": [
+          175,
+          190
+        ]
+      },
+      {
+        "index": 9,
+        "source_bbox": [
+          211,
+          568,
+          389,
+          777
+        ],
+        "source_center_y_offset": -1.0,
+        "target_position": [
+          16,
+          9
+        ],
+        "target_size": [
+          161,
+          189
+        ]
+      },
+      {
+        "index": 10,
+        "source_bbox": [
+          386,
+          570,
+          582,
+          776
+        ],
+        "source_center_y_offset": -0.5,
+        "target_position": [
+          8,
+          11
+        ],
+        "target_size": [
+          177,
+          186
+        ]
+      },
+      {
+        "index": 11,
+        "source_bbox": [
+          586,
+          569,
+          771,
+          779
+        ],
+        "source_center_y_offset": 0.5,
+        "target_position": [
+          12,
+          10
+        ],
+        "target_size": [
+          167,
+          189
+        ]
+      },
+      {
+        "index": 12,
+        "source_bbox": [
+          787,
+          571,
+          954,
+          777
+        ],
+        "source_center_y_offset": 0.5,
+        "target_position": [
+          20,
+          11
+        ],
+        "target_size": [
+          151,
+          186
+        ]
+      },
+      {
+        "index": 13,
+        "source_bbox": [
+          972,
+          568,
+          1153,
+          780
+        ],
+        "source_center_y_offset": 0.5,
+        "target_position": [
+          14,
+          9
+        ],
+        "target_size": [
+          163,
+          191
+        ]
+      },
+      {
+        "index": 14,
+        "source_bbox": [
+          1153,
+          569,
+          1339,
+          778
+        ],
+        "source_center_y_offset": 0.0,
+        "target_position": [
+          12,
+          10
+        ],
+        "target_size": [
+          168,
+          189
+        ]
+      },
+      {
+        "index": 15,
+        "source_bbox": [
+          1341,
+          569,
+          1523,
+          778
+        ],
+        "source_center_y_offset": 0.0,
+        "target_position": [
+          14,
+          10
+        ],
+        "target_size": [
+          164,
+          189
+        ]
+      }
+    ]
+  },
+  "continuity": {
+    "adjacent_pixel_difference_mean": 30.43,
+    "adjacent_pixel_difference_max": 46.04,
+    "adjacent_pixel_differences": [
+      28.56,
+      46.04,
+      19.66,
+      29.8,
+      32.44,
+      31.91,
+      23.49,
+      26.72,
+      30.82,
+      35.65,
+      29.47,
+      37.05,
+      34.09,
+      22.24,
+      27.81,
+      31.11
+    ],
+    "loop_seam_difference": 31.11,
+    "adjacent_area_ratio_mean": 1.027,
+    "adjacent_area_ratio_max": 1.053
+  }
+}

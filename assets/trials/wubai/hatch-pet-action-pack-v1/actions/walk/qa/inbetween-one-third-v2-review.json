@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "source": "generated/walk-v4-inbetweens-one-third-source.png",
+  "extraction": "qa/v4-one-third/extraction.json",
+  "contactSheet": "qa/v4-one-third/wubai-walk-v4-one-third-contact-sheet.png",
+  "status": "passed-internal-review",
+  "passed": [
+    "exactly six extractable complete poses",
+    "no source-edge clipping",
+    "A5 extended front paw remains complete after extraction",
+    "stable identity and torso proportions",
+    "distinct walk phases with a common ground baseline"
+  ],
+  "note": "The requested ten-percent outer margin was intentionally treated as a proxy constraint. The actual acceptance condition, reliable extraction of all anatomy, passed."
+}

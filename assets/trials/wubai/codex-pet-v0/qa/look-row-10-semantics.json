@@ -1,0 +1,58 @@
+{
+  "row": 10,
+  "source": "decoded/look-row-10.png",
+  "continuity": {
+    "verdict": "pass",
+    "reason": "All eight poses keep paws, lower chest, hips, tail base, scale, and baseline stable. The arc continues from row 9's 157.5 pose into 180 without a snap and ends at 337.5 one even step before row 9's 000 pose."
+  },
+  "directions": [
+    {
+      "direction": "180",
+      "expected": "down",
+      "verdict": "pass",
+      "reason": "The face is broadly frontal while both whole eyes, muzzle, and chin aim clearly downward."
+    },
+    {
+      "direction": "202.5",
+      "expected": "down-left",
+      "verdict": "pass",
+      "reason": "The lowered eyes and muzzle retain the downward axis while beginning to cross toward screen-left."
+    },
+    {
+      "direction": "225",
+      "expected": "down-left",
+      "verdict": "pass",
+      "reason": "Both the screen-left head yaw and downward gaze are clearly visible."
+    },
+    {
+      "direction": "247.5",
+      "expected": "down-left",
+      "verdict": "pass",
+      "reason": "The face approaches the left cardinal with a smaller but still readable downward cue."
+    },
+    {
+      "direction": "270",
+      "expected": "left",
+      "verdict": "pass",
+      "reason": "The nose tip and both whole eyes sit unmistakably on the screen-left side of the head center."
+    },
+    {
+      "direction": "292.5",
+      "expected": "up-left",
+      "verdict": "pass",
+      "reason": "The head remains turned screen-left while the eyes and chin begin lifting."
+    },
+    {
+      "direction": "315",
+      "expected": "up-left",
+      "verdict": "pass",
+      "reason": "The screen-left yaw remains visible and the raised eyes and chin provide a clear upward axis."
+    },
+    {
+      "direction": "337.5",
+      "expected": "up-left",
+      "verdict": "pass",
+      "reason": "The pose is one even step before up, with a subtle remaining screen-left cue and a strong upward gaze."
+    }
+  ]
+}

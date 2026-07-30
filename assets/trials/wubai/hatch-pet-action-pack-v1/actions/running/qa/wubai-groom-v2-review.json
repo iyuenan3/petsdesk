@@ -1,0 +1,43 @@
+{
+  "ok": true,
+  "name": "wubai-groom-v2",
+  "frameCount": 8,
+  "fps": 8.0,
+  "durationMs": 125,
+  "canvas": [
+    192,
+    208
+  ],
+  "unionBounds": [
+    27,
+    5,
+    164,
+    203
+  ],
+  "adjacentRms": [
+    49.6575,
+    69.9692,
+    64.5367,
+    0.0,
+    64.5367,
+    69.9692,
+    49.6575,
+    0.0
+  ],
+  "seamRms": 0.0,
+  "sourceFrameSelection": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    2,
+    1,
+    0
+  ],
+  "outputs": {
+    "fullGif": "wubai-groom-v2.gif",
+    "runtimeGif": "wubai-groom-v2-120pt-retina.gif",
+    "contactSheet": "wubai-groom-v2-contact-sheet.png"
+  }
+}

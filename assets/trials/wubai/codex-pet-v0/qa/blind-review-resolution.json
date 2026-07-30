@@ -1,0 +1,17 @@
+{
+  "decision": "accept",
+  "severity": "minor",
+  "failed_checks": [
+    "horizontal-1 A: 337.5 horizontal axis received an ambiguous blind majority",
+    "vertical-6 B: 225 vertical axis received an ambiguous blind majority",
+    "vertical-7 A: 247.5 vertical axis received an ambiguous blind majority"
+  ],
+  "evidence": [
+    "The hard cardinal gates for 000/180 and 090/270 passed unanimously.",
+    "The labeled normal-size loop shows 337.5 as a readable up-left step before 000.",
+    "The labeled normal-size loop shows 225 and 247.5 as readable down-left steps approaching 270.",
+    "The final independent visual reviewer passed every direction and the complete clockwise loop.",
+    "Continuity warnings do not correspond to visible snaps, scale pops, clipping, or identity changes."
+  ],
+  "reviewed_by": "parent"
+}

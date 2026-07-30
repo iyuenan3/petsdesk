@@ -1,0 +1,33 @@
+{
+  "visual_qa": "pass",
+  "identity": "pass",
+  "standard_rows": "pass",
+  "direction_semantics": "pass",
+  "direction_continuity": "pass",
+  "artifact_integrity": "pass",
+  "healthy_portrayal": "pass",
+  "warnings": [
+    "Recorded alpha-hole warnings visibly correspond to natural negative spaces between paws, body, and tail, not damaged interior holes.",
+    "Blind-review ambiguity at 337.5, 225, and 247.5 is not visually borne out in the labeled direction sheet.",
+    "Metrics flag 157.5 to 180 and 337.5 to 000 as outliers, but both transitions remain visibly coherent directional steps."
+  ],
+  "reason": "All QA media show one consistent, healthy and alert tabby cat with intact silhouettes, stable seated base, natural eyes, and no whole-sprite rotation. Standard animations are coherent and unclipped; final validation reports no artifact errors, chroma residue, or edge clipping. All 16 looks visibly follow the intended clockwise gaze sequence.",
+  "directions": [
+    {"direction": "000", "verdict": "pass", "reason": "Frontal seated pose with head, eyes, and muzzle clearly directed upward."},
+    {"direction": "022.5", "verdict": "pass", "reason": "Upward gaze with a clear initial screen-right turn."},
+    {"direction": "045", "verdict": "pass", "reason": "Balanced up-right head yaw and natural eye direction."},
+    {"direction": "067.5", "verdict": "pass", "reason": "Near-right profile retains a visible upward cue."},
+    {"direction": "090", "verdict": "pass", "reason": "Unambiguous screen-right profile; no rotated whole sprite."},
+    {"direction": "112.5", "verdict": "pass", "reason": "Rightward head turn transitions cleanly into a downward gaze."},
+    {"direction": "135", "verdict": "pass", "reason": "Clear down-right gaze with stable paws, torso, and tail."},
+    {"direction": "157.5", "verdict": "pass", "reason": "Strong down-right pose, one readable step before the down cardinal."},
+    {"direction": "180", "verdict": "pass", "reason": "Frontal downward look; visually continuous from 157.5 despite metric variance."},
+    {"direction": "202.5", "verdict": "pass", "reason": "Down-left cue is clear and proportionally consistent."},
+    {"direction": "225", "verdict": "pass", "reason": "Clear down-left head yaw and gaze."},
+    {"direction": "247.5", "verdict": "pass", "reason": "Near-left profile retains a readable downward cue."},
+    {"direction": "270", "verdict": "pass", "reason": "Unambiguous screen-left profile; base pose remains stable."},
+    {"direction": "292.5", "verdict": "pass", "reason": "Leftward pose transitions into a clear upward gaze."},
+    {"direction": "315", "verdict": "pass", "reason": "Clear up-left gaze with natural eye and head positioning."},
+    {"direction": "337.5", "verdict": "pass", "reason": "Readable up-left pose and visibly coherent wrap into 000."}
+  ]
+}

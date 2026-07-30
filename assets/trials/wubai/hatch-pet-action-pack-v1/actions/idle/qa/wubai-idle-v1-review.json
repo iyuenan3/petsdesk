@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "name": "wubai-idle-v1",
+  "frameCount": 8,
+  "fps": 4.0,
+  "durationMs": 250,
+  "canvas": [
+    192,
+    208
+  ],
+  "unionBounds": [
+    22,
+    5,
+    169,
+    203
+  ],
+  "adjacentRms": [
+    48.3949,
+    44.4553,
+    43.8937,
+    54.3524,
+    76.9151,
+    74.4038,
+    52.8361,
+    59.0659
+  ],
+  "seamRms": 59.0659,
+  "outputs": {
+    "fullGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/idle/qa/wubai-idle-v1.gif",
+    "runtimeGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/idle/qa/wubai-idle-v1-120pt-retina.gif",
+    "contactSheet": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/idle/qa/wubai-idle-v1-contact-sheet.png"
+  }
+}

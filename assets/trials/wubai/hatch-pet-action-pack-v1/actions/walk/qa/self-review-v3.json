@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "wubai-walk-v3-internal-review",
+  "status": "pass-needs-user-review",
+  "source": "../generated/walk-master-v3-source.png",
+  "outputs": {
+    "runtimeGif": "walk-v3/wubai-walk-v3-120pt-retina.gif",
+    "fullGif": "walk-v3/wubai-walk-v3.gif",
+    "contactSheet": "walk-v3/wubai-walk-v3-contact-sheet.png",
+    "extractionReport": "extraction/extraction-report.json"
+  },
+  "playback": {
+    "frameCount": 16,
+    "fps": 8,
+    "frameDurationMs": 125,
+    "cycleDurationMs": 2000
+  },
+  "mechanicalChecks": {
+    "foregroundComponents": 16,
+    "poseGroups": 16,
+    "edgeFrames": [],
+    "adjacentAreaRatioMax": 1.053,
+    "loopSeamDifference": 31.11,
+    "adjacentDifferenceMax": 46.04
+  },
+  "comparisonToV2": {
+    "adjacentAreaRatioMax": {
+      "v2": 1.15,
+      "v3": 1.053
+    },
+    "fps": {
+      "v2": 12,
+      "v3": 8
+    },
+    "cycleDurationMs": {
+      "v2": 1328,
+      "v3": 2000
+    }
+  },
+  "visualChecks": {
+    "completeBodies": "pass",
+    "cropping": "pass",
+    "torsoLengthStability": "pass",
+    "chestAndBellyVolumeStability": "pass",
+    "twistOrCompression": "pass",
+    "slowWalkRead": "pass",
+    "limbContinuity": "pass",
+    "loopContinuity": "pass"
+  },
+  "visualQa": {
+    "verdict": "pass",
+    "note": "躯干在各帧中长度与胸腹体积稳定，无明显扭曲、压缩或拉伸，8 FPS 可读为自然缓慢四足行走，四肢与首尾接续未见明显跳变。"
+  }
+}

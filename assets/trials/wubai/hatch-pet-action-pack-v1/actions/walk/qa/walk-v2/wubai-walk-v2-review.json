@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "name": "wubai-walk-v2",
+  "frameCount": 16,
+  "fps": 12.0,
+  "durationMs": 83,
+  "canvas": [
+    192,
+    208
+  ],
+  "unionBounds": [
+    5,
+    10,
+    187,
+    187
+  ],
+  "adjacentRms": [
+    125.1709,
+    147.9513,
+    109.5427,
+    135.2154,
+    161.9823,
+    138.2319,
+    155.8894,
+    138.4726,
+    141.9785,
+    160.9679,
+    100.7575,
+    163.1575,
+    136.7433,
+    155.3981,
+    162.2978,
+    134.8053
+  ],
+  "seamRms": 134.8053,
+  "outputs": {
+    "fullGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/qa/walk-v2/wubai-walk-v2.gif",
+    "runtimeGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/qa/walk-v2/wubai-walk-v2-120pt-retina.gif",
+    "contactSheet": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/qa/walk-v2/wubai-walk-v2-contact-sheet.png"
+  }
+}

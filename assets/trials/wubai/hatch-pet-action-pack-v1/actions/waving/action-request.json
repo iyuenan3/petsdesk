@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "wubai-greet-v1",
+  "hatchState": "waving",
+  "petsdeskAction": "greet",
+  "frameCount": 8,
+  "targetFps": 10,
+  "loop": false,
+  "status": "approved",
+  "references": [
+    {
+      "path": "../../../codex-pet-v0/references/canonical-base.png",
+      "role": "canonical identity"
+    },
+    {
+      "path": "../../../codex-pet-v0/decoded/waving.png",
+      "role": "approved Hatch Pet action semantics and four-pose baseline"
+    },
+    {
+      "path": "references/layout-guide-8.png",
+      "role": "eight-slot layout only"
+    }
+  ],
+  "output": "generated/waving-master-v1-source.png",
+  "qa": {
+    "required": [
+      "same-pet identity",
+      "eight separated complete poses",
+      "stable seated baseline",
+      "equal phase progression",
+      "first-last loop continuity",
+      "no detached effects",
+      "120pt readability"
+    ]
+  },
+  "selectedSource": "generated/waving-master-v1-source.png",
+  "extractionMethod": "stable-slots",
+  "review": "qa/wubai-greet-v1-review.json",
+  "userAcceptance": "qa/user-acceptance.json"
+}

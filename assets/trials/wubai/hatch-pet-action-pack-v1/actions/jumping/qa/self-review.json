@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "asset": "wubai-jump-v1",
+  "verdict": "approved",
+  "deterministicChecks": {
+    "frameCount": "pass",
+    "canvas": "pass",
+    "nonEmptyFrames": "pass",
+    "edgeClipping": "pass",
+    "componentInspection": "pass",
+    "stableScaleExtraction": "pass-with-stable-slots",
+    "verticalTrajectoryPreserved": "pass"
+  },
+  "visualChecks": {
+    "identity": "pass",
+    "completeBodies": "pass",
+    "jumpSemantics": "pass",
+    "anticipationTakeoffAirborneDescentLanding": "pass",
+    "limbAnatomyAndOcclusion": "pass",
+    "apparentScale": "pass",
+    "phaseUniformity": "warning"
+  },
+  "metrics": {
+    "fps": 10,
+    "frames": 8,
+    "adjacentRms": [
+      111.2835,
+      154.2718,
+      154.2737,
+      117.2326,
+      177.3375,
+      179.6846,
+      116.9637,
+      28.8457
+    ],
+    "seamRms": 28.8457,
+    "loopMetricIsAcceptanceGate": false,
+    "frameBounds": [
+      [53, 93, 138, 203],
+      [53, 97, 138, 201],
+      [59, 70, 132, 179],
+      [62, 26, 129, 147],
+      [57, 5, 133, 125],
+      [56, 55, 135, 176],
+      [54, 99, 137, 203],
+      [53, 93, 138, 203]
+    ]
+  },
+  "warning": "最高点到下降阶段的视觉变化大于上升阶段的部分相邻步，已由 Maxwell 在 120pt GIF 中复核并接受。",
+  "reviewMedia": {
+    "runtimeGif": "wubai-jump-v1-120pt-retina.gif",
+    "contactSheet": "wubai-jump-v1-contact-sheet.png"
+  }
+}

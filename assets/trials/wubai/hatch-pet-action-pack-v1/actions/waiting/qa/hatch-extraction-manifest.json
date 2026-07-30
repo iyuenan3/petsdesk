@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "source": "../generated/waiting-master-v1-source.png",
+  "actionState": "waiting",
+  "extractionProfile": "hatch-pet-components-8-frame",
+  "hatchStateAliasUsedForFrameCount": "running-right",
+  "chromaKey": {
+    "hex": "#00FFFF",
+    "threshold": 96
+  },
+  "method": "components",
+  "frames": [
+    "../frames/waiting/00.png",
+    "../frames/waiting/01.png",
+    "../frames/waiting/02.png",
+    "../frames/waiting/03.png",
+    "../frames/waiting/04.png",
+    "../frames/waiting/05.png",
+    "../frames/waiting/06.png",
+    "../frames/waiting/07.png"
+  ],
+  "note": "Hatch Pet 标准 waiting 固定为 6 帧，因此变量帧母版复用同一 8 槽帧数配置。组件提取后尺度、基线和抬爪范围稳定，不需要 stable-slots 修正；动作语义映射为 beg。"
+}

@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "pet_id": "wubai-v0",
+  "display_name": "五百",
+  "spriteVersionNumber": 2,
+  "atlas": {
+    "path": "<repo>/assets/trials/wubai/codex-pet-v0/final/spritesheet-extended.webp",
+    "width": 1536,
+    "height": 2288,
+    "columns": 8,
+    "rows": 11,
+    "used_cells": 73,
+    "sha256": "260a092e7bef78ad2005c766ed5c9c0e4cf48195ce4d99c86b5f2839cfbf5624"
+  },
+  "validation": "<repo>/assets/trials/wubai/codex-pet-v0/final/validation-extended.json",
+  "chroma_despill": "<repo>/assets/trials/wubai/codex-pet-v0/qa/chroma-despill-extended.json",
+  "contact_sheet": "<repo>/assets/trials/wubai/codex-pet-v0/qa/contact-sheet-extended.png",
+  "direction_sheet": "<repo>/assets/trials/wubai/codex-pet-v0/qa/look-directions.png",
+  "direction_semantics": "<repo>/assets/trials/wubai/codex-pet-v0/qa/direction-semantics.json",
+  "blind_direction_validation": "<repo>/assets/trials/wubai/codex-pet-v0/qa/direction-blind-validation.json",
+  "blind_review_resolution": "<repo>/assets/trials/wubai/codex-pet-v0/qa/blind-review-resolution.json",
+  "continuity": "<repo>/assets/trials/wubai/codex-pet-v0/qa/look-continuity.json",
+  "final_visual_qa": "<repo>/assets/trials/wubai/codex-pet-v0/qa/final-visual-qa.json",
+  "standard_row_review": "<repo>/assets/trials/wubai/codex-pet-v0/qa/review.json",
+  "package": "<repo>/assets/trials/wubai/codex-pet-v0/final/package",
+  "installation": {
+    "status": "installed",
+    "target": "<local-codex-pets>/wubai-v0",
+    "spritesheet_sha256": "260a092e7bef78ad2005c766ed5c9c0e4cf48195ce4d99c86b5f2839cfbf5624"
+  }
+}

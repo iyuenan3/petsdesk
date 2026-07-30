@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "action": "groom",
+  "attempts": [
+    {
+      "asset": "wubai-groom-v1",
+      "result": "revision-requested",
+      "problem": "舔爪和擦脸过程中交换了前爪。",
+      "evidence": "user-acceptance-v1.json"
+    },
+    {
+      "asset": "running-master-v2-source",
+      "result": "partial-source-only",
+      "problem": "第 0 至 3 帧保持同一只前爪，第 4 至 7 帧在擦脸阶段再次交换前爪。",
+      "evidence": "../generated/running-master-v2-source.png"
+    },
+    {
+      "asset": "wubai-groom-v2",
+      "result": "approved",
+      "strategy": "删除擦脸，只选择第 0 至 3 张完整身体帧，按 0,1,2,3,3,2,1,0 往返播放。",
+      "evidence": "user-acceptance-v2.json",
+      "forbiddenMethodsUsed": []
+    }
+  ]
+}

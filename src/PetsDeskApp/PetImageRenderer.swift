@@ -6,11 +6,16 @@ import QuartzCore
 @MainActor
 final class PetRenderAssets {
   let manifest: PetManifest
+  let previewSequence: AnimationPreviewSequence?
   private let framesDirectoryURL: URL
   private var frameCache: [String: PetRenderFrame] = [:]
 
   init(pet: LoadedPet) {
     manifest = pet.manifest
+    previewSequence = AnimationPreviewSequence(
+      environment: ProcessInfo.processInfo.environment,
+      availableAnimations: Set(pet.manifest.animations.keys)
+    )
     framesDirectoryURL = pet.directoryURL.appendingPathComponent(
       "frames",
       isDirectory: true
@@ -81,6 +86,45 @@ final class PetRenderAssets {
 
   private func preferredAnimation(_ names: [String]) -> String {
     names.first { manifest.animations[$0] != nil } ?? "idle"
+  }
+}
+
+struct AnimationPreviewSequence {
+  let animationNames: [String]
+  let secondsPerAnimation: TimeInterval
+
+  init?(
+    environment: [String: String],
+    availableAnimations: Set<String>
+  ) {
+    let names =
+      environment["PETSDESK_PREVIEW_ACTIONS"]?
+      .split(separator: ",")
+      .map {
+        $0.trimmingCharacters(in: .whitespacesAndNewlines)
+      }
+      .filter {
+        !$0.isEmpty && availableAnimations.contains($0)
+      }
+      ?? []
+    guard !names.isEmpty else {
+      return nil
+    }
+    animationNames = names
+    let configuredSeconds = Double(
+      environment["PETSDESK_PREVIEW_ACTION_SECONDS"] ?? ""
+    )
+    secondsPerAnimation = min(
+      30,
+      max(0.5, configuredSeconds ?? 2.5)
+    )
+  }
+
+  func animationName(at elapsed: TimeInterval) -> String {
+    let index =
+      Int(max(0, elapsed) / secondsPerAnimation)
+      % animationNames.count
+    return animationNames[index]
   }
 }
 
@@ -174,6 +218,8 @@ final class ImagePetView: InteractivePetView {
     ProcessInfo.processInfo.systemUptime
   private var currentFrame: PetRenderFrame?
   private var facing: DefaultFacing
+  private let previewStartedAt =
+    ProcessInfo.processInfo.systemUptime
 
   init?(
     petID: String,
@@ -280,10 +326,18 @@ final class ImagePetView: InteractivePetView {
   }
 
   override func advanceAnimation(at time: TimeInterval) {
+    updatePreviewAnimation(at: time)
     guard
       let animation = assets.animation(named: currentAnimationName),
       !animation.frames.isEmpty
     else {
+      return
+    }
+
+    if currentAnimationName == "look-at",
+      animation.frames.count == 16
+    {
+      displayLookAtFrame(from: animation)
       return
     }
 
@@ -308,7 +362,10 @@ final class ImagePetView: InteractivePetView {
   }
 
   private var isHorizontallyMirrored: Bool {
-    effectiveFacing != assets.manifest.art.defaultFacing
+    if currentAnimationName == "look-at" {
+      return false
+    }
+    return effectiveFacing != assets.manifest.art.defaultFacing
   }
 
   private var effectiveFacing: DefaultFacing {
@@ -323,20 +380,71 @@ final class ImagePetView: InteractivePetView {
   }
 
   private func refreshAppearance(resetAnimation: Bool) {
-    let animationName = assets.animationName(
-      for: action,
-      presentation: presentation
-    )
+    let now = ProcessInfo.processInfo.systemUptime
+    let animationName = resolvedAnimationName(at: now)
     if resetAnimation || currentAnimationName != animationName {
       currentAnimationName = animationName
       animationFrameCursor = 0
-      lastAnimationAdvanceAt =
-        ProcessInfo.processInfo.systemUptime
+      lastAnimationAdvanceAt = now
     }
     advanceAnimation(at: lastAnimationAdvanceAt)
     updateMirroring()
     updateBadge()
     updateBreathing()
+  }
+
+  private func resolvedAnimationName(at time: TimeInterval) -> String {
+    if presentation == .active,
+      let sequence = assets.previewSequence
+    {
+      return sequence.animationName(at: time - previewStartedAt)
+    }
+    return assets.animationName(
+      for: action,
+      presentation: presentation
+    )
+  }
+
+  private func updatePreviewAnimation(at time: TimeInterval) {
+    guard presentation == .active,
+      assets.previewSequence != nil
+    else {
+      return
+    }
+    let animationName = resolvedAnimationName(at: time)
+    guard animationName != currentAnimationName else {
+      return
+    }
+    currentAnimationName = animationName
+    animationFrameCursor = 0
+    lastAnimationAdvanceAt = time
+    updateMirroring()
+    updateBadge()
+    updateBreathing()
+  }
+
+  private func displayLookAtFrame(
+    from animation: AnimationDefinition
+  ) {
+    guard let window else {
+      displayFrame(named: animation.frames[0])
+      return
+    }
+    let petCenter = CGPoint(
+      x: window.frame.midX,
+      y: window.frame.midY
+    )
+    let pointer = NSEvent.mouseLocation
+    let deltaX = pointer.x - petCenter.x
+    let deltaY = pointer.y - petCenter.y
+    var degrees = atan2(deltaX, deltaY) * 180 / .pi
+    if degrees < 0 {
+      degrees += 360
+    }
+    let index =
+      Int((degrees / 22.5).rounded())
+      % animation.frames.count
+    displayFrame(named: animation.frames[index])
   }
 
   private func displayFrame(named name: String) {
@@ -364,6 +472,10 @@ final class ImagePetView: InteractivePetView {
     let symbol: String
     if isPettingFeedbackActive {
       symbol = "♡"
+    } else if assets.previewSequence != nil,
+      presentation == .active
+    {
+      symbol = ""
     } else {
       symbol =
         switch action {
@@ -380,14 +492,15 @@ final class ImagePetView: InteractivePetView {
   }
 
   private func updateBreathing() {
+    let frameCount =
+      assets.animation(named: currentAnimationName)?.frames.count
+      ?? 0
     let shouldBreathe =
       presentation == .active
-      && [
-        BehaviorAction.idle,
-        .sleep,
-        .socialRest,
-        .pettingResponse,
-      ].contains(action)
+      && frameCount == 1
+      && ["idle", "sleep", "petting-response"].contains(
+        currentAnimationName
+      )
     let animationKey = "petsdesk.breathing"
     if shouldBreathe {
       guard contentLayer.animation(forKey: animationKey) == nil else {

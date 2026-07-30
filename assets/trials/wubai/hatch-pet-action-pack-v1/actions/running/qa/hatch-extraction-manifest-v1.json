@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "source": "../generated/running-master-v1-source.png",
+  "actionState": "running",
+  "extractionProfile": "hatch-pet-components-8-frame",
+  "hatchStateAliasUsedForFrameCount": "running-right",
+  "chromaKey": {
+    "hex": "#00FFFF",
+    "threshold": 96
+  },
+  "method": "components",
+  "frames": [
+    "../frames/running/00.png",
+    "../frames/running/01.png",
+    "../frames/running/02.png",
+    "../frames/running/03.png",
+    "../frames/running/04.png",
+    "../frames/running/05.png",
+    "../frames/running/06.png",
+    "../frames/running/07.png"
+  ],
+  "note": "Hatch Pet 标准 running 固定为 6 帧，PetsDesk 将其语义解释为 groom 并扩展到 8 帧。组件提取后身体高度和支撑基线稳定，不需要 stable-slots 修正。"
+}

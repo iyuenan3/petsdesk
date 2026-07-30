@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "asset": "wubai-look-at-v1",
+  "verdict": "approved",
+  "generationDecision": "reuse-existing-approved-hatch-v2-look-family",
+  "deterministicChecks": {
+    "v2AtlasValidation": "pass",
+    "chromaDespill": "pass",
+    "directionBlindHardCardinals": "pass",
+    "directionBlindOverall": "pass-with-reviewed-warnings",
+    "directionContinuity": "pass-with-reviewed-warnings"
+  },
+  "visualChecks": {
+    "identity": "pass",
+    "stableSeatedBase": "pass",
+    "allSixteenLabeledDirections": "pass",
+    "clockwiseProgression": "pass",
+    "wholeSpriteRotation": "absent",
+    "independentFinalVisualQa": "pass"
+  },
+  "acceptedWarnings": [
+    "337.5 的水平轴在盲测中较细微，标注顺序评审确认仍为可读的左上方向。",
+    "225 和 247.5 的垂直轴在盲测中较细微，标注顺序评审确认仍为可读的左下方向。",
+    "157.5 到 180 以及 337.5 到 000 的连续性指标为局部离群，但正常显示尺寸下没有可见跳位、缩放突变或身份变化。"
+  ],
+  "reviewMedia": {
+    "directionSheet": "wubai-look-at-v1.png"
+  }
+}

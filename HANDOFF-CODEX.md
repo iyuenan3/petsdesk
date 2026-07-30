@@ -1,6 +1,6 @@
 # 交接给 Codex · petsdesk
 
-> 2026-07-28 更新。项目已经进入 Swift/AppKit 技术原型阶段，真相源仍在 `AIREADME/`。
+> 2026-07-30 更新。项目已经进入 Swift/AppKit 技术原型阶段，真相源仍在 `AIREADME/`。
 
 ## 一句话
 
@@ -12,7 +12,7 @@
 2. `AIREADME/PRD.md`
 3. `AIREADME/SPEC.md`
 4. `AIREADME/ARCHITECTURE.md`
-5. `AIREADME/DECISIONS.md` 的 ADR-014..032
+5. `AIREADME/DECISIONS.md` 的 ADR-014..037
 6. `AIREADME/ROADMAP.md`
 
 ## 当前代码
@@ -50,8 +50,11 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 - 激光笔、逗猫棒、飞盘和零食接口。
 - 家庭包加载、坏宠物隔离、路径、schema、PNG alpha、尺寸、能力和关系校验。
 - 显式预览开关下的数据驱动 PNG/CALayer 渲染：帧序列、水平翻转、当前帧 alpha 命中、缓存和程序化轻微呼吸。
-- 五百单宠内部预览包：C1 站姿与已批准坐姿共用 720 × 614 画布和脚底基线，默认显示高度 120pt。
+- 五百单宠内部预览包：十项获批动作共用 720 × 614 画布和脚底锚点，默认显示高度 120pt；16 方向 `look-at` 可根据鼠标位置选帧。
 - 五百慢走 v1...v27 骨骼试验链已归档，照片式完整慢走骨骼生产路线按 ADR-030 停止。ADR-032 的九帧完整身体 v2 虽通过单帧和机械自审，但已被 Maxwell 以循环不连贯、帧数不足否决。ADR-033 的 RIFE 18 帧诊断又在前腿换重心区间出现半只脚和残影，单张新增交叉步姿势发生相位倒退；两者均被 Codex 自审淘汰，未写入项目候选目录。
+- ADR-036 已把后续内容生产统一切换到 Hatch Pet 完整身体动作行。`codex-pet-v0` 是不可覆盖基线，`hatch-pet-action-pack-v1` 逐动作保存 PetsDesk 可变帧母版；禁止继续骨骼、切腿、光流和自动补间。
+- ADR-037 已把十项获批动作接入五百预览家庭包。当前行为系统自然调用 `idle`、`run`、`sleep` 和 `groom`，其余动作先由通用预览环境变量轮播，不提前扩张行为评分。
+- 当前开发机已卸载 Blender 5.2.0，并删除项目专用 RIFE 临时目录。仓库中的旧 `.blend`、骨骼脚本和失败帧只用于历史复盘，不应尝试执行；`ffmpeg`、Python 和 Hatch Pet 依赖继续保留。
 - ADR-034 的三组件专用 2D 源只隔离验证前腿交叉。v5 为 24 帧、24fps，每条腿六个控制点、五段定长变形；机械与逐帧自审通过，但 Maxwell 判定运动仍不自然，并指出近侧外腿层级错误。v6...v8 修正或诊断层级后仍无法弥补肩胛、躯干承重、骨盆和后腿缺失，该实验已关闭。
 - 位移动画按实际窗口速度相对 manifest `speed` 连续调整播放速率；v25 换算为 39.70pt/s，预览声明 `speed=40`。
 - `Application Support/petsdesk/overrides.json` 本地覆盖。
@@ -65,8 +68,8 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 
 - 当前没有外接显示器，热插拔未做实机验收，只完成显示器新增、移除和尺寸变化模型测试。
 - 单屏全屏视频保护和多屏空闲屏迁移已移到 Next，不是当前 MVP。
-- 五百仍没有最终验收的走路循环。不得把 v25/v27 骨骼机械闸门、九帧完整身体 v2、RIFE 18 帧诊断或前腿交叉 v5...v8 称为正式素材。不继续自动补帧、批量生图、孤立调前腿或接入预览家庭包。
-- 正式九宠动画包和分层眨眼、耳朵、尾巴尚未实现。
+- 五百仍没有最终验收的走路循环。不得把 v25/v27 骨骼机械闸门、九帧完整身体 v2、RIFE 18 帧诊断或前腿交叉 v5...v8 称为正式素材。不继续自动补帧、批量生图或孤立调前腿。预览家庭包的 `walk` 当前只是获批站姿的静态安全回退。
+- 正式九宠动画包尚未实现。眨眼、耳朵、尾巴等可见解剖变化也按 Hatch Pet 完整身体帧处理，不再建立骨骼或肢体图层。
 - `top` 资源与相对 `POWER` 基线已完成，正式动画的 GPU、瓦特和真实电量仍需重跑。
 - 没有任何正式宠物图片、名字、性格或关系数据。
 
@@ -107,23 +110,26 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift run petsdesk
 - 已检查 52 张真实照片并建立视觉特征基线。
 - 第一轮 C 锁为 Maxwell 家庭包唯一 C1 画风母版，第二轮 A 仅作 120pt 可读性参考。
 - 首张正面坐姿一致性由 Maxwell 确认通过。
-- 后续采用少量完整姿势锚点与分层二次动画，一次只制作并验收一张，不批量生成。
+- 后续采用 Hatch Pet 完整身体动作行，一次只完善并验收一个动作，不批量重做整包。
 - 证据与提示词位于 `assets/trials/wubai/`，正式决策见 ADR-027。
 
-### 4. 重新选择完整动画制作路线
+### 4. 五百动作桌面验收与行为接线
 
-当前不要继续制作 v27，也不要批量制作其他完整动作：
+十项动作已接入家庭包，当前不要再回到骨骼、局部绑定或自动补帧路线：
 
-1. 专用可绑定 2D 前腿最小试验已被 Maxwell 否决。不要继续 v9，也不要再用静止主体评估孤立腿部自然度。
-2. 下一步必须先在专业逐帧动画、包含完整四肢和躯干承重的专业 2D 角色绑定、完整 3D 建模之间重新选路；这属于新的投入选择，不能从局部实验自动扩张。
-3. 完整走跑恢复前必须重新建立整体素材规格、成本和单动作人工闸门；v25/v26 只能作为反例。
-4. 有多个获批真实帧后再重跑 GPU、CPU、内存和电量。
+1. 先由 Maxwell 验收实际桌面比例、动作切换、循环节奏、鼠标视线跟随，以及拖拽和隐藏能否正确打断轮播。
+2. 验收后重跑单宠正式 PNG 的 CPU、GPU、内存和电量，不能沿用九只矢量占位的结论。
+3. 单独讨论 `greet`、`jump`、`disappointed`、`beg`、`inspect` 和 `look-at` 的触发条件、冷却与中断规则，再扩充行为枚举和评分。
+4. `walk` 仍是独立缺口。后续只能沿 Hatch Pet 完整身体帧路线逐项制作，不用已通过的 `run` 冒充慢走。
 
 当前预览启动：
 
 ```bash
 PETSDESK_HOUSEHOLD=households/maxwell-wubai-preview.petsdesk-family \
 PETSDESK_PNG_RENDERER=1 \
+PETSDESK_TEST_FREEZE_WORLD=1 \
+PETSDESK_PREVIEW_ACTIONS=idle,run,greet,jump,disappointed,beg,groom,inspect,look-at,sleep \
+PETSDESK_PREVIEW_ACTION_SECONDS=2.5 \
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
   swift run petsdesk
 ```

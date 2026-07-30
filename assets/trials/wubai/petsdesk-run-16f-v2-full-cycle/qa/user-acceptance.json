@@ -1,0 +1,20 @@
+{
+  "status": "user-approved",
+  "selectedAt": "2026-07-30",
+  "selectedBy": "Maxwell",
+  "action": "run",
+  "selectedFrames": "frames-seam-fixed/00.png...15.png",
+  "selectedPreview": "previews/running-right-16-full-cycle-seam-fixed.gif",
+  "decision": "定稿为五百正式奔跑动作",
+  "acceptedWarnings": [
+    "相邻动作相位跨度不完全均匀",
+    "相邻跨度变异系数为 0.3099",
+    "最大与最小相邻跨度比为 3.156"
+  ],
+  "rejectedReplacements": [
+    "frames-temporal-12",
+    "frames-temporal-10",
+    "../petsdesk-run-16f-v3-uniform-phase",
+    "../petsdesk-run-16f-v4-motion-template-transfer"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "name": "wubai-beg-v1",
+  "frameCount": 8,
+  "fps": 8.0,
+  "durationMs": 125,
+  "canvas": [
+    192,
+    208
+  ],
+  "unionBounds": [
+    21,
+    5,
+    170,
+    203
+  ],
+  "adjacentRms": [
+    106.0114,
+    89.0062,
+    59.8567,
+    49.7552,
+    81.691,
+    102.4946,
+    112.9878,
+    59.7622
+  ],
+  "seamRms": 59.7622,
+  "outputs": {
+    "fullGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waiting/qa/wubai-beg-v1.gif",
+    "runtimeGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waiting/qa/wubai-beg-v1-120pt-retina.gif",
+    "contactSheet": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/waiting/qa/wubai-beg-v1-contact-sheet.png"
+  }
+}

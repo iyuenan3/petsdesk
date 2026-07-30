@@ -12,7 +12,9 @@
   },
   "capabilities": [
     "walk",
+    "run",
     "sleep",
+    "groom",
     "held",
     "fall",
     "land",
@@ -21,30 +23,153 @@
   ],
   "animations": {
     "idle": {
-      "frames": ["idle_00"],
+      "frames": [
+        "idle_00",
+        "idle_01",
+        "idle_02",
+        "idle_03",
+        "idle_04",
+        "idle_05",
+        "idle_06",
+        "idle_07"
+      ],
+      "fps": 4,
       "loop": true
     },
     "walk": {
+      "frames": ["idle_00"],
+      "loop": true
+    },
+    "run": {
       "frames": [
-        "walk_00",
-        "walk_01",
-        "walk_02",
-        "walk_03",
-        "walk_04",
-        "walk_05",
-        "walk_06",
-        "walk_07",
-        "walk_08",
-        "walk_09",
-        "walk_10",
-        "walk_11"
+        "run_00",
+        "run_01",
+        "run_02",
+        "run_03",
+        "run_04",
+        "run_05",
+        "run_06",
+        "run_07",
+        "run_08",
+        "run_09",
+        "run_10",
+        "run_11",
+        "run_12",
+        "run_13",
+        "run_14",
+        "run_15"
       ],
-      "fps": 12,
+      "fps": 16.6666666667,
       "loop": true,
-      "speed": 40
+      "speed": 115
+    },
+    "greet": {
+      "frames": [
+        "greet_00",
+        "greet_01",
+        "greet_02",
+        "greet_03",
+        "greet_04",
+        "greet_05",
+        "greet_06",
+        "greet_07"
+      ],
+      "fps": 10,
+      "loop": false
+    },
+    "jump": {
+      "frames": [
+        "jump_00",
+        "jump_01",
+        "jump_02",
+        "jump_03",
+        "jump_04",
+        "jump_05",
+        "jump_06",
+        "jump_07"
+      ],
+      "fps": 10,
+      "loop": false
+    },
+    "disappointed": {
+      "frames": [
+        "disappointed_00",
+        "disappointed_01",
+        "disappointed_02",
+        "disappointed_03",
+        "disappointed_04",
+        "disappointed_05",
+        "disappointed_06",
+        "disappointed_07"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "beg": {
+      "frames": [
+        "beg_00",
+        "beg_01",
+        "beg_02",
+        "beg_03",
+        "beg_04",
+        "beg_05",
+        "beg_06",
+        "beg_07"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "groom": {
+      "frames": [
+        "groom_00",
+        "groom_01",
+        "groom_02",
+        "groom_03",
+        "groom_04",
+        "groom_05",
+        "groom_06",
+        "groom_07"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "inspect": {
+      "frames": [
+        "inspect_00",
+        "inspect_01",
+        "inspect_02",
+        "inspect_03",
+        "inspect_04",
+        "inspect_05",
+        "inspect_06",
+        "inspect_07"
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "look-at": {
+      "frames": [
+        "look_at_00",
+        "look_at_01",
+        "look_at_02",
+        "look_at_03",
+        "look_at_04",
+        "look_at_05",
+        "look_at_06",
+        "look_at_07",
+        "look_at_08",
+        "look_at_09",
+        "look_at_10",
+        "look_at_11",
+        "look_at_12",
+        "look_at_13",
+        "look_at_14",
+        "look_at_15"
+      ],
+      "loop": false
     },
     "sleep": {
-      "frames": ["sit_00"],
+      "frames": ["sleep_00"],
       "loop": true
     },
     "held": {

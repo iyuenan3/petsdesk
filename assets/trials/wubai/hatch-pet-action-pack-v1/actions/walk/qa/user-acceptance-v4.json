@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "recordedAt": "2026-07-30",
+  "status": "rejected-by-user",
+  "candidate": "walk-v4-targeted/wubai-walk-v4-targeted-120pt-retina.gif",
+  "feedback": "效果还是不太好。我刚刚在五百素材库中增加了一段视频素材：微信视频2026-07-30_223611_163.mp4，你看一下",
+  "interpretation": [
+    "增加帧数没有解决不自然的问题",
+    "v4 的关键姿势与五百真实慢走不符",
+    "后续必须以新增真实视频的步幅、落脚顺序、躯干稳定性和尾巴姿态为准"
+  ]
+}

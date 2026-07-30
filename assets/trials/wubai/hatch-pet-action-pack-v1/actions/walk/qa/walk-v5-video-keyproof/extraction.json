@@ -1,0 +1,126 @@
+{
+  "ok": true,
+  "sources": [
+    "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v5-video-keyproof-source.png"
+  ],
+  "families": 1,
+  "frameCount": 6,
+  "order": [
+    "K0",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+  ],
+  "twoThirdsOverrideIndices": [],
+  "frameSize": [
+    192,
+    208
+  ],
+  "edgeFrames": [],
+  "registration": {
+    "familyScaleFactors": [
+      1.0
+    ],
+    "sharedScale": 0.64311,
+    "placements": [
+      {
+        "family": 0,
+        "pose": 0,
+        "sourceSize": [
+          282,
+          227
+        ],
+        "targetSize": [
+          181,
+          146
+        ],
+        "targetPosition": [
+          6,
+          52
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 1,
+        "sourceSize": [
+          283,
+          232
+        ],
+        "targetSize": [
+          182,
+          149
+        ],
+        "targetPosition": [
+          5,
+          49
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 2,
+        "sourceSize": [
+          277,
+          226
+        ],
+        "targetSize": [
+          178,
+          145
+        ],
+        "targetPosition": [
+          7,
+          53
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 3,
+        "sourceSize": [
+          275,
+          229
+        ],
+        "targetSize": [
+          177,
+          147
+        ],
+        "targetPosition": [
+          8,
+          51
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 4,
+        "sourceSize": [
+          274,
+          227
+        ],
+        "targetSize": [
+          176,
+          146
+        ],
+        "targetPosition": [
+          8,
+          52
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 5,
+        "sourceSize": [
+          249,
+          230
+        ],
+        "targetSize": [
+          160,
+          148
+        ],
+        "targetPosition": [
+          16,
+          50
+        ]
+      }
+    ]
+  }
+}

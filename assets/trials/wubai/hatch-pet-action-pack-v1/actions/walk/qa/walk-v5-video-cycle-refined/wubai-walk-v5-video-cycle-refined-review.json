@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "name": "wubai-walk-v5-video-cycle-refined",
+  "frameCount": 13,
+  "fps": 15.0,
+  "durationMs": 67,
+  "canvas": [
+    192,
+    208
+  ],
+  "unionBounds": [
+    6,
+    54,
+    187,
+    198
+  ],
+  "adjacentRms": [
+    90.3225,
+    96.3957,
+    89.3447,
+    97.5051,
+    84.1338,
+    93.1486,
+    86.6232,
+    88.082,
+    80.594,
+    89.6669,
+    88.0755,
+    96.6629,
+    89.4012
+  ],
+  "seamRms": 89.4012,
+  "outputs": {
+    "fullGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/qa/walk-v5-video-cycle-refined/wubai-walk-v5-video-cycle-refined.gif",
+    "runtimeGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/qa/walk-v5-video-cycle-refined/wubai-walk-v5-video-cycle-refined-120pt-retina.gif",
+    "contactSheet": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/qa/walk-v5-video-cycle-refined/wubai-walk-v5-video-cycle-refined-contact-sheet.png"
+  }
+}

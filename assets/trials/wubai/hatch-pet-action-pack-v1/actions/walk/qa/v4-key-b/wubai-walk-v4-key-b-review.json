@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "name": "wubai-walk-v4-key-b",
+  "frameCount": 6,
+  "fps": 3.0,
+  "durationMs": 333,
+  "canvas": [
+    192,
+    208
+  ],
+  "unionBounds": [
+    5,
+    56,
+    187,
+    198
+  ],
+  "adjacentRms": [
+    146.0567,
+    120.618,
+    126.8505,
+    136.1705,
+    124.5697,
+    136.5969
+  ],
+  "seamRms": 136.5969,
+  "outputs": {
+    "fullGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/qa/v4-key-b/wubai-walk-v4-key-b.gif",
+    "runtimeGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/qa/v4-key-b/wubai-walk-v4-key-b-120pt-retina.gif",
+    "contactSheet": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/qa/v4-key-b/wubai-walk-v4-key-b-contact-sheet.png"
+  }
+}

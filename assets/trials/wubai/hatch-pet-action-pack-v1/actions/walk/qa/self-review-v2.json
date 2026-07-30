@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "wubai-walk-v2-internal-review",
+  "status": "needs-user-review",
+  "source": "../generated/walk-master-v2-source.png",
+  "outputs": {
+    "runtimeGif": "walk-v2/wubai-walk-v2-120pt-retina.gif",
+    "fullGif": "walk-v2/wubai-walk-v2.gif",
+    "contactSheet": "walk-v2/wubai-walk-v2-contact-sheet.png",
+    "extractionReport": "extraction/extraction-report.json"
+  },
+  "mechanicalChecks": {
+    "foregroundComponents": 16,
+    "poseGroups": 16,
+    "edgeFrames": [],
+    "adjacentAreaRatioMax": 1.15,
+    "loopSeamDifference": 28.78,
+    "adjacentDifferenceMax": 38.02
+  },
+  "comparisonToV1": {
+    "adjacentAreaRatioMax": {
+      "v1": 1.22,
+      "v2": 1.15
+    },
+    "loopSeamDifference": {
+      "v1": 41.0,
+      "v2": 28.78
+    }
+  },
+  "visualChecks": {
+    "completeBodies": "pass",
+    "cropping": "pass",
+    "obviousAnatomyDefect": "pass",
+    "scaleStability": "pass with minor variation",
+    "loopContinuity": "pass for user review",
+    "fourBeatGaitContinuity": "needs user review",
+    "nearFarLimbOcclusion": "needs user review",
+    "uniformTemporalSpacing": "needs user review"
+  },
+  "note": "v2 已修正 v1 的主要首尾跳变和体型漂移。侧视角下远侧腿有时被近侧腿遮住，四拍步态在 120pt 下可能不够鲜明，因此不自动锁定。"
+}

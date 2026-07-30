@@ -14,6 +14,66 @@
     households/maxwell-wubai-preview.petsdesk-family/pets/wubai/frames
 ```
 
+## 五百已选奔跑循环归一化
+
+`prepare_wubai_selected_run.py` 将 Maxwell 选定的 16 帧首尾修复版放入 720×614
+公共画布。它保留源动作顺序、帧数和空间偏移，不生成、插值或删减姿势。
+
+```bash
+/path/to/bundled/python3 tools/prepare_wubai_selected_run.py \
+  --input \
+    assets/trials/wubai/petsdesk-run-16f-v2-full-cycle/frames-seam-fixed \
+  --output \
+    households/maxwell-wubai-preview.petsdesk-family/pets/wubai/frames
+```
+
+输出为 `run_00.png` 至 `run_15.png`。家庭包按约 16.67 FPS、960 毫秒循环和
+115pt/s 基准移动速度播放。
+
+## 五百已选睡觉姿势归一化
+
+`prepare_wubai_selected_sleep.py` 将 Maxwell 通过的单张睡觉姿势锚点放入
+720 × 614 公共画布，并把身体底部对齐到 y=593。它不重绘或插值，睡眠呼吸由
+运行时继续驱动。
+
+```bash
+/path/to/bundled/python3 tools/prepare_wubai_selected_sleep.py \
+  --input assets/trials/wubai/sleep-anchor-v1/sleep-anchor-v1.png \
+  --output \
+    households/maxwell-wubai-preview.petsdesk-family/pets/wubai/frames/sleep_00.png
+```
+
+## 五百获批 Hatch 动作安装
+
+`prepare_wubai_hatch_actions.py` 读取 `action-map.json` 中全部已通过母版，把七条
+时间动作与 16 张方向帧安装到五百预览家庭包。它对 192 × 208 完整身体单元格使用
+共享缩放和水平注册，从原始 Hatch 图集提取方向帧，不读取带标签的 QA 大图。
+
+```bash
+/path/to/bundled/python3 tools/prepare_wubai_hatch_actions.py \
+  --action-pack assets/trials/wubai/hatch-pet-action-pack-v1 \
+  --output \
+    households/maxwell-wubai-preview.petsdesk-family/pets/wubai/frames
+```
+
+脚本拒绝未通过的母版、缺帧、错误画布、空帧和触碰目标画布边缘的输出。它不生成、
+插值、切肢体或做局部形变。
+
+## Hatch Pet 可变帧动作评审
+
+`build_hatch_action_review.py` 为一条 PetsDesk 高帧母版生成原尺寸 GIF、120pt Retina
+GIF、接触表和相邻帧差异报告。它只读取已经由 Hatch Pet 拆出的完整身体透明帧，
+不生成、插值或改变动作。
+
+```bash
+/path/to/bundled/python3 tools/build_hatch_action_review.py \
+  --frames assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/frames \
+  --output assets/trials/wubai/hatch-pet-action-pack-v1/actions/waving/qa \
+  --name wubai-greet-v1 \
+  --fps 10 \
+  --expected-frames 8
+```
+
 ## 五百二维骨骼慢走
 
 这一管线已经停止，只保留用于复现 ADR-030 的失败试验；不得把输出当成获批素材。当前脚本对应 v26 的 C1 四肢重拆，PetsDesk 运行时仍只加载输出的 PNG。
@@ -176,3 +236,30 @@ top -l 6 -s 1 -pid <PID> -stats pid,cpu,mem,power
 | 全员隐藏 | 约 0.35% | 18 MB | 中位数约 0.1 |
 
 `POWER` 是 macOS `top` 的相对影响指标，不是瓦特。正式动画素材接入后必须重跑 CPU、GPU、内存和电量。
+
+## 真实宠物视频前景分割
+
+`extract_pet_foreground.swift` 使用 macOS Apple Vision 的前景实例分割，把真实宠物
+视频帧输出为带透明通道的 PNG。它只分割前景，不插值、不改变姿势。
+
+当前 macOS 26 环境需要使用 Xcode 自带且与 SDK 匹配的 Swift 编译器：
+
+```bash
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+  xcrun swiftc \
+  -parse-as-library \
+  -module-cache-path /private/tmp/petsdesk-swift-module-cache \
+  tools/extract_pet_foreground.swift \
+  -o /private/tmp/petsdesk-extract-pet-foreground
+```
+
+处理单帧或多组输入输出：
+
+```bash
+/private/tmp/petsdesk-extract-pet-foreground \
+  input-01.png output-01.png \
+  input-02.png output-02.png
+```
+
+Vision 的前景模型需要访问系统机器学习资源。在受限沙箱中可能出现 ANE 模型加载
+失败，应用侧或本机终端应在正常 macOS 权限环境中运行。

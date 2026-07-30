@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "wubai-walk-v5-video-motion-proof",
+  "status": "motion-pass-needs-user-review",
+  "output": {
+    "frames": "../frames/walk-v5-video-cycle-refined",
+    "runtimeGif": "walk-v5-video-cycle-refined-12fps/wubai-walk-v5-video-cycle-refined-12fps-120pt-retina.gif",
+    "fullGif": "walk-v5-video-cycle-refined-12fps/wubai-walk-v5-video-cycle-refined-12fps.gif",
+    "contactSheet": "walk-v5-video-cycle-refined-12fps/wubai-walk-v5-video-cycle-refined-12fps-contact-sheet.png",
+    "mechanicalReview": "walk-v5-video-cycle-refined-12fps/wubai-walk-v5-video-cycle-refined-12fps-review.json"
+  },
+  "playback": {
+    "frameCount": 13,
+    "fps": 12,
+    "frameDurationMs": 83,
+    "cycleDurationMs": 1079
+  },
+  "mechanicalChecks": {
+    "adjacentRmsMin": 80.594,
+    "adjacentRmsMax": 97.5051,
+    "loopSeamRms": 89.4012,
+    "loopSeamWithinAdjacentRange": true
+  },
+  "motionChecks": {
+    "realFourBeatWalk": "pass",
+    "limbAttachment": "pass-from-source-video",
+    "nearFarOcclusion": "pass-from-source-video",
+    "torsoContinuity": "pass",
+    "tailContinuity": "pass",
+    "loopContinuity": "pass",
+    "slowPlaybackRead": "pass"
+  },
+  "knownLimitations": [
+    "这是动作原型，不是最终 Hatch Pet 统一画风",
+    "前景边缘仍有少量室内环境色",
+    "个别脚部保留了源视频运动模糊",
+    "源视频为轻微俯视角，最终资产仍需统一侧视视觉"
+  ],
+  "verdict": "真实步态与回环通过内部动作审核，等待 Maxwell 先确认动作方向，再处理画风和边缘。"
+}

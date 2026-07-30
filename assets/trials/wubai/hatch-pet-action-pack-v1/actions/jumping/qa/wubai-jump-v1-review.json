@@ -1,0 +1,33 @@
+{
+  "ok": true,
+  "name": "wubai-jump-v1",
+  "frameCount": 8,
+  "fps": 10.0,
+  "durationMs": 100,
+  "canvas": [
+    192,
+    208
+  ],
+  "unionBounds": [
+    53,
+    5,
+    138,
+    203
+  ],
+  "adjacentRms": [
+    111.2835,
+    154.2718,
+    154.2737,
+    117.2326,
+    177.3375,
+    179.6846,
+    116.9637,
+    28.8457
+  ],
+  "seamRms": 28.8457,
+  "outputs": {
+    "fullGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/jumping/qa/wubai-jump-v1.gif",
+    "runtimeGif": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/jumping/qa/wubai-jump-v1-120pt-retina.gif",
+    "contactSheet": "<repo>/assets/trials/wubai/hatch-pet-action-pack-v1/actions/jumping/qa/wubai-jump-v1-contact-sheet.png"
+  }
+}

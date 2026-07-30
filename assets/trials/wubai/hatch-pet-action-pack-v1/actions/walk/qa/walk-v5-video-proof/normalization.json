@@ -1,0 +1,338 @@
+{
+  "ok": true,
+  "frameCount": 18,
+  "canvas": [
+    192,
+    208
+  ],
+  "targetHeight": 146,
+  "targetBaseline": 198,
+  "edgeContractPixelsAtSource": 2,
+  "sharedScale": 0.440191,
+  "frames": [
+    {
+      "index": 0,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/01.png",
+      "sourceBounds": [
+        386,
+        332,
+        804,
+        642
+      ],
+      "targetSize": [
+        184,
+        136
+      ],
+      "targetPosition": [
+        4,
+        62
+      ]
+    },
+    {
+      "index": 1,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/02.png",
+      "sourceBounds": [
+        399,
+        338,
+        811,
+        644
+      ],
+      "targetSize": [
+        181,
+        135
+      ],
+      "targetPosition": [
+        6,
+        63
+      ]
+    },
+    {
+      "index": 2,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/03.png",
+      "sourceBounds": [
+        404,
+        339,
+        814,
+        645
+      ],
+      "targetSize": [
+        180,
+        135
+      ],
+      "targetPosition": [
+        6,
+        63
+      ]
+    },
+    {
+      "index": 3,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/04.png",
+      "sourceBounds": [
+        409,
+        342,
+        814,
+        638
+      ],
+      "targetSize": [
+        178,
+        130
+      ],
+      "targetPosition": [
+        7,
+        68
+      ]
+    },
+    {
+      "index": 4,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/05.png",
+      "sourceBounds": [
+        419,
+        342,
+        816,
+        637
+      ],
+      "targetSize": [
+        175,
+        130
+      ],
+      "targetPosition": [
+        8,
+        68
+      ]
+    },
+    {
+      "index": 5,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/06.png",
+      "sourceBounds": [
+        424,
+        341,
+        826,
+        637
+      ],
+      "targetSize": [
+        177,
+        130
+      ],
+      "targetPosition": [
+        8,
+        68
+      ]
+    },
+    {
+      "index": 6,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/07.png",
+      "sourceBounds": [
+        424,
+        338,
+        834,
+        635
+      ],
+      "targetSize": [
+        180,
+        131
+      ],
+      "targetPosition": [
+        6,
+        67
+      ]
+    },
+    {
+      "index": 7,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/08.png",
+      "sourceBounds": [
+        434,
+        329,
+        846,
+        634
+      ],
+      "targetSize": [
+        181,
+        134
+      ],
+      "targetPosition": [
+        6,
+        64
+      ]
+    },
+    {
+      "index": 8,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/09.png",
+      "sourceBounds": [
+        449,
+        314,
+        859,
+        632
+      ],
+      "targetSize": [
+        180,
+        140
+      ],
+      "targetPosition": [
+        6,
+        58
+      ]
+    },
+    {
+      "index": 9,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/10.png",
+      "sourceBounds": [
+        471,
+        306,
+        871,
+        631
+      ],
+      "targetSize": [
+        176,
+        143
+      ],
+      "targetPosition": [
+        8,
+        55
+      ]
+    },
+    {
+      "index": 10,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/11.png",
+      "sourceBounds": [
+        484,
+        306,
+        883,
+        630
+      ],
+      "targetSize": [
+        176,
+        143
+      ],
+      "targetPosition": [
+        8,
+        55
+      ]
+    },
+    {
+      "index": 11,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/12.png",
+      "sourceBounds": [
+        490,
+        307,
+        896,
+        628
+      ],
+      "targetSize": [
+        179,
+        141
+      ],
+      "targetPosition": [
+        6,
+        57
+      ]
+    },
+    {
+      "index": 12,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/13.png",
+      "sourceBounds": [
+        495,
+        301,
+        906,
+        627
+      ],
+      "targetSize": [
+        181,
+        144
+      ],
+      "targetPosition": [
+        6,
+        54
+      ]
+    },
+    {
+      "index": 13,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/14.png",
+      "sourceBounds": [
+        509,
+        298,
+        914,
+        623
+      ],
+      "targetSize": [
+        178,
+        143
+      ],
+      "targetPosition": [
+        7,
+        55
+      ]
+    },
+    {
+      "index": 14,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/15.png",
+      "sourceBounds": [
+        528,
+        297,
+        921,
+        617
+      ],
+      "targetSize": [
+        173,
+        141
+      ],
+      "targetPosition": [
+        10,
+        57
+      ]
+    },
+    {
+      "index": 15,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/16.png",
+      "sourceBounds": [
+        551,
+        297,
+        926,
+        611
+      ],
+      "targetSize": [
+        165,
+        138
+      ],
+      "targetPosition": [
+        14,
+        60
+      ]
+    },
+    {
+      "index": 16,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/17.png",
+      "sourceBounds": [
+        566,
+        298,
+        928,
+        596
+      ],
+      "targetSize": [
+        159,
+        131
+      ],
+      "targetPosition": [
+        16,
+        67
+      ]
+    },
+    {
+      "index": 17,
+      "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/frames/walk-v5-video-alpha/18.png",
+      "sourceBounds": [
+        556,
+        300,
+        931,
+        596
+      ],
+      "targetSize": [
+        165,
+        130
+      ],
+      "targetPosition": [
+        14,
+        68
+      ]
+    }
+  ]
+}

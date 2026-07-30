@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "reviewer": "independent-final-visual-qa",
+  "warnings": [
+    "Blind reviewers found the secondary axis subtle at 337.5, 225, and 247.5; labeled ordered-loop review confirms the intended quadrants.",
+    "Continuity metrics warn at 157.5 to 180 and 337.5 to 000; normal-size visual review finds no visible snap or scale pop."
+  ],
+  "directions": [
+    {"direction": "000", "expected": "up", "verdict": "pass", "reason": "Head, eyes, and muzzle clearly point upward."},
+    {"direction": "022.5", "expected": "up-right", "verdict": "pass", "reason": "Clear upward gaze with initial screen-right turn."},
+    {"direction": "045", "expected": "up-right", "verdict": "pass", "reason": "Balanced up-right head yaw and gaze."},
+    {"direction": "067.5", "expected": "up-right", "verdict": "pass", "reason": "Near-right profile retains a visible upward cue."},
+    {"direction": "090", "expected": "right", "verdict": "pass", "reason": "Unambiguous screen-right profile."},
+    {"direction": "112.5", "expected": "down-right", "verdict": "pass", "reason": "Screen-right turn transitions into a downward gaze."},
+    {"direction": "135", "expected": "down-right", "verdict": "pass", "reason": "Clear down-right gaze."},
+    {"direction": "157.5", "expected": "down-right", "verdict": "pass", "reason": "Strong down-right step immediately before down."},
+    {"direction": "180", "expected": "down", "verdict": "pass", "reason": "Frontal downward gaze."},
+    {"direction": "202.5", "expected": "down-left", "verdict": "pass", "reason": "Readable down-left cue."},
+    {"direction": "225", "expected": "down-left", "verdict": "pass", "reason": "Clear down-left head yaw and gaze."},
+    {"direction": "247.5", "expected": "down-left", "verdict": "pass", "reason": "Near-left profile retains a readable downward cue."},
+    {"direction": "270", "expected": "left", "verdict": "pass", "reason": "Unambiguous screen-left profile."},
+    {"direction": "292.5", "expected": "up-left", "verdict": "pass", "reason": "Screen-left pose transitions into a clear upward gaze."},
+    {"direction": "315", "expected": "up-left", "verdict": "pass", "reason": "Clear up-left gaze."},
+    {"direction": "337.5", "expected": "up-left", "verdict": "pass", "reason": "Readable up-left step before wrapping into 000."}
+  ]
+}

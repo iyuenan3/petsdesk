@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "reviewedAt": "2026-07-30",
+  "status": "rejected-internal-review",
+  "multiPoseSheet": {
+    "source": "../generated/walk-v5-video-keyproof-source.png",
+    "preview": "walk-v5-video-keyproof/wubai-walk-v5-video-keyproof-120pt-retina.gif",
+    "issues": [
+      "后腿姿势被多次重复，没有逐格匹配真实视频",
+      "末帧躯干明显缩短",
+      "首尾差异是整段最大值"
+    ]
+  },
+  "singlePhaseEdits": {
+    "sources": [
+      "../generated/walk-v5-video-single-phase/phase-1.600.png",
+      "../generated/walk-v5-video-single-phase/phase-2.200.png"
+    ],
+    "issues": [
+      "单帧生图仍会把不同真实相位概括成相似的通用走路姿势",
+      "1.800 秒真实帧的前爪已收回胸下，生成结果仍沿用 1.600 秒的伸腿姿势"
+    ]
+  },
+  "decision": "停止用生图补 walk 动作相位，改用真实视频前景分割原型。"
+}

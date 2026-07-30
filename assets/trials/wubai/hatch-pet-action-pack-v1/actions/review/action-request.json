@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "wubai-inspect-v1",
+  "hatchState": "review",
+  "petsdeskAction": "inspect",
+  "frameCount": 8,
+  "targetFps": 8,
+  "loop": true,
+  "status": "approved",
+  "references": [
+    {"path": "../../../codex-pet-v0/references/canonical-base.png", "role": "canonical identity"},
+    {"path": "../../../codex-pet-v0/decoded/review.png", "role": "approved Hatch Pet inspection six-pose baseline"},
+    {"path": "references/layout-guide-8.png", "role": "eight-slot layout only"},
+    {"path": "<local-pet-references>/IMG_0317.jpeg", "role": "real full-body seated posture"},
+    {"path": "<local-pet-references>/IMG_0392.jpeg", "role": "real seated face, folded ears and upper-body proportions"}
+  ],
+  "output": "generated/review-master-v1-source.png",
+  "qa": {
+    "required": [
+      "same-pet identity",
+      "eight separated complete poses",
+      "clear deliberate inspection semantics",
+      "stable paws and body registration",
+      "equal time-step progression",
+      "first-last loop continuity",
+      "distinct from idle and beg",
+      "120pt readability"
+    ]
+  },
+  "selectedSource": "generated/review-master-v1-source.png",
+  "generationQaNote": "v1 的八个完整身体姿势保持同一只五百、稳定坐姿与右侧尾巴。为消除左右直切，最终时间行只复用其中的完整姿势，并明确插入回中阶段。",
+  "extractionMethod": "components-with-whole-frame-selection",
+  "frameSelection": [
+    0,
+    1,
+    2,
+    1,
+    0,
+    6,
+    5,
+    7
+  ],
+  "review": "qa/wubai-inspect-v1-review.json",
+  "userAcceptance": "qa/user-acceptance.json"
+}

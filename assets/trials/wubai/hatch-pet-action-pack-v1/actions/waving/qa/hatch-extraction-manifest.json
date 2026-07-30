@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "source": "../generated/waving-master-v1-source.png",
+  "actionState": "waving",
+  "extractionProfile": "hatch-pet-stable-slots-8-frame",
+  "hatchStateAliasUsedForFrameCount": "running-right",
+  "chromaKey": {
+    "hex": "#00FFFF",
+    "threshold": 96
+  },
+  "method": "stable-slots",
+  "frames": [
+    "../frames/waving/00.png",
+    "../frames/waving/01.png",
+    "../frames/waving/02.png",
+    "../frames/waving/03.png",
+    "../frames/waving/04.png",
+    "../frames/waving/05.png",
+    "../frames/waving/06.png",
+    "../frames/waving/07.png"
+  ],
+  "note": "Hatch Pet 标准 waving 固定为 4 帧，因此变量帧母版复用同一 8 槽提取配置。组件逐帧缩放会让抬爪帧身体变小，最终改用共享视口 stable-slots；动作语义仍是 waving。"
+}

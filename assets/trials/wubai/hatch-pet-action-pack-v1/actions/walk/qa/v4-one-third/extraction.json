@@ -1,0 +1,125 @@
+{
+  "ok": true,
+  "sources": [
+    "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v4-inbetweens-one-third-source.png"
+  ],
+  "families": 1,
+  "frameCount": 6,
+  "order": [
+    "K0",
+    "K1",
+    "K2",
+    "K3",
+    "K4",
+    "K5"
+  ],
+  "frameSize": [
+    192,
+    208
+  ],
+  "edgeFrames": [],
+  "registration": {
+    "familyScaleFactors": [
+      1.0
+    ],
+    "sharedScale": 0.509804,
+    "placements": [
+      {
+        "family": 0,
+        "pose": 0,
+        "sourceSize": [
+          357,
+          184
+        ],
+        "targetSize": [
+          182,
+          94
+        ],
+        "targetPosition": [
+          5,
+          104
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 1,
+        "sourceSize": [
+          351,
+          183
+        ],
+        "targetSize": [
+          179,
+          93
+        ],
+        "targetPosition": [
+          6,
+          105
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 2,
+        "sourceSize": [
+          355,
+          182
+        ],
+        "targetSize": [
+          181,
+          93
+        ],
+        "targetPosition": [
+          6,
+          105
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 3,
+        "sourceSize": [
+          341,
+          187
+        ],
+        "targetSize": [
+          174,
+          95
+        ],
+        "targetPosition": [
+          9,
+          103
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 4,
+        "sourceSize": [
+          330,
+          179
+        ],
+        "targetSize": [
+          168,
+          91
+        ],
+        "targetPosition": [
+          12,
+          107
+        ]
+      },
+      {
+        "family": 0,
+        "pose": 5,
+        "sourceSize": [
+          330,
+          182
+        ],
+        "targetSize": [
+          168,
+          93
+        ],
+        "targetPosition": [
+          12,
+          105
+        ]
+      }
+    ]
+  }
+}

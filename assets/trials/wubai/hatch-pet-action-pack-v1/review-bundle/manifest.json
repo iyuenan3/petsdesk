@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "pet": "wubai",
+  "createdAt": "2026-07-30",
+  "status": "walk-motion-proof-needs-user-review",
+  "finalVisualQa": "final-visual-qa-v5-motion-proof.json",
+  "completionAudit": "completion-audit-v5-motion-proof.json",
+  "lockedActions": [
+    "run",
+    "sleep",
+    "greet",
+    "jump",
+    "idle",
+    "disappointed",
+    "beg",
+    "groom",
+    "inspect",
+    "look-at"
+  ],
+  "reviewCandidates": [
+    "walk"
+  ],
+  "candidates": [
+    {
+      "action": "idle",
+      "media": "01-idle.gif",
+      "contactSheet": "01-idle-contact-sheet.png",
+      "sha256": "2d81c85eb38c128bd28c174ef0c7674f1b18c565b476ae083eeeeb4c780c4214",
+      "frames": 8,
+      "fps": 4,
+      "playback": "loop",
+      "sourceReview": "../actions/idle/qa/self-review.json",
+      "status": "approved"
+    },
+    {
+      "action": "disappointed",
+      "media": "02-disappointed.gif",
+      "contactSheet": "02-disappointed-contact-sheet.png",
+      "sha256": "361176d18f12f55c113ab47b6fd9b45bc8c1a2b1a7007a288ea0f85de8496ba8",
+      "frames": 8,
+      "fps": 8,
+      "playback": "once",
+      "sourceReview": "../actions/failed/qa/self-review.json",
+      "status": "approved"
+    },
+    {
+      "action": "beg",
+      "media": "03-beg.gif",
+      "contactSheet": "03-beg-contact-sheet.png",
+      "sha256": "3021771d1b8d4d0ee78e3a03a65a74da2c766e86004d32ab4818788aeb71e766",
+      "frames": 8,
+      "fps": 8,
+      "playback": "loop",
+      "sourceReview": "../actions/waiting/qa/self-review.json",
+      "status": "approved"
+    },
+    {
+      "action": "groom",
+      "media": "04-groom.gif",
+      "contactSheet": "04-groom-contact-sheet.png",
+      "sha256": "7c9da4b2d44f0286a89fb7cadfd3615a547f4e720a846eb1fe9699b36929aa3f",
+      "frames": 8,
+      "encodedFrames": 7,
+      "fps": 8,
+      "playback": "loop",
+      "sourceReview": "../actions/running/qa/self-review-v2.json",
+      "status": "approved"
+    },
+    {
+      "action": "inspect",
+      "media": "05-inspect.gif",
+      "contactSheet": "05-inspect-contact-sheet.png",
+      "sha256": "49e64fd3473efa02a70538410c471c76423f06e314e5b5feaf6f8843e632f477",
+      "frames": 8,
+      "fps": 8,
+      "playback": "loop",
+      "sourceReview": "../actions/review/qa/self-review.json",
+      "status": "approved"
+    },
+    {
+      "action": "look-at",
+      "media": "06-look-at-directions.png",
+      "sha256": "7b354c12ef341c399ccd37a24c2b376c9da3d5ededabc44f81a8fc8ed1d615a9",
+      "directions": 16,
+      "playback": "target-driven",
+      "sourceReview": "../actions/look-at/qa/self-review.json",
+      "status": "approved"
+    },
+    {
+      "action": "greet",
+      "media": "07-greet.gif",
+      "contactSheet": "07-greet-contact-sheet.png",
+      "sha256": "90cfb7471e08a2dbaff2c414ccf756a5b39246f55818591c8cf129b76addbf00",
+      "frames": 8,
+      "fps": 10,
+      "playback": "once",
+      "sourceReview": "../actions/waving/qa/self-review.json",
+      "status": "approved"
+    },
+    {
+      "action": "jump",
+      "media": "08-jump.gif",
+      "contactSheet": "08-jump-contact-sheet.png",
+      "sha256": "95f0261165d4ff9de4bec4e9ab42e60d4d9d19794c666c66128afe2138026ec3",
+      "frames": 8,
+      "fps": 10,
+      "playback": "once",
+      "sourceReview": "../actions/jumping/qa/self-review.json",
+      "status": "approved"
+    },
+    {
+      "action": "run",
+      "media": "09-run.gif",
+      "contactSheet": "09-run-contact-sheet.jpg",
+      "sha256": "df8779f0af7b1f30d228feee35d0f1a6ca2369c7845eb0377f07ae5a1cdc95d8",
+      "frames": 16,
+      "fps": 16.6666666667,
+      "playback": "loop",
+      "sourceReview": "../../petsdesk-run-16f-v2-full-cycle/qa/user-acceptance.json",
+      "status": "approved"
+    },
+    {
+      "action": "sleep",
+      "media": "10-sleep.png",
+      "sha256": "b8e6956326ce6a63143b4634f50b8a8707a5ff6996af698b037ef4851779793f",
+      "frames": 1,
+      "playback": "runtime-breathing",
+      "sourceReview": "../../sleep-anchor-v1/qa/user-acceptance.json",
+      "status": "approved"
+    },
+    {
+      "action": "walk",
+      "media": "11-walk-video-motion-proof.gif",
+      "contactSheet": "11-walk-video-motion-proof-contact-sheet.png",
+      "sha256": "7f42cfebdd1c43c73e47857b0fb42e772cf72eafcf101ce5bab788dace69dbca",
+      "frames": 13,
+      "fps": 12,
+      "playback": "loop",
+      "sourceReview": "../actions/walk/qa/self-review-v5-video-proof.json",
+      "assetStage": "motion-proof-not-final-style",
+      "status": "needs-user-review"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "source": "../generated/jumping-master-v1-source.png",
+  "actionState": "jumping",
+  "extractionProfile": "hatch-pet-stable-slots-8-frame",
+  "hatchStateAliasUsedForFrameCount": "running-right",
+  "chromaKey": {
+    "hex": "#00FFFF",
+    "threshold": 96
+  },
+  "method": "stable-slots",
+  "frames": [
+    "../frames/jumping/00.png",
+    "../frames/jumping/01.png",
+    "../frames/jumping/02.png",
+    "../frames/jumping/03.png",
+    "../frames/jumping/04.png",
+    "../frames/jumping/05.png",
+    "../frames/jumping/06.png",
+    "../frames/jumping/07.png"
+  ],
+  "note": "Hatch Pet 标准 jumping 固定为 5 帧，因此变量帧母版复用同一 8 槽提取配置。组件逐帧拟合会削弱跳跃高度，最终改用共享视口 stable-slots，保留原始纵向轨迹和统一尺度；动作语义仍是 jumping。"
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "asset": "wubai-inspect-v1",
+  "verdict": "approved",
+  "deterministicChecks": {
+    "frameCount": "pass",
+    "canvas": "pass",
+    "nonEmptyFrames": "pass",
+    "edgeClipping": "pass",
+    "componentInspection": "pass",
+    "wholeBodyFrameSelectionOnly": "pass",
+    "tailSideStability": "pass"
+  },
+  "visualChecks": {
+    "identity": "pass",
+    "completeBodies": "pass",
+    "inspectSemantics": "pass",
+    "rightCenterLeftCenterProgression": "pass",
+    "stableSeatedBase": "pass",
+    "firstLastContinuity": "pass",
+    "phaseUniformity": "pass"
+  },
+  "metrics": {
+    "fps": 8,
+    "frames": 8,
+    "adjacentRms": [
+      85.1953,
+      88.383,
+      88.383,
+      85.1953,
+      96.541,
+      97.9885,
+      93.6788,
+      80.33
+    ],
+    "seamRms": 80.33
+  },
+  "warning": "第 0 与第 4 帧复用正中姿势，第 1 与第 3 帧复用轻微右视姿势。这是为了用完整身体帧建立明确回中阶段，并避免生成母版的尾巴换侧，不会在播放中造成静止停顿。",
+  "reviewMedia": {
+    "runtimeGif": "wubai-inspect-v1-120pt-retina.gif",
+    "contactSheet": "wubai-inspect-v1-contact-sheet.png"
+  }
+}

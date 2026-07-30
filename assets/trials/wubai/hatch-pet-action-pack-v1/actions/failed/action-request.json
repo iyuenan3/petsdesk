@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "id": "wubai-disappointed-v1",
+  "hatchState": "failed",
+  "petsdeskAction": "disappointed",
+  "frameCount": 8,
+  "targetFps": 8,
+  "loop": false,
+  "status": "approved",
+  "references": [
+    {"path": "../../../codex-pet-v0/references/canonical-base.png", "role": "canonical identity"},
+    {"path": "../../../codex-pet-v0/decoded/failed.png", "role": "approved Hatch Pet action semantics and eight-pose baseline"},
+    {"path": "references/layout-guide-8.png", "role": "eight-slot layout only"},
+    {"path": "<local-pet-references>/IMG_0317.jpeg", "role": "real full-body seated posture"},
+    {"path": "<local-pet-references>/IMG_0392.jpeg", "role": "real seated face, folded ears and upper-body proportions"}
+  ],
+  "output": "generated/failed-master-v1-source.png",
+  "qa": {
+    "required": [
+      "same-pet identity",
+      "eight separated complete poses",
+      "clear miss-to-disappointment progression",
+      "healthy non-medical portrayal",
+      "equal time-step progression",
+      "no detached effects",
+      "120pt readability"
+    ]
+  },
+  "selectedSource": "generated/failed-master-v1-source.png",
+  "generationQaNote": "恰好 8 个完整分离且未裁切的五百姿势，身份、画风与纯色背景稳定，动作从期待、探取落空到温和低头接受的情绪进展完整，四肢和遮挡自然且无禁用效果。",
+  "extractionMethod": "stable-slots",
+  "review": "qa/wubai-disappointed-v1-review.json",
+  "userAcceptance": "qa/user-acceptance.json"
+}

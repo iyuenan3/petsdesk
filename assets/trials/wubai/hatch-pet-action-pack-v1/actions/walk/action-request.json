@@ -8,7 +8,7 @@
   "targetFps": 12,
   "targetSpeedPointsPerSecond": 28,
   "loop": true,
-  "status": "motion-approved-style-rework-in-progress",
+  "status": "motion-approved-style-candidate-awaiting-review",
   "references": [
     {
       "path": "inputs/canonical-base.png",
@@ -66,6 +66,14 @@
     "selfReview": "qa/self-review-v5-video-proof.json",
     "sourceAnalysis": "qa/video-reference-analysis-v5.json",
     "userAcceptance": "qa/user-acceptance-v5-motion.json"
+  },
+  "styleCandidate": {
+    "frames": "frames/walk-v6-eye-level-13f",
+    "fullGif": "qa/walk-v6-eye-level-13f/wubai-walk-v6-eye-level-13f-12fps.gif",
+    "contactSheet": "qa/walk-v6-eye-level-13f/wubai-walk-v6-eye-level-13f-contact-sheet.jpg",
+    "selfReview": "qa/self-review-v6-eye-level.json",
+    "status": "awaiting-user-review",
+    "doesNotReplaceApprovedMotionSource": true
   },
   "frames": "frames/walk-v5-video-cycle-refined",
   "previousAttempts": [

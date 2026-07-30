@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "candidate": "walk-v6-eye-level-13f",
+  "sourceMotion": "walk-v5-video-cycle-refined",
+  "status": "candidate-awaiting-user-review",
+  "passes": {
+    "frameCount": 13,
+    "fps": 12,
+    "wholeBodyFramesOnly": true,
+    "eyeLevelRightSideProfile": true,
+    "unifiedHatchPetRendering": true,
+    "transparentRuntimeFrames": true,
+    "edgeClipping": false
+  },
+  "lockedFromUserApprovedMotion": [
+    "13-frame real-video cycle",
+    "short-stride walk",
+    "upright tail",
+    "level torso",
+    "approximately 1.08-second loop"
+  ],
+  "internalReview": {
+    "camera": "pass",
+    "identityAndRendering": "pass",
+    "anatomy": "pass with normal far-side limb occlusion",
+    "temporalSpacing": "warning",
+    "loopSeam": "warning"
+  },
+  "continuityEvidence": {
+    "adjacentPixelDifferenceMean": 21.77,
+    "adjacentPixelDifferenceMin": 10.16,
+    "adjacentPixelDifferenceMax": 31.5,
+    "loopSeamDifference": 31.5,
+    "note": "Frames 00 and 01 are closer than the rest, while the 12-to-00 seam is the largest transition. User review should decide whether the animated result is acceptable before replacing the approved real-video motion source."
+  },
+  "outputs": {
+    "frames": "frames/walk-v6-eye-level-13f",
+    "gif": "qa/walk-v6-eye-level-13f/wubai-walk-v6-eye-level-13f-12fps.gif",
+    "contactSheet": "qa/walk-v6-eye-level-13f/wubai-walk-v6-eye-level-13f-contact-sheet.jpg",
+    "buildReport": "qa/walk-v6-eye-level-13f/review.json"
+  }
+}

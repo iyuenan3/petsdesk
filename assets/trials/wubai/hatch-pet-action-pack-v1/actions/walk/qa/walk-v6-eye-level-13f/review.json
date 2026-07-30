@@ -1,0 +1,276 @@
+{
+  "ok": true,
+  "frameCount": 13,
+  "frameSize": [
+    192,
+    208
+  ],
+  "fps": 12.0,
+  "frameDurationMs": 83,
+  "cycleDurationMs": 1079,
+  "view": "eye-level right-facing side profile",
+  "rendering": "whole-body Hatch Pet frame generation",
+  "edgeFrames": [],
+  "registration": {
+    "sharedScale": 0.165468,
+    "placements": [
+      {
+        "index": 0,
+        "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v6-eye-level-13f/00.png",
+        "sourceBounds": [
+          163,
+          150,
+          1183,
+          1031
+        ],
+        "targetSize": [
+          169,
+          146
+        ],
+        "targetPosition": [
+          12,
+          52
+        ]
+      },
+      {
+        "index": 1,
+        "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v6-eye-level-13f/01.png",
+        "sourceBounds": [
+          137,
+          150,
+          1150,
+          1025
+        ],
+        "targetSize": [
+          168,
+          145
+        ],
+        "targetPosition": [
+          12,
+          53
+        ]
+      },
+      {
+        "index": 2,
+        "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v6-eye-level-13f/02.png",
+        "sourceBounds": [
+          145,
+          203,
+          1178,
+          1018
+        ],
+        "targetSize": [
+          171,
+          135
+        ],
+        "targetPosition": [
+          10,
+          63
+        ]
+      },
+      {
+        "index": 3,
+        "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v6-eye-level-13f/03.png",
+        "sourceBounds": [
+          132,
+          189,
+          1148,
+          1008
+        ],
+        "targetSize": [
+          168,
+          136
+        ],
+        "targetPosition": [
+          12,
+          62
+        ]
+      },
+      {
+        "index": 4,
+        "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v6-eye-level-13f/04.png",
+        "sourceBounds": [
+          118,
+          243,
+          1147,
+          1000
+        ],
+        "targetSize": [
+          170,
+          125
+        ],
+        "targetPosition": [
+          11,
+          73
+        ]
+      },
+      {
+        "index": 5,
+        "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v6-eye-level-13f/05.png",
+        "sourceBounds": [
+          153,
+          226,
+          1143,
+          1022
+        ],
+        "targetSize": [
+          164,
+          132
+        ],
+        "targetPosition": [
+          14,
+          66
+        ]
+      },
+      {
+        "index": 6,
+        "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v6-eye-level-13f/06.png",
+        "sourceBounds": [
+          127,
+          199,
+          1154,
+          993
+        ],
+        "targetSize": [
+          170,
+          131
+        ],
+        "targetPosition": [
+          11,
+          67
+        ]
+      },
+      {
+        "index": 7,
+        "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v6-eye-level-13f/07.png",
+        "sourceBounds": [
+          131,
+          188,
+          1170,
+          1025
+        ],
+        "targetSize": [
+          172,
+          138
+        ],
+        "targetPosition": [
+          10,
+          60
+        ]
+      },
+      {
+        "index": 8,
+        "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v6-eye-level-13f/08.png",
+        "sourceBounds": [
+          113,
+          170,
+          1150,
+          1049
+        ],
+        "targetSize": [
+          172,
+          145
+        ],
+        "targetPosition": [
+          10,
+          53
+        ]
+      },
+      {
+        "index": 9,
+        "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v6-eye-level-13f/09.png",
+        "sourceBounds": [
+          106,
+          151,
+          1182,
+          1037
+        ],
+        "targetSize": [
+          178,
+          147
+        ],
+        "targetPosition": [
+          7,
+          51
+        ]
+      },
+      {
+        "index": 10,
+        "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v6-eye-level-13f/10.png",
+        "sourceBounds": [
+          100,
+          164,
+          1173,
+          986
+        ],
+        "targetSize": [
+          178,
+          136
+        ],
+        "targetPosition": [
+          7,
+          62
+        ]
+      },
+      {
+        "index": 11,
+        "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v6-eye-level-13f/11.png",
+        "sourceBounds": [
+          96,
+          168,
+          1156,
+          1005
+        ],
+        "targetSize": [
+          175,
+          138
+        ],
+        "targetPosition": [
+          8,
+          60
+        ]
+      },
+      {
+        "index": 12,
+        "source": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/generated/walk-v6-eye-level-13f/12.png",
+        "sourceBounds": [
+          75,
+          178,
+          1187,
+          1022
+        ],
+        "targetSize": [
+          184,
+          140
+        ],
+        "targetPosition": [
+          4,
+          58
+        ]
+      }
+    ]
+  },
+  "continuity": {
+    "adjacentPixelDifferenceMean": 21.77,
+    "adjacentPixelDifferenceMax": 31.5,
+    "adjacentPixelDifferences": [
+      10.16,
+      29.07,
+      24.34,
+      24.8,
+      13.02,
+      20.78,
+      19.93,
+      22.64,
+      26.26,
+      21.81,
+      18.03,
+      20.65,
+      31.5
+    ],
+    "loopSeamDifference": 31.5,
+    "adjacentAreaRatioMean": 1.045,
+    "adjacentAreaRatioMax": 1.11
+  },
+  "preview": "assets/trials/wubai/hatch-pet-action-pack-v1/actions/walk/qa/walk-v6-eye-level-13f/wubai-walk-v6-eye-level-13f-12fps.gif"
+}

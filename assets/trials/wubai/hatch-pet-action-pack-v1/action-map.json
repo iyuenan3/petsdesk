@@ -42,8 +42,8 @@
       "masterFrames": 13,
       "masterFps": 12,
       "loop": true,
-      "status": "motion-approved-style-rework-in-progress",
-      "assetStage": "motion-locked-final-style-pending",
+      "status": "motion-approved-style-candidate-awaiting-review",
+      "assetStage": "motion-locked-eye-level-style-candidate",
       "masterSource": "actions/walk/frames/walk-v5-video-cycle-refined"
     },
     {

@@ -1,6 +1,6 @@
 # petsdesk · 桌面宠物 · AIREADME
 > 个人优先的 macOS 多宠桌面陪伴 app，Maxwell 家 7 猫 2 狗是首个完整家庭包 ｜ 生命周期: 技术原型
-> last-synced: v0.1.15 working tree · 2026-07-30
+> last-synced: 86cb974 · 2026-07-30
 <!-- 五百后续动作统一使用 Hatch Pet 完整身体动作行；骨骼、切腿、光流和自动补间路线停止。 -->
 
 ## 状态

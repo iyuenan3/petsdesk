@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "candidate": "walk-v6-eye-level-13f",
+  "status": "rejected-by-user",
+  "feedback": "这个walk还是不太行，我试试再去拍一段平视的视频吧",
+  "decision": {
+    "stopFurtherPromptIteration": true,
+    "preserveCandidateForComparison": true,
+    "preserveApprovedVideoMotionSource": true,
+    "nextInput": "new eye-level side-profile real walking video"
+  },
+  "rootCause": "The source video was slightly top-down, so whole-body generation had to reinterpret side-view anatomy independently for each frame. Camera and rendering improved, but gait continuity and limb phase fidelity did not remain acceptable.",
+  "nextStrategy": "Use a stationary eye-level side-profile video as both the authoritative silhouette and timing source before any style conversion."
+}

@@ -8,7 +8,7 @@
   "targetFps": 12,
   "targetSpeedPointsPerSecond": 28,
   "loop": true,
-  "status": "motion-approved-style-candidate-awaiting-review",
+  "status": "awaiting-new-eye-level-video",
   "references": [
     {
       "path": "inputs/canonical-base.png",
@@ -72,7 +72,8 @@
     "fullGif": "qa/walk-v6-eye-level-13f/wubai-walk-v6-eye-level-13f-12fps.gif",
     "contactSheet": "qa/walk-v6-eye-level-13f/wubai-walk-v6-eye-level-13f-contact-sheet.jpg",
     "selfReview": "qa/self-review-v6-eye-level.json",
-    "status": "awaiting-user-review",
+    "status": "rejected-by-user",
+    "userReview": "qa/user-rejection-v6-eye-level.json",
     "doesNotReplaceApprovedMotionSource": true
   },
   "frames": "frames/walk-v5-video-cycle-refined",
